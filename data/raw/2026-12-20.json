@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "fetched_at": "2026-12-21T03:45:45+00:00",
+  "fetched_at": "2026-12-21T04:06:15+00:00",
   "items": [
     {
       "title": "Minecraft: Java Edition 26.4.1",
@@ -278,28 +278,6 @@
       "source_id": "hf-blog-robotics"
     },
     {
-      "title": "Why does everything important run on Linux?",
-      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
-      "published": "2026-12-15T14:00:07+00:00",
-      "summary": "Why is a publically available operating system controlling some of the most important machines on the planet?",
-      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
-      "id": "de2220c5bc",
-      "section": "science",
-      "source": "Veritasium",
-      "source_id": "yt-veritasium"
-    },
-    {
-      "title": "What produces most of the oxygen on Earth?",
-      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
-      "published": "2026-12-09T14:38:37+00:00",
-      "summary": "One organism on Earth produces 20% percent of the total oxygen. Do you know what it is? Last year, we launched Elements of Truth on Kickstarter. We’re now in the final stages of production, and Kickstarter rewards are shipping soon. If you missed the campaign, you can order your copy now in the US, and pre-order everywhere else - https://ve42.co/YTOS If you backed us on Kickstarter, don’t worry, your game will ship before any pre-orders are fulfilled.",
-      "image": "https://i3.ytimg.com/vi/2i-S2N7cENw/hqdefault.jpg",
-      "id": "3de461e76f",
-      "section": "science",
-      "source": "Veritasium",
-      "source_id": "yt-veritasium"
-    },
-    {
       "title": "A Pump With No Moving Parts",
       "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
       "published": "2026-12-10T19:09:50+00:00",
@@ -309,50 +287,6 @@
       "section": "science",
       "source": "Steve Mould",
       "source_id": "yt-stevemould"
-    },
-    {
-      "title": "The SECRET to Super Smell",
-      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
-      "published": "2026-12-16T14:00:39+00:00",
-      "summary": "Test your super popcorn senses and watch Avengers: Doomsday coming to theaters December 18. #MarvelPartner @marvel",
-      "image": "https://i4.ytimg.com/vi/C57hGV_qovw/hqdefault.jpg",
-      "id": "bce14fd323",
-      "section": "science",
-      "source": "Mark Rober",
-      "source_id": "yt-markrober"
-    },
-    {
-      "title": "My Genius Invention #markrober #invention",
-      "url": "https://www.youtube.com/shorts/P2sZ6mdVERE",
-      "published": "2026-12-11T21:58:02+00:00",
-      "summary": "",
-      "image": "https://i1.ytimg.com/vi/P2sZ6mdVERE/hqdefault.jpg",
-      "id": "e85147f646",
-      "section": "science",
-      "source": "Mark Rober",
-      "source_id": "yt-markrober"
-    },
-    {
-      "title": "This solution defies* expectations",
-      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
-      "published": "2026-12-16T22:51:55+00:00",
-      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
-      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
-      "id": "523153ff15",
-      "section": "science",
-      "source": "3Blue1Brown",
-      "source_id": "yt-3b1b"
-    },
-    {
-      "title": "16 ants on a circle",
-      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
-      "published": "2026-12-11T14:39:45+00:00",
-      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
-      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
-      "id": "7b060c5b5a",
-      "section": "science",
-      "source": "3Blue1Brown",
-      "source_id": "yt-3b1b"
     },
     {
       "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
@@ -413,7 +347,7 @@
       "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
       "url": "https://mightycamera.com/pro",
       "published": "2026-12-17T17:41:40+00:00",
-      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 215 # Comments: 67",
+      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 215 # Comments: 68",
       "image": null,
       "id": "c85fd41d61",
       "section": "vibecode",
@@ -451,10 +385,10 @@
     "chiefdelphi-top": "ok 5/30",
     "lerobot-releases": "ok 2/10",
     "hf-blog-robotics": "ok 1/100",
-    "yt-veritasium": "ok 2/15",
+    "yt-veritasium": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
     "yt-stevemould": "ok 1/15",
-    "yt-markrober": "ok 2/15",
-    "yt-3b1b": "ok 2/15",
+    "yt-markrober": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg",
+    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
     "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
