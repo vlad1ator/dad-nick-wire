@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-20",
+  "fetched_at": "2026-12-21T02:57:22+00:00",
+  "items": [
+    {
+      "title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "published": "2026-12-17T14:36:40.000Z",
+      "summary": "Today's forecast: No more underground rain! We're releasing Java Edition 26.4.1 to address issues found after the release of Deep Freeze, including crashes, Realms issues, and unwanted underground showers. Happy (a little bit drier) mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "extra": {
+        "version": "26.4.1",
+        "type": "release"
+      },
+      "id": "3115316a61",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 4",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-4",
+      "published": "2026-12-16T13:12:00.000Z",
+      "summary": "We're not quite done yet! Today we're shipping release candidate 4 for 26.4.1. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc4540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-4",
+        "type": "snapshot"
+      },
+      "id": "7cfe9bac49",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 3",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-3",
+      "published": "2026-12-15T14:17:22.000Z",
+      "summary": "Another day, another release candidate! Today we're shipping the third release candidate for 26.4.1, addressing one more bug found after the release of Deep Freeze. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc3540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-3",
+        "type": "snapshot"
+      },
+      "id": "bbe90e5b0a",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-1",
+      "published": "2026-12-10T10:08:56.000Z",
+      "summary": "Today we're shipping a release candidate for 26.4.1! We're addressing issues found after the release of Deep Freeze. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc1540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-1",
+        "type": "snapshot"
+      },
+      "id": "8e72bbd037",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft Dungeons now available on iOS",
+      "url": "https://www.minecraft.net/en-us/article/minecraft-dungeons-now-available-on-ios",
+      "published": "2026-12-18T18:00:39+00:00",
+      "summary": "Minecraft Dungeons is now available on iOS! Learn more about the game and how to get it in this article.",
+      "image": null,
+      "id": "47e3fc3298",
+      "section": "minecraft",
+      "source": "Minecraft.net",
+      "source_id": "mc-news"
+    },
+    {
+      "title": "New on Java Realms: Java Realms Day Across the World",
+      "url": "https://www.minecraft.net/en-us/article/new-on-java-realms-festive-edition-2026",
+      "published": "2026-12-18T14:30:59+00:00",
+      "summary": "Celebrate Java Realms Day with seven festive Minecraft Java Realms maps and absolutely zero coal! Join Sabine and Oskar as they set aside their pranks to compare delightfully blocky holiday traditions from Denmark and Sweden, complete with beetroot soup for the Allay, enchanted formal wear, and enough baked potatoes to max out anyone’s saturation. Grab a cup of Realms-nog, watch community creator Hexakon’s trailer, and discover how to load the new maps into your Minecraft: Java Edition Realm—because nothing brings us together quite like festive mapmaking!",
+      "image": null,
+      "id": "d64670ef82",
+      "section": "minecraft",
+      "source": "Minecraft.net",
+      "source_id": "mc-news"
+    },
+    {
+      "title": "New Year Sale 2026",
+      "url": "https://www.minecraft.net/en-us/article/new-years-sale-2026",
+      "published": "2026-12-17T20:00:00+00:00",
+      "summary": "Treat yourself to the Minecraft Marketplace New Year Sale, running from December 17 at 10 AM PT through January 12 at 10 AM PT! Save 33% on select content, including Aether Legends and Prizma Visuals 2.2, and discover a daily doorbuster at 75% off, with titles like The Bloop and Biomes O’Plenty in the lineup. Plus, gift a Marketplace purchase before December 31 at 10 AM PT to receive a free Puffy Pine Parka, subject to restrictions. Whether your new year calls for underwater horrors or a quaint blocky farm, grab some sweet deals and make it your own!",
+      "image": null,
+      "id": "812493ef12",
+      "section": "minecraft",
+      "source": "Minecraft.net",
+      "source_id": "mc-news"
+    },
+    {
+      "title": "Build and run your own farm in Farm it!",
+      "url": "https://www.minecraft.net/en-us/article/farm-it",
+      "published": "2026-12-17T19:00:00+00:00",
+      "summary": "Grow your farming dreams in Farm it!, a multiplayer Minecraft farming experience from GoE-craft. Plant crops, raise animals, craft goods, and sell your harvest to turn a small plot into a thriving farm. Complete export deliveries to expand, unlock new crops and recipes, and discover seasonal additions that change monthly, while your plants and animals keep growing even when you’re offline. Share a village with up to six players, visit friends’ farms, tackle export goals together, and compete in mini-games and on leaderboards. Find Farm it! in the Minecraft server tab today - your virtual…",
+      "image": null,
+      "id": "f17b316d34",
+      "section": "minecraft",
+      "source": "Minecraft.net",
+      "source_id": "mc-news"
+    },
+    {
+      "title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4-1",
+      "published": "2026-12-17T15:00:00+00:00",
+      "summary": "Minecraft 26.4.1",
+      "image": null,
+      "id": "f997addaf0",
+      "section": "minecraft",
+      "source": "Minecraft.net",
+      "source_id": "mc-news"
+    },
+    {
+      "title": "FICSMAS Hotfix v1.2.5.3",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134510",
+      "published": "2026-12-15T17:24:54+00:00",
+      "summary": "Hi Pioneers! Today’s patch is a last-minute critical hotfix for the FICSMAS event to fix the issue where the Snow Dispenser wasn’t working, additionally we included a potential fix for Window’s Smart App Control preventing the application from launching in some scenarios. FICSMAS is currently active and If you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive FICSMAS themed buildings and production lines FICSMAS is available from December 1st…",
+      "image": null,
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "5596e08275",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam"
+    },
+    {
+      "title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "published": "2026-12-01T18:21:38+00:00",
+      "summary": "Hi Pioneers!It’s that time of the year once again where things get a bit more festive than usual everywhere and of course FICSIT is no exception to thisFICSMAS is available from December 1st until the 18th of January, all the rewards from the event can be obtained retroactively through the event, so you don’t need to worry about missing out on any days and just play whenever you wantIf you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive…",
+      "image": null,
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam"
+    },
+    {
+      "title": "2027 Game Manual Updates",
+      "url": "https://www.firstinspires.org/community-blog/2027-game-manual-updates",
+      "published": "2026-12-17T16:55:11+00:00",
+      "summary": "The BIOCORE TM presented by Haas season is quickly approaching and we wanted to share in advance of Kickoff an update to the FIRST ® Robotics Competition Game Manual content and rule philosophy.",
+      "image": null,
+      "id": "8c0fe3a1a3",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "Introducing FIRST Green Light",
+      "url": "https://www.firstinspires.org/community-blog/2026-introducing-first-green-light",
+      "published": "2026-12-16T19:46:18+00:00",
+      "summary": "FIRST ® Robotics Competition Field Management System (FMS) development has increasingly relied on a combined staff/volunteer model. Volunteers largely built the regional advancement and double-elimination tournament features, which had large positive impacts on team experience.",
+      "image": null,
+      "id": "3d1274636e",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "New Global Control System Advisors",
+      "url": "https://www.firstinspires.org/community-blog/2026-new-global-control-system-advisors",
+      "published": "2026-12-11T18:28:39+00:00",
+      "summary": "FIRST ® has several volunteers who are identified as Global Volunteers such as Robot Inspector, FTAs, Volunteer Coordinator, and many other roles. These Global Volunteers serve as sounding boards for FIRST ® Robotics Competition staff and do things such as support training. They are also a resource for volunteers in their areas of specialization, able to provide support and guidance when needed. They are a critical bridge between program staff and the key volunteers. When someone is asked to be a Global Volunteer, it means FIRST thinks that person is an outstanding role model for others in…",
+      "image": null,
+      "id": "bf75d8e029",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "2027 KitBot Shopping List",
+      "url": "https://www.firstinspires.org/community-blog/2026-kitbot-shopping-list-for-2027",
+      "published": "2026-12-09T14:51:30+00:00",
+      "summary": "Updated 12/16/2026 at ~5pm ET: fixed a few metric conversion errors and emphasize solid foam noodles. Updated 12/9/2026 at ~10:30am ET: The part number and link for the bumper bracket has been corrected.",
+      "image": null,
+      "id": "4273d9e0f9",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "CSEdWeek: How Six Students are Building Computer Science Skills on FIRST Teams",
+      "url": "https://www.firstinspires.org/community-blog/csedweek-how-six-students-are-building-computer-science-skills-on-first-teams",
+      "published": "2026-12-07T05:45:00+00:00",
+      "summary": "The computer science skills students learn through FIRST ® will come in handy wherever their interests take them. A student who loves movies can go on to write code that creates visual effects. One who is drawn to medicine might help build software that makes medical images easier to interpret. From manufacturing and finance to entertainment and sports, every industry needs people who can work with data, test a solution, and drive innovation forward.",
+      "image": null,
+      "id": "3221ae27ec",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "published": "2026-12-17T20:06:07+00:00",
+      "summary": "Cyclone 32 - Cycloidal Drive Cyclone 32 is a 32:1 reduction cycloidal drive in a small, lightweight, and durable package with huge potential. Features include 1/2\" hex input and adapters for direct motor mounting. Each Cyclone 32 is assembled in-house at SDS, comes pre-greased and ready to drive your robot wrist, intake, arm or other mechanism design. More details available Cyclone 32 Product Page Arm joint example Slap down intake deploy example Slap down intake deploy with Jackshaft example The Cyclone 32 has been tested to over 18,000 cycles. Cycle Testing the Cyclone 32 Cycloidal Drive…",
+      "image": null,
+      "id": "27a18b4eea",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
+      "url": "https://www.chiefdelphi.com/t/claude-build123d-and-i-designed-a-falcon-500-clock-mechanism-driving-cad-is-going-to-be-completely-different-soon/527078",
+      "published": "2026-12-15T16:43:57+00:00",
+      "summary": "I know that a lot of people are very upset about use of AI especially in FIRST applications. I understand. I am worried about the future as well. And yet, I don’t think that ignoring things is the right approach for anyone. To that end, I have been diving into AI, trying to understand what AIs can and can’t do. And in particular, what they can do with regard to CAD. As background, in addition to having driven CAD professionally since 1991, I have taught hundreds of FIRST kids to use CAD over the years. I have been involved in FIRST since 1995. I mentor our team’s CAD group, teaching CAD to…",
+      "image": null,
+      "id": "3acdf78d46",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "\"Rebuild Culture\", helping or hurting innovation and competitive parity",
+      "url": "https://www.chiefdelphi.com/t/rebuild-culture-helping-or-hurting-innovation-and-competitive-parity/527088",
+      "published": "2026-12-15T18:56:57+00:00",
+      "summary": "Hi everyone, The growing “rebuild culture” has been on my mind for the last couple months, especially how common it’s become to completely rebuild robots mid season once the meta is revealed. To be clear, I don’t think rebuilding is inherently bad. In a lot of ways students can learn a ton through a rebuild. A rebuild during competition season is often harder than an original build because teams have less time, tighter deadlines, and are trying to balance building a new robot with competition prep. Going through the whole design build test cycle twice in a season can teach students a lot…",
+      "image": null,
+      "id": "a21f320cfa",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "2974 Offseason CAD Release (Diffyvator, Diffy Wrist, Big Pivot)",
+      "url": "https://www.chiefdelphi.com/t/2974-offseason-cad-release-diffyvator-diffy-wrist-big-pivot/527153",
+      "published": "2026-12-16T23:24:30+00:00",
+      "summary": "TLDR: We made way too many elevators and effectors. Big shoutout to Rahdeen S and Aaron X. Here’s the CAD: Onshape Here’s the Tech Binder: Offseason CAD Release - Google Docs Who is 2974? Why do This? We are a team from Marietta, GA who switched to Onshape for last season and recently got a new fiber laser cutter. To give us more practice with both of these new tools, our senior CAD team members have been hard at work designing several elevators and pivots that might help us iterate faster during the season. Every design below of course builds off of those that came before it, particularly…",
+      "image": null,
+      "id": "83cbdea421",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Elastic 2027: A New Family",
+      "url": "https://www.chiefdelphi.com/t/elastic-2027-a-new-family/527233",
+      "published": "2026-12-18T20:53:13+00:00",
+      "summary": "I am excited to begin the 2027 beta testing for Elastic. For those unfamiliar, Elastic is a Flutter-based driver dashboard designed for use behind the glass at competitions. Elastic was released in the Fall of 2023 and has grown to be the most widely used driver dashboard in FRC. Last year was a huge year for Elastic, becoming built-in to the dashboard options in the FRC Driver Station, allowing teams to easily start up Elastic with the driver station. Usage reporting was also collected on dashboards last year, as Elastic was used by 2115 different teams in matches, nearly 60% of all teams…",
+      "image": null,
+      "id": "8f9002d264",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Release v0.7.1",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "published": "2026-12-10T16:25:50+00:00",
+      "summary": "⚠️ Breaking changes (v0.7.0 -> v0.7.1) Trackio on by default ( #5217 ): logged-in users' runs now sync to a private <user>/lerobot-trackio Space. Use --trackio.push_to_hub=false to keep runs local, or --trackio.enable=false to disable. Explicit consent for custom code ( #5384 ): PI0-FAST, FineART, WALL-X (FAST tokenizer) and reward classifiers with a custom encoder need --policy.trust_remote_code=true ( --reward_model. for reward models, --model. for lerobot-policy-server ). EnvHub ( #5276 , #5361 , #5513 ): lerobot-env-server requires --trust_remote_code=true ; lerobot-eval…",
+      "image": "https://avatars.githubusercontent.com/in/15368?s=60&v=4",
+      "id": "e43d277fcc",
+      "section": "lerobot",
+      "source": "LeRobot releases",
+      "source_id": "lerobot-releases"
+    },
+    {
+      "title": "Release v0.7.0",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+      "published": "2026-11-06T07:34:42+00:00",
+      "summary": "Release Blog https://huggingface.co/blog/lerobot/lerobot-release-v070 lerobot-070-release.mp4 ⚠️ Breaking changes (v0.6.1 -> v0.7.0) v0.7.0 rebuilds installation, training, inference and the hardware layer. A few changes need your attention when upgrading: Installation On Linux, torch and torchvision now come from PyPI as CUDA 13 builds (NVIDIA driver 580.65 or newer); the cu128 index is gone. For older drivers, install torch from a CUDA 12 index first (see the installation guide). macOS needs 14+ (15+ for MPS). Pins moved: transformers 5.22, huggingface-hub>=1.31,<3 , motorbridge 0.5,…",
+      "image": "https://avatars.githubusercontent.com/in/15368?s=60&v=4",
+      "id": "4ec93aabe6",
+      "section": "lerobot",
+      "source": "LeRobot releases",
+      "source_id": "lerobot-releases"
+    },
+    {
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published": "2026-12-15T15:47:52+00:00",
+      "summary": "",
+      "image": null,
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "source": "Hugging Face blog",
+      "source_id": "hf-blog-robotics"
+    },
+    {
+      "title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "published": "2026-12-15T14:00:07+00:00",
+      "summary": "Why is a publically available operating system controlling some of the most important machines on the planet?",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "id": "de2220c5bc",
+      "section": "science",
+      "source": "Veritasium",
+      "source_id": "yt-veritasium"
+    },
+    {
+      "title": "What produces most of the oxygen on Earth?",
+      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+      "published": "2026-12-09T14:38:37+00:00",
+      "summary": "One organism on Earth produces 20% percent of the total oxygen. Do you know what it is? Last year, we launched Elements of Truth on Kickstarter. We’re now in the final stages of production, and Kickstarter rewards are shipping soon. If you missed the campaign, you can order your copy now in the US, and pre-order everywhere else - https://ve42.co/YTOS If you backed us on Kickstarter, don’t worry, your game will ship before any pre-orders are fulfilled.",
+      "image": "https://i3.ytimg.com/vi/2i-S2N7cENw/hqdefault.jpg",
+      "id": "3de461e76f",
+      "section": "science",
+      "source": "Veritasium",
+      "source_id": "yt-veritasium"
+    },
+    {
+      "title": "A Pump With No Moving Parts",
+      "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
+      "published": "2026-12-10T19:09:50+00:00",
+      "summary": "Learn more and apply to Jane Street’s WiSE program in Hong Kong: https://jane-st.co/SteveMould-WiSE-HKG-2027 A Knudsen Pump uses microscopic channels that kill thew fluid model of a gas in a way that seems to defy the second law of thermodynamics in a Maxwell's Demon sort of way. It happens to aerogel and also solve lilies. Thanks to Grant Sanderson from 3B2B for making his excellent maths animation software, manim, available to everyone. Check out his channel here: https://www.youtube.com/@3blue1brown And get manim here: https://github.com/3b1b/manim Thank you Shanyu Zhao for sharing all…",
+      "image": "https://i2.ytimg.com/vi/Qltb4iDnizw/hqdefault.jpg",
+      "id": "6da5074e2b",
+      "section": "science",
+      "source": "Steve Mould",
+      "source_id": "yt-stevemould"
+    },
+    {
+      "title": "The SECRET to Super Smell",
+      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
+      "published": "2026-12-16T14:00:39+00:00",
+      "summary": "Test your super popcorn senses and watch Avengers: Doomsday coming to theaters December 18. #MarvelPartner @marvel",
+      "image": "https://i4.ytimg.com/vi/C57hGV_qovw/hqdefault.jpg",
+      "id": "bce14fd323",
+      "section": "science",
+      "source": "Mark Rober",
+      "source_id": "yt-markrober"
+    },
+    {
+      "title": "My Genius Invention #markrober #invention",
+      "url": "https://www.youtube.com/shorts/P2sZ6mdVERE",
+      "published": "2026-12-11T21:58:02+00:00",
+      "summary": "",
+      "image": "https://i1.ytimg.com/vi/P2sZ6mdVERE/hqdefault.jpg",
+      "id": "e85147f646",
+      "section": "science",
+      "source": "Mark Rober",
+      "source_id": "yt-markrober"
+    },
+    {
+      "title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "published": "2026-12-16T22:51:55+00:00",
+      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
+      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
+      "id": "523153ff15",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "16 ants on a circle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+      "published": "2026-12-11T14:39:45+00:00",
+      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
+      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
+      "id": "7b060c5b5a",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "It Took 2 HELICOPTERS and 4 YEARS to make this video (U.S. Coast Guard) - Smarter Every Day 319",
+      "url": "https://www.youtube.com/watch?v=wuKlZtYJzCA",
+      "published": "2026-12-19T15:01:27+00:00",
+      "summary": "Get a sticker: Smarter Every Day on Patreon: http://www.patreon.com/smartereveryday Click here if you're interested in subscribing: http://bit.ly/Subscribe2SED Smarter Every Day On Instagram http://www.instagram.com/smartereveryday Ambiance, audio and musicy things by: Gordon McGladdery https://www.ashellinthepit.com/ http://ashellinthepit.bandcamp.com/ If you feel like this video was worth your time and added value to your life, please SHARE THE VIDEO! If you REALLY liked it, feel free to pitch a few dollars Smarter Every Day by becoming a Patron. http://www.patreon.com/smartereveryday Warm…",
+      "image": "https://i4.ytimg.com/vi/wuKlZtYJzCA/hqdefault.jpg",
+      "id": "0fa44ba953",
+      "section": "science",
+      "source": "SmarterEveryDay",
+      "source_id": "yt-smartereveryday"
+    },
+    {
+      "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
+      "url": "https://github.com/hitxueliang/cancel-without-pain",
+      "published": "2026-12-20T14:40:15+00:00",
+      "summary": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 140 # Comments: 13",
+      "image": null,
+      "id": "7e442170b5",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: A web browser for going down rabbit holes",
+      "url": "https://news.ycombinator.com/item?id=50975131",
+      "published": "2026-12-20T09:50:06+00:00",
+      "summary": "Hey HN! I'm John, the solo dev behind Canvas Browser. I've been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I'm sharing my little experiment: https://canvasbrowser.io Instead of opening tabs, you open webpages on an infinite canvas. Option+click a link and a new page opens next to its source. You can move pages around, resize them, zoom out to see your entire rabbit hole or hit SPACE to enter \"Focus mode\" and browse normally. It's free, still suuuper early and currently only available…",
+      "image": null,
+      "id": "e1ed1a90e3",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+      "url": "https://github.com/gianklug/esp-dect",
+      "published": "2026-12-20T02:43:03+00:00",
+      "summary": "Article URL: https://github.com/gianklug/esp-dect Comments URL: https://news.ycombinator.com/item?id=50972864 Points: 150 # Comments: 49",
+      "image": null,
+      "id": "03fe379ab2",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "published": "2026-12-18T19:57:18+00:00",
+      "summary": "Article URL: https://github.com/V3sr/chonk.cpp Comments URL: https://news.ycombinator.com/item?id=50956530 Points: 421 # Comments: 119",
+      "image": null,
+      "id": "a8dedc51f3",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Supergif – Rethinking GIF compression 38 years later",
+      "url": "https://github.com/jordanful/supergif",
+      "published": "2026-12-18T13:13:40+00:00",
+      "summary": "Article URL: https://github.com/jordanful/supergif Comments URL: https://news.ycombinator.com/item?id=50950997 Points: 167 # Comments: 43",
+      "image": null,
+      "id": "3f0b682d17",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
+      "url": "https://mightycamera.com/pro",
+      "published": "2026-12-17T17:41:40+00:00",
+      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 210 # Comments: 67",
+      "image": null,
+      "id": "c85fd41d61",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "published": "2026-12-16T23:02:25+00:00",
+      "summary": "Hi HN. I'm 80. Over a long life I've been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Suzuki Roshi's lineage. I'm not a programmer. I built this over a few months on my iPad, by talking it through with Claude. The idea is simple: bring a real question, choose up to ten voices from 79 (the Buddha, Jesus, Marcus Aurelius, Hannah Arendt, Freud, Mary Oliver, a hospice nurse, your grandmother…) or add your own favorite, and they answer together, nodding to or gently differing with each other. You can ask a…",
+      "image": null,
+      "id": "e6faff2c8d",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: I made a Gmail extension that finds out the person behind an email",
+      "url": "https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd",
+      "published": "2026-12-16T13:10:15+00:00",
+      "summary": "Im a security engineer and I built MailAccess, the true email OSINT tool (github.com/KatrielMoses/MailAccess). This puts the same lookup but integrates right within your browser. All you have to do is open an email and click \"Find Out\" and it does the lookup for you and comes back to you with the result, whether that person fits the email, the likely name, and the reason behind those. All this runs while you read the email. With that it also does the basic email header checks to check if it passes the right criterias and whether the domain exists, and if it does how old, and other things…",
+      "image": null,
+      "id": "1dbaf61d2f",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    }
+  ],
+  "status": {
+    "mc-java-patchnotes": "ok 4/433",
+    "mc-news": "ok 5/10",
+    "satisfactory-steam": "ok 2/10",
+    "first-blog": "ok 5/5",
+    "chiefdelphi-top": "ok 5/30",
+    "ftc-reddit": "error https://www.reddit.com/r/FTC/top/.rss?t=week: HTTPError: 404 Client Error: Not Found for url: https://www.reddit.com/r/FTC/top/.rss?t=week",
+    "lerobot-releases": "ok 2/10",
+    "hf-blog-robotics": "ok 1/100",
+    "yt-veritasium": "ok 2/15",
+    "yt-stevemould": "ok 1/15",
+    "yt-markrober": "ok 2/15",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
+    "hn-show": "ok 8/20",
+    "simonw": "ok 0/15"
+  }
+}
