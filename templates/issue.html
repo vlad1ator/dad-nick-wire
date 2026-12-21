@@ -35,7 +35,7 @@
     {% for it in issue['items'] %}{% set sec = S[it.section] %}
     <article class="card" id="i-{{ it.id }}" style="--c: {{ sec.color }}" data-item="{{ it.id }}">
       <a class="card-media" href="{{ it.url }}" target="_blank" rel="noopener">
-        {% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        {% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" referrerpolicy="no-referrer"{% if it.image_fallback %} onerror="this.onerror=null;this.src='{{ it.image_fallback }}'"{% endif %}>
         {% else %}<span class="card-emoji">{{ sec.emoji }}</span>{% endif %}
         <span class="tag">{{ sec.emoji }} {{ sec.label }}</span>
         <span class="num">{{ '%02d' % loop.index }}</span>

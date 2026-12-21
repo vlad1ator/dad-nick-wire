@@ -65,7 +65,8 @@ code { font-family: var(--mono); font-size: .85em; background: var(--panel); pad
 
 /* ---------- cards ---------- */
 .cards { display: grid; gap: 22px; padding: 24px 0 10px; }
-@media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } .card:first-child { grid-column: 1 / -1; } .card:first-child .card-media { aspect-ratio: 21/9; } }
+@media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } .card:first-child { grid-column: 1 / -1; } .card:first-child .card-media { aspect-ratio: 21/9; }
+  .card:last-child:nth-child(even) { grid-column: 1 / -1; } .card:last-child:nth-child(even) .card-media { aspect-ratio: 21/9; } }
 .card { background: var(--panel); border: 2px solid var(--c); border-radius: var(--r); overflow: hidden;
   box-shadow: 6px 6px 0 var(--c); transition: transform .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; }
 .card:hover { transform: translate(-2px, -2px) rotate(-.3deg); box-shadow: 9px 9px 0 var(--c); }

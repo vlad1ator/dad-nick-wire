@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import shutil
 from email.utils import format_datetime
 from urllib.parse import quote_plus
@@ -41,7 +42,15 @@ def track_links(t: dict) -> dict:
     }
 
 
+YT = re.compile(r"https://i\d?\.ytimg\.com/vi/([\w-]+)/\w+\.jpg")
+
+
 def prepare(issue: dict) -> dict:
+    for it in issue["items"]:
+        m = YT.match(it.get("image") or "")
+        if m:  # feed thumbnails are letterboxed 4:3; maxres is clean 16:9 (falls back if missing)
+            it["image_fallback"] = it["image"]
+            it["image"] = f"https://i.ytimg.com/vi/{m.group(1)}/maxresdefault.jpg"
     m = issue.get("music", {})
     for k in ("dad", "nick", "guest"):
         m[k] = [track_links(t) for t in m.get(k, [])]
