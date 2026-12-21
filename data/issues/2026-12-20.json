@@ -5,15 +5,15 @@
   "intro": "This week's picks from the feeds (auto-curated: the AI editor was offline).",
   "items": [
     {
-      "id": "bce14fd323",
+      "id": "523153ff15",
       "section": "science",
-      "title": "The SECRET to Super Smell",
-      "original_title": "The SECRET to Super Smell",
-      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
-      "source": "Mark Rober",
-      "published": "2026-12-16T14:00:39+00:00",
-      "image": "https://i4.ytimg.com/vi/C57hGV_qovw/hqdefault.jpg",
-      "blurb": "Test your super popcorn senses and watch Avengers: Doomsday coming to theaters December 18. #MarvelPartner @marvel",
+      "title": "This solution defies* expectations",
+      "original_title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "source": "3Blue1Brown",
+      "published": "2026-12-16T22:51:55+00:00",
+      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
+      "blurb": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos.",
       "ask": ""
     },
     {
@@ -77,15 +77,15 @@
       "ask": ""
     },
     {
-      "id": "de2220c5bc",
+      "id": "bce14fd323",
       "section": "science",
-      "title": "Why does everything important run on Linux?",
-      "original_title": "Why does everything important run on Linux?",
-      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
-      "source": "Veritasium",
-      "published": "2026-12-15T14:00:07+00:00",
-      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
-      "blurb": "Why is a publically available operating system controlling some of the most important machines on the planet?",
+      "title": "The SECRET to Super Smell",
+      "original_title": "The SECRET to Super Smell",
+      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
+      "source": "Mark Rober",
+      "published": "2026-12-16T14:00:39+00:00",
+      "image": "https://i4.ytimg.com/vi/C57hGV_qovw/hqdefault.jpg",
+      "blurb": "Test your super popcorn senses and watch Avengers: Doomsday coming to theaters December 18. #MarvelPartner @marvel",
       "ask": ""
     },
     {
@@ -102,20 +102,20 @@
     }
   ],
   "challenge": {
-    "title": "Satisfactory Ratio Duel",
-    "kind": "physics",
-    "tagline": "Who designs the tightest factory on paper, with zero overflow?",
-    "setup": "Pen and paper or a shared doc, plus the Satisfactory wiki for recipes.",
-    "dad": "Solve it with math (rates, least common multiples).",
-    "nick": "Solve it from game experience, then check against Dad's math.",
+    "title": "Gravity Button",
+    "kind": "web toy",
+    "tagline": "One HTML file. One button. It falls when you hover.",
+    "setup": "Video call + screen share. Each of you opens a blank file in any editor, or a blank CodePen.",
+    "dad": "Write the physics: y += v; v += g each frame. Bounce when it hits the floor.",
+    "nick": "Make it look good and make it run away from the cursor before it falls.",
     "steps": [
-      "2 min: pick a target, e.g. 10 reinforced iron plates/min",
-      "15 min: each designs the machine counts, no talking",
-      "8 min: compare and find any mismatch",
-      "5 min: decide whose layout you'd actually build"
+      "5 min: agree on the 'feel' (floaty moon or heavy brick?)",
+      "10 min: Dad gets a box bouncing with requestAnimationFrame",
+      "10 min: Nick adds the hover-dodge and the style",
+      "5 min: merge into one file and swap gravity values live on the call"
     ],
-    "win": "Fewest machines with no belt backing up.",
-    "bonus": "Add a power budget and see who needs fewer MW.",
+    "win": "The button is catchable, but only barely. Each of you gets one try to click it.",
+    "bonus": "Add a 'g' slider and find the value that feels like Mars (3.7 m/s²).",
     "inspired_by": null
   },
   "music": {
@@ -188,10 +188,10 @@
     "yt-veritasium": "ok 2/15",
     "yt-stevemould": "ok 1/15",
     "yt-markrober": "ok 2/15",
-    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
+    "yt-3b1b": "ok 2/15",
     "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
   },
-  "generated_at": "2026-12-21T03:44:07+00:00"
+  "generated_at": "2026-12-21T03:46:01+00:00"
 }

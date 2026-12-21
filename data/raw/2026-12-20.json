@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "fetched_at": "2026-12-21T03:44:06+00:00",
+  "fetched_at": "2026-12-21T03:45:45+00:00",
   "items": [
     {
       "title": "Minecraft: Java Edition 26.4.1",
@@ -333,6 +333,28 @@
       "source_id": "yt-markrober"
     },
     {
+      "title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "published": "2026-12-16T22:51:55+00:00",
+      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
+      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
+      "id": "523153ff15",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "16 ants on a circle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+      "published": "2026-12-11T14:39:45+00:00",
+      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
+      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
+      "id": "7b060c5b5a",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
       "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
       "url": "https://github.com/hitxueliang/cancel-without-pain",
       "published": "2026-12-20T14:40:15+00:00",
@@ -432,7 +454,7 @@
     "yt-veritasium": "ok 2/15",
     "yt-stevemould": "ok 1/15",
     "yt-markrober": "ok 2/15",
-    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
+    "yt-3b1b": "ok 2/15",
     "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
