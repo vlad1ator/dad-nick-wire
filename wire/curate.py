@@ -41,6 +41,7 @@ Voice rules for every word you write:
 - No cringe: no "epic", "lit", "fam", "no cap", "level up your skills", no emoji spam, no exclamation-mark pileups.
 - Lead with the surprising fact or the question, not "In this video...".
 - Never invent facts that aren't in the item text. If the item is thin, say less.
+- Never talk about your inputs: no "the summary", "the source doesn't say", "the post", "the feed". If you don't know something, just don't mention it.
 Always answer by calling the publish_issue tool."""
 
 
@@ -57,7 +58,7 @@ Music swap this week (from music.yml):
 {music}
 
 Call the publish_issue tool with this week's issue.
-- items: pick the best 8 (7-9 ok). Cover as many sections as possible, with at least one science pick and one vibecode/AI tool if available. Skip ads, sponsor segments and boring admin posts (volunteer registration, hotel info, sales).
+- items: pick the best 8 (7-9 ok). Cover as many sections as possible: at most 2 items from any one section, at least one science pick, one robot-arm item and one vibecode/AI tool when available. Skip ads, sponsor segments and boring admin posts (volunteer registration, hotel info, sales).
 - challenge: ONE 30-minute build Dad and Nick can do together on a video call from different coasts, each on their own computer. Make it concrete and doable, ideally riffing on one of this week's items.
 - music: liner notes only for a person who actually picked tracks. If both lists are empty, give 3 real, well-known guest tracks a physics-loving dad and a Minecraft/robotics teen could both like."""
 
@@ -220,6 +221,13 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str) -> dict:
                 "ask": pick.get("ask", ""),
             }
         )
+    per_section: dict[str, int] = {}
+    capped = []
+    for it in items:
+        per_section[it["section"]] = per_section.get(it["section"], 0) + 1
+        if per_section[it["section"]] <= 2:
+            capped.append(it)
+    items = capped
     if len(items) < 3:
         raise ValueError(f"editor returned only {len(items)} valid items")
     m = ed.get("music", {}) or {}

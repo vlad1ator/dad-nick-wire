@@ -8,7 +8,7 @@ Built autonomously on 2026-12-20. Each entry gives what was decided and why, so 
 |---|---|
 | Issue #1 generated from **live feeds** and published | ✅ Done. 14 of 15 feeds fetched live on GitHub Actions (run 50717715427); site is live on GitHub Pages. |
 | Issue #1 curation | ✅ Written by Claude **in the build chat**, not via the API (no credits spent). Saved as `data/editor/2026-12-20.json` and run through the same `assemble()` code path the API output uses. The issue's colophon says `curated_by: Claude (in chat, no API spend)`. |
-| **Live end-to-end run with the Claude API** | ⏳ **Pending API credits.** The key is valid (smoke test passed), but the budget is under $1, so no full curation run yet. The first one happens on the Sunday Dec 27 schedule (about a cent with Haiku), or earlier by running `full` manually. |
+| **Live end-to-end run with the Claude API** | ✅ Done 2026-12-20 (run 50731172460): live feeds → `claude-haiku-5-5` → published. 8,113 in / 2,102 out tokens. It replaced the hand-curated #1 (still saved in `data/editor/2026-12-20.json`). |
 | Smoke test (one tiny Haiku call) | ✅ Passed 2026-12-20 on GitHub Actions (run 50722912928): `claude-haiku-5-5` replied `wire ok`, 20 in / 6 out tokens. The `ANTHROPIC_API_KEY` secret works. |
 
 ## Reuse (Step 1 research)
@@ -55,3 +55,9 @@ I looked at the existing "RSS → LLM → static site on GitHub Actions" project
 ## Design
 - Dark "wire service meets arcade" look: giant two-tone masthead (Dad = teal, Nick = pink), yellow news ticker, chunky cards with hard offset shadows in each section's color, a blueprint-style challenge card with a working 30:00 timer, and cassette-tape music cards. Mobile-first and `prefers-reduced-motion` respected.
 - Fonts: Bricolage Grotesque + JetBrains Mono (Google Fonts).
+
+## Lessons from the first live runs
+- An unset repo variable reaches the job as an empty string, so `WIRE_MODEL=""` broke the model name. Fixed with `or DEFAULT_MODEL`, plus a test.
+- Haiku twice returned invalid JSON. The prompt's example contained `//` comments, which encouraged that. Fixed by forcing a `publish_issue` **tool call with a JSON schema**, so the API returns structured input. Those 2 failed runs each cost about a cent and fell back to the no-AI curator.
+- The first good run put 4 FIRST items in one issue and leaked phrases like "the summary is short". There's now a hard cap of 2 items per section (enforced in code) and a rule against talking about its inputs.
+- YouTube RSS returns intermittent 503s to GitHub runners. Fetch now retries twice; a missing channel just means fewer science candidates that week.
