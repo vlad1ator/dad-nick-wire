@@ -1,0 +1,135 @@
+# Feeds the Wire pulls every week.
+# kind: rss (RSS/Atom via feedparser) | mojang (Minecraft launcher patch notes JSON) | steam (Steam news API JSON)
+# Each source can list several urls: the first one that answers wins (official sites move their feeds).
+# lookback_days: how far back to look. Slow sources (FIRST, releases) get a longer window.
+# filter: optional regex; only items whose title/summary match are kept.
+
+sections:
+  minecraft:   {label: "Minecraft",       emoji: "⛏️", color: "#5BC236"}
+  satisfactory: {label: "Satisfactory",   emoji: "🏭", color: "#F9A23B"}
+  first:       {label: "FIRST Robotics",  emoji: "🤖", color: "#3D8BFF"}
+  lerobot:     {label: "Robot Arms",      emoji: "🦾", color: "#FF4FA3"}
+  science:     {label: "Science Pick",    emoji: "🔬", color: "#FFD23F"}
+  vibecode:    {label: "Vibecode / AI",   emoji: "⚡", color: "#A57BFF"}
+
+sources:
+  # ---------- Minecraft ----------
+  - id: mc-java-patchnotes
+    section: minecraft
+    name: Minecraft Java patch notes
+    kind: mojang
+    urls: ["https://launchercontent.mojang.com/v2/javaPatchNotes.json"]
+    lookback_days: 21
+    max_items: 4
+  - id: mc-news
+    section: minecraft
+    name: Minecraft.net
+    kind: rss
+    urls:
+      - "https://www.minecraft.net/en-us/feeds/community-content/rss"
+    lookback_days: 10
+    max_items: 5
+
+  # ---------- Satisfactory ----------
+  - id: satisfactory-steam
+    section: satisfactory
+    name: Satisfactory on Steam
+    kind: steam
+    urls: ["https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=526870&count=10&maxlength=800&format=json"]
+    lookback_days: 30
+    max_items: 4
+
+  # ---------- FIRST (FRC + FTC) ----------
+  - id: first-blog
+    section: first
+    name: FIRST Community Blog
+    kind: rss
+    urls:
+      - "https://community.firstinspires.org/rss.xml"
+      - "https://www.firstinspires.org/community-blog/rss.xml"
+    lookback_days: 21
+    max_items: 5
+  - id: chiefdelphi-top
+    section: first
+    name: Chief Delphi (top this week)
+    kind: rss
+    urls: ["https://www.chiefdelphi.com/top.rss?period=weekly"]
+    lookback_days: 10
+    max_items: 5
+  - id: ftc-reddit
+    section: first
+    name: r/FTC (top this week)
+    kind: rss
+    urls: ["https://www.reddit.com/r/FTC/top/.rss?t=week"]
+    lookback_days: 10
+    max_items: 4
+
+  # ---------- LeRobot / HF robotics ----------
+  - id: lerobot-releases
+    section: lerobot
+    name: LeRobot releases
+    kind: rss
+    urls: ["https://github.com/huggingface/lerobot/releases.atom"]
+    lookback_days: 45
+    max_items: 2
+  - id: hf-blog-robotics
+    section: lerobot
+    name: Hugging Face blog
+    kind: rss
+    urls: ["https://huggingface.co/blog/feed.xml"]
+    lookback_days: 30
+    max_items: 4
+    filter: "(?i)robot|lerobot|so-?10[01]|so-?arm|humanoid|reachy|smolvla|embodied"
+
+  # ---------- Science (YouTube channel feeds) ----------
+  - id: yt-veritasium
+    section: science
+    name: Veritasium
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA"]
+    lookback_days: 14
+    max_items: 2
+  - id: yt-stevemould
+    section: science
+    name: Steve Mould
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A"]
+    lookback_days: 14
+    max_items: 2
+  - id: yt-markrober
+    section: science
+    name: Mark Rober
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg"]
+    lookback_days: 21
+    max_items: 2
+  - id: yt-3b1b
+    section: science
+    name: 3Blue1Brown
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw"]
+    lookback_days: 21
+    max_items: 2
+  - id: yt-smartereveryday
+    section: science
+    name: SmarterEveryDay
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA"]
+    lookback_days: 21
+    max_items: 2
+
+  # ---------- Vibecoding / AI tools ----------
+  - id: hn-show
+    section: vibecode
+    name: Show HN (100+ points)
+    kind: rss
+    urls: ["https://hnrss.org/show?points=100"]
+    lookback_days: 7
+    max_items: 8
+  - id: simonw
+    section: vibecode
+    name: Simon Willison
+    kind: rss
+    urls: ["https://simonwillison.net/atom/entries/"]
+    lookback_days: 7
+    max_items: 5

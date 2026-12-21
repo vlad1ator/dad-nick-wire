@@ -1,0 +1,124 @@
+name: Weekly Wire
+
+on:
+  schedule:
+    # Sundays 16:17 UTC = 8:17am Pacific (PST) / 9:17am in summer (PDT).
+    # GitHub cron is UTC-only and can run a few minutes late.
+    - cron: "17 16 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = fetch + curate + publish; fetch-only = just pull feeds; build-only = re-render the site; smoke-test = ONE tiny Claude call"
+        type: choice
+        options: [full, fetch-only, build-only, smoke-test]
+        default: full
+      date:
+        description: "Issue date YYYY-MM-DD (blank = today, Pacific)"
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - "data/issues/**"
+      - "templates/**"
+      - "static/**"
+      - "music.yml"
+      - "site.yml"
+      - "wire/build.py"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wire
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.mode.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out mode and date
+        id: mode
+        run: |
+          case "${{ github.event_name }}" in
+            schedule) MODE=full ;;
+            push) MODE=build-only ;;
+            *) MODE="${{ inputs.mode }}" ;;
+          esac
+          DATE="${{ inputs.date }}"
+          [ -z "$DATE" ] && DATE=$(TZ=America/Los_Angeles date +%F)
+          DEPLOY=false
+          case "$MODE" in full|build-only) DEPLOY=true ;; esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "deploy=$DEPLOY" >> "$GITHUB_OUTPUT"
+          echo "Mode: $MODE  Date: $DATE  Deploy: $DEPLOY"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Smoke test (one tiny Claude Haiku call)
+        if: steps.mode.outputs.mode == 'smoke-test'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m wire.smoke
+
+      - name: Fetch feeds
+        if: steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'fetch-only'
+        run: python -m wire.fetch --date "${{ steps.mode.outputs.date }}"
+
+      - name: Curate with Claude
+        if: steps.mode.outputs.mode == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WIRE_MODEL: ${{ vars.WIRE_MODEL }}
+        run: python -m wire.curate --date "${{ steps.mode.outputs.date }}"
+
+      - name: Save fetched and curated data to the repo
+        if: steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'fetch-only'
+        run: |
+          git config user.name "wire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "nothing new"; else
+            git commit -m "Wire data for ${{ steps.mode.outputs.date }} (${{ steps.mode.outputs.mode }})"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Build site
+        if: steps.mode.outputs.deploy == 'true'
+        run: python -m wire.build
+
+      - name: Email the issue (optional)
+        if: steps.mode.outputs.mode == 'full'
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          WIRE_EMAIL_TO: ${{ secrets.WIRE_EMAIL_TO }}
+          WIRE_EMAIL_FROM: ${{ vars.WIRE_EMAIL_FROM }}
+        run: python -m wire.email_issue --date "${{ steps.mode.outputs.date }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.deploy == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: make
+    if: needs.make.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
