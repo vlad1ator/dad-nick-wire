@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}#{{ issue.issue_no }}: {{ issue.headline }} · {{ site.title }}{% endblock %}
+{% block body %}
+{% set S = issue.sections %}
+<header class="mast" data-issue="{{ issue.date }}">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="pill-live">● LIVE</span>
+      <span>ISSUE #{{ '%02d' % issue.issue_no }}</span><span>·</span><span>{{ issue.date | nicedate }}</span><span>·</span><span>PT ⇄ ET</span>
+    </div>
+    <h1 class="logo"><a href="{{ root }}">THE <span class="d">DAD</span> <span class="amp">&amp;</span> <span class="n">NICK</span> WIRE</a></h1>
+    <div class="whoami" role="group" aria-label="Who's reading?">
+      <span class="muted">Reacting as</span>
+      <button class="who" data-who="dad">👨 Dad</button>
+      <button class="who" data-who="nick">🧑 Nick</button>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    {% for _ in range(2) %}{% for it in issue['items'] %}<span>{{ S[it.section].emoji }} {{ it.title }}</span>{% endfor %}<span>🛠 This week's challenge: {{ issue.challenge.title }}</span>{% endfor %}
+  </div></div>
+</header>
+
+<main class="wrap">
+  <section class="lede">
+    <h2 class="headline">{{ issue.headline }}</h2>
+    {% if issue.intro %}<p class="intro">{{ issue.intro }}</p>{% endif %}
+    <nav class="chips" aria-label="Jump to">
+      {% for it in issue['items'] %}<a class="chip" href="#i-{{ it.id }}" style="--c: {{ S[it.section].color }}">{{ S[it.section].emoji }}<span>{{ S[it.section].label }}</span></a>{% endfor %}
+      <a class="chip chip-build" href="#challenge">🛠<span>Build</span></a>
+      <a class="chip chip-music" href="#music">📼<span>Music swap</span></a>
+    </nav>
+  </section>
+
+  <section class="cards">
+    {% for it in issue['items'] %}{% set sec = S[it.section] %}
+    <article class="card" id="i-{{ it.id }}" style="--c: {{ sec.color }}" data-item="{{ it.id }}">
+      <a class="card-media" href="{{ it.url }}" target="_blank" rel="noopener">
+        {% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        {% else %}<span class="card-emoji">{{ sec.emoji }}</span>{% endif %}
+        <span class="tag">{{ sec.emoji }} {{ sec.label }}</span>
+        <span class="num">{{ '%02d' % loop.index }}</span>
+      </a>
+      <div class="card-body">
+        <h3><a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.title }}</a></h3>
+        <p>{{ it.blurb }}</p>
+        {% if it.ask %}<p class="ask"><b>?</b>{{ it.ask }}</p>{% endif %}
+        <div class="card-foot">
+          <span class="src">{{ it.source }}{% if it.published %} · {{ it.published[:10] | shortdate }}{% endif %}</span>
+          <div class="reacts" data-item="{{ it.id }}">
+            <button class="react" data-emoji="👍" aria-label="Thumbs up">👍<i></i></button>
+            <button class="react" data-emoji="🤯" aria-label="Mind blown">🤯<i></i></button>
+            <button class="react" data-emoji="🔥" aria-label="Fire">🔥<i></i></button>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% set ch = issue.challenge %}
+  {% if ch %}
+  <section class="build" id="challenge">
+    <div class="build-head">
+      <div>
+        <div class="eyebrow">30-MINUTE REMOTE BUILD · {{ ch.kind | upper }}</div>
+        <h2>{{ ch.title }}</h2>
+        <p class="tagline">{{ ch.tagline }}</p>
+      </div>
+      <div class="timer" data-seconds="1800">
+        <div class="timer-face">30:00</div>
+        <div class="timer-btns"><button data-t="go">Start</button><button data-t="reset">Reset</button></div>
+      </div>
+    </div>
+    {% if ch.setup %}<p class="setup"><b>Setup:</b> {{ ch.setup }}</p>{% endif %}
+    <div class="roles">
+      <div class="role"><div class="role-who">👨 DAD</div><p>{{ ch.dad }}</p></div>
+      <div class="role"><div class="role-who">🧑 NICK</div><p>{{ ch.nick }}</p></div>
+    </div>
+    <ol class="steps">{% for s in ch.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    <div class="winbar">
+      <div><b>🏁 Done when:</b> {{ ch.win }}</div>
+      {% if ch.bonus %}<div><b>⭐ Bonus:</b> {{ ch.bonus }}</div>{% endif %}
+      {% if ch.inspired_item %}<div class="muted">Riffs on: <a href="#i-{{ ch.inspired_item.id }}">{{ ch.inspired_item.title }}</a></div>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% set m = issue.music %}
+  <section class="music" id="music">
+    <h2 class="sec-title">📼 The Music Swap</h2>
+    <p class="muted">Each of you drops 3 tracks a week in <code>music.yml</code>. The liner notes are written for the other person.</p>
+    <div class="tapes">
+      {% for who, label, other, notes in [('dad','Dad','Nick', m.notes_for_nick), ('nick','Nick','Dad', m.notes_for_dad)] %}
+      <div class="tape tape-{{ who }}">
+        <div class="tape-label"><span>SIDE {{ 'A' if who == 'dad' else 'B' }}</span><b>{{ label }}'s picks</b></div>
+        {% if m[who] %}
+          <ol class="tracks">{% for t in m[who] %}
+            <li><span class="t-title">{{ t.title }}</span> <span class="t-artist">{{ t.artist }}</span>
+              <span class="t-links">{% if t.url %}<a href="{{ t.url }}" target="_blank" rel="noopener">▶</a>{% endif %}<a href="{{ t.spotify }}" target="_blank" rel="noopener">Spotify</a><a href="{{ t.youtube }}" target="_blank" rel="noopener">YouTube</a></span></li>
+          {% endfor %}</ol>
+          {% if notes %}<p class="liner"><b>Liner notes for {{ other }}:</b> {{ notes }}</p>{% endif %}
+        {% else %}
+          <div class="blank">Tape's blank. {{ label }}, add 3 tracks to {% if site.repo_url %}<a href="{{ site.repo_url }}/edit/main/music.yml">music.yml</a>{% else %}music.yml{% endif %} before Sunday.</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if m.guest %}
+    <div class="tape tape-guest">
+      <div class="tape-label"><span>BONUS</span><b>🤖 Guest DJ, filling in until you two add yours</b></div>
+      <ol class="tracks">{% for t in m.guest %}
+        <li><span class="t-title">{{ t.title }}</span> <span class="t-artist">{{ t.artist }}</span>
+          <span class="t-links"><a href="{{ t.spotify }}" target="_blank" rel="noopener">Spotify</a><a href="{{ t.youtube }}" target="_blank" rel="noopener">YouTube</a></span>
+          {% if t.note %}<span class="t-note">{{ t.note }}</span>{% endif %}</li>
+      {% endfor %}</ol>
+    </div>
+    {% endif %}
+  </section>
+
+  <nav class="pager">
+    {% if nav.older %}<a href="{{ root }}issues/{{ nav.older.date }}/">← #{{ nav.older.issue_no }} {{ nav.older.headline }}</a>{% else %}<span></span>{% endif %}
+    <a href="{{ root }}archive/">All issues</a>
+    {% if nav.newer %}<a href="{{ root }}issues/{{ nav.newer.date }}/">#{{ nav.newer.issue_no }} {{ nav.newer.headline }} →</a>{% else %}<span></span>{% endif %}
+  </nav>
+
+  <details class="colophon">
+    <summary>How this issue was made</summary>
+    <p>Curated by: <b>{{ issue.curated_by }}</b>{% if issue.model %} ({{ issue.model }}){% endif %} · generated {{ issue.generated_at[:16] | replace('T', ' ') }} UTC</p>
+    <ul class="status">{% for k, v in issue.sources_status.items() %}<li class="{{ 'ok' if v.startswith('ok') else 'bad' }}">{{ k }}: {{ v[:60] }}</li>{% endfor %}</ul>
+  </details>
+</main>
+{% endblock %}

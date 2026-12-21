@@ -56,13 +56,6 @@ sources:
     urls: ["https://www.chiefdelphi.com/top.rss?period=weekly"]
     lookback_days: 10
     max_items: 5
-  - id: ftc-reddit
-    section: first
-    name: r/FTC (top this week)
-    kind: rss
-    urls: ["https://www.reddit.com/r/FTC/top/.rss?t=week"]
-    lookback_days: 10
-    max_items: 4
 
   # ---------- LeRobot / HF robotics ----------
   - id: lerobot-releases

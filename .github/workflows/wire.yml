@@ -81,6 +81,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WIRE_MODEL: ${{ vars.WIRE_MODEL }}
+          WIRE_ABOUT: ${{ secrets.WIRE_ABOUT }}
         run: python -m wire.curate --date "${{ steps.mode.outputs.date }}"
 
       - name: Save fetched and curated data to the repo

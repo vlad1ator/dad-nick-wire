@@ -2,6 +2,7 @@
 title: "The Dad & Nick Wire"
 tagline: "A weekly feed of things worth arguing about. PT ⇄ ET."
 base_url: "https://vlad1ator.github.io/dad-nick-wire"
+repo_url: "https://github.com/vlad1ator/dad-nick-wire"
 
 # Optional shared reactions (👍 🤯 🔥). Leave blank to keep reactions on each device only.
 # The anon key is designed to be public: the table's row-level security (supabase/schema.sql) limits what it can do.

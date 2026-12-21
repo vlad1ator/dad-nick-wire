@@ -159,6 +159,15 @@ def fetch_all(date: str) -> dict:
         items.extend(kept)
         status[src["id"]] = f"ok {len(kept)}/{len(got)}"
         print(f"  ✓ {src['id']}: {len(kept)} kept of {len(got)}")
+    # The same story often arrives from two feeds (e.g. patch notes + Minecraft.net): keep the first.
+    seen, unique = set(), []
+    for it in items:
+        key = re.sub(r"[^a-z0-9]", "", it["title"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(it)
+    items = unique
     return {
         "date": date,
         "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

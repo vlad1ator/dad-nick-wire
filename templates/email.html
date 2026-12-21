@@ -1,0 +1,24 @@
+{% set S = issue.sections %}{% set link = site.base_url ~ '/issues/' ~ issue.date ~ '/' %}
+<div style="background:#101016;padding:24px 12px;font-family:Helvetica,Arial,sans-serif;color:#f3f1ea">
+<div style="max-width:600px;margin:0 auto">
+  <div style="font:bold 11px monospace;letter-spacing:2px;color:#9c9aa6">ISSUE #{{ issue.issue_no }} · {{ issue.date }}</div>
+  <div style="font:900 34px/1 Helvetica,Arial,sans-serif;margin:8px 0 16px">THE <span style="color:#3dd6c6">DAD</span> <span style="color:#ffd23f">&amp;</span> <span style="color:#ff4fa3">NICK</span> WIRE</div>
+  <div style="font:bold 24px/1.15 Helvetica,Arial,sans-serif;margin-bottom:6px">{{ issue.headline }}</div>
+  <p style="color:#d7d5cf;margin:0 0 20px">{{ issue.intro }}</p>
+  {% for it in issue['items'] %}{% set sec = S[it.section] %}
+  <div style="border:2px solid {{ sec.color }};border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#1a1a23">
+    <div style="font:bold 11px monospace;color:{{ sec.color }}">{{ sec.emoji }} {{ sec.label | upper }}</div>
+    <a href="{{ it.url }}" style="display:block;color:#f3f1ea;font:bold 19px/1.2 Helvetica,Arial,sans-serif;margin:6px 0;text-decoration:none">{{ it.title }}</a>
+    <div style="color:#dcdad4;font-size:15px;line-height:1.5">{{ it.blurb }}</div>
+    {% if it.ask %}<div style="margin-top:8px;font-style:italic;color:{{ sec.color }}">? {{ it.ask }}</div>{% endif %}
+  </div>
+  {% endfor %}
+  {% if issue.challenge %}
+  <div style="background:#1f4fd1;border-radius:12px;padding:16px;margin:20px 0;color:#eaf0ff">
+    <div style="font:bold 11px monospace;letter-spacing:2px">30-MINUTE REMOTE BUILD</div>
+    <div style="font:900 24px Helvetica,Arial,sans-serif;margin:4px 0">{{ issue.challenge.title }}</div>
+    <div>{{ issue.challenge.tagline }}</div>
+  </div>
+  {% endif %}
+  <a href="{{ link }}" style="display:inline-block;background:#ffd23f;color:#111;font:bold 15px monospace;padding:12px 18px;border-radius:8px;text-decoration:none">Open the full issue + react →</a>
+</div></div>

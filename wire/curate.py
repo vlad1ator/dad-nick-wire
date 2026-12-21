@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 from .common import ISSUES_DIR, RAW_DIR, ROOT, all_issues, issue_date, load_yaml, next_issue_no, read_json, sources_config, write_json
 from .fallback import fallback_curation
@@ -23,8 +24,16 @@ from .fallback import fallback_curation
 DEFAULT_MODEL = "claude-haiku-5-5"
 MAX_TOKENS = int(os.environ.get("WIRE_MAX_TOKENS", "3000"))
 
-SYSTEM = """You are the editor of "The Dad & Nick Wire", a weekly feed shared by a dad (a deep-tech founder, physicist by training) and his 14-year-old son Nick, who live on opposite coasts.
-Nick is into Minecraft, Satisfactory, building PCs and servers, FTC/FRC robotics, LeRobot robot arms and vibecoding. Together they built a LeRobot SO-ARM101 arm, and Nick made a site of small browser toys.
+# Who the readers are. The public default stays generic on purpose (this repo is public).
+# For a richer persona, set the WIRE_ABOUT repo secret; it is sent to Claude but never published.
+DEFAULT_ABOUT = (
+    "The readers are a dad and his teenage son who live on opposite coasts. "
+    "The son is into Minecraft, Satisfactory, building PCs and servers, FIRST robotics, robot arms and vibecoding; "
+    "the dad is a tech founder who loves physics."
+)
+
+SYSTEM_TEMPLATE = """You are the editor of "The Dad & Nick Wire", a weekly feed shared by a father and son.
+{about}
 The vibe is Veritasium: shared curiosity, "wait, WHY does that happen?". It is NOT homework, NOT a lesson and NOT a parent being cool.
 
 Voice rules for every word you write:
@@ -33,6 +42,10 @@ Voice rules for every word you write:
 - Lead with the surprising fact or the question, not "In this video...".
 - Never invent facts that aren't in the item text. If the item is thin, say less.
 Return ONLY valid JSON, no prose around it."""
+
+
+def system_prompt() -> str:
+    return SYSTEM_TEMPLATE.format(about=os.environ.get("WIRE_ABOUT") or DEFAULT_ABOUT)
 
 PROMPT = """Today is {date}. Here are this week's candidate items (JSON lines). Each has id, section, source, title, summary.
 
@@ -65,7 +78,7 @@ Produce JSON with exactly these keys:
   "music": {{
     "notes_for_dad": "playful liner notes (2-3 sentences) about NICK's picks, written to Dad. Empty string if Nick picked nothing.",
     "notes_for_nick": "playful liner notes (2-3 sentences) about DAD's picks, written to Nick. Empty string if Dad picked nothing.",
-    "guest": [  // ONLY if both lists are empty: 3 real, well-known tracks a physicist dad and a Minecraft/robotics teen could both like, else []
+    "guest": [  // ONLY if both lists are empty: 3 real, well-known tracks a physics-loving dad and a Minecraft/robotics teen could both like, else []
       {{"title": "...", "artist": "...", "note": "one-line liner note"}}
     ]
   }}
@@ -124,7 +137,7 @@ def call_claude(prompt: str, client=None, model: str | None = None) -> dict:
     msg = client.messages.create(
         model=model,
         max_tokens=MAX_TOKENS,
-        system=SYSTEM,
+        system=system_prompt(),
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(getattr(b, "text", "") for b in msg.content)
@@ -148,7 +161,7 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str) -> dict:
         items.append(
             {
                 "id": c["id"],
-                "section": c["section"],
+                "section": pick.get("section") if pick.get("section") in cfg["sections"] else c["section"],
                 "title": pick.get("title") or c["title"],
                 "original_title": c["title"],
                 "url": c["url"],
@@ -187,9 +200,11 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str) -> dict:
     }
 
 
-def curate(date: str, client=None) -> dict:
+def curate(date: str, client=None, editor_json: str | None = None, label: str = "hand") -> dict:
     raw = read_json(RAW_DIR / f"{date}.json")
     music = current_music(date)
+    if editor_json:  # a hand- (or chat-) written editor file, same shape as the model's JSON
+        return assemble(raw, music, read_json(Path(editor_json)), label)
     if os.environ.get("WIRE_MOCK_CLAUDE") == "1" and client is None:
         from .mock import MockClient
 
@@ -209,9 +224,11 @@ def curate(date: str, client=None) -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
+    ap.add_argument("--editor-json", help="skip the API: use this editor JSON (same shape the model returns)")
+    ap.add_argument("--label", default="hand", help="curated_by label when using --editor-json")
     a = ap.parse_args(argv)
     date = issue_date(a.date)
-    issue = curate(date)
+    issue = curate(date, editor_json=a.editor_json, label=a.label)
     write_json(ISSUES_DIR / f"{date}.json", issue)
     print(f"Issue #{issue['issue_no']} ({issue['curated_by']}): {issue['headline']} — {len(issue['items'])} items")
 

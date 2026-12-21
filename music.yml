@@ -1,0 +1,23 @@
+# 📼 The Music Swap
+# Each week, each of you adds up to 3 tracks under that week's date (the Sunday the issue comes out).
+# `url` is optional: without it, the site makes Spotify + YouTube search links.
+# Claude writes liner notes about each person's picks *for the other person*.
+# If both lists are empty, a "guest DJ" fills in.
+#
+# Easiest way to edit from a phone: open this file on github.com → ✏️ pencil → commit.
+#
+# Example:
+#   - week: 2026-12-27
+#     dad:
+#       - {title: "Clair de Lune", artist: "Claude Debussy"}
+#     nick:
+#       - {title: "Sweden", artist: "C418", url: "https://www.youtube.com/watch?v=..."}
+
+weeks:
+  - week: 2026-12-20
+    dad: []
+    nick: []
+
+  - week: 2026-12-27
+    dad: []
+    nick: []

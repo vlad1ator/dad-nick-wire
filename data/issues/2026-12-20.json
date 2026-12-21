@@ -1,0 +1,199 @@
+{
+  "issue_no": 1,
+  "date": "2026-12-20",
+  "headline": "Pumps without parts, ants without brains",
+  "intro": "This week's theme turned out to be 'simple rules, weird results': a pump that cheats nothing, a puzzle about ants that shouldn't be solvable in your head, and a gearbox that works by wobbling. Also, the rain has finally stopped falling indoors.",
+  "items": [
+    {
+      "id": "6da5074e2b",
+      "section": "science",
+      "title": "A pump with zero moving parts",
+      "original_title": "A Pump With No Moving Parts",
+      "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
+      "source": "Steve Mould",
+      "published": "2026-12-10T19:09:50+00:00",
+      "image": "https://i2.ytimg.com/vi/Qltb4iDnizw/hqdefault.jpg",
+      "blurb": "A Knudsen pump moves gas through channels so tiny that the usual 'gas is a fluid' picture stops working, and you get flow from heat alone. Steve Mould frames it as almost a Maxwell's Demon. The second law survives, but only barely, and that's the fun part.",
+      "ask": "If there are no moving parts, where exactly does the 'push' come from?"
+    },
+    {
+      "id": "7b060c5b5a",
+      "section": "science",
+      "title": "16 ants on a circle",
+      "original_title": "16 ants on a circle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+      "source": "3Blue1Brown",
+      "published": "2026-12-11T14:39:45+00:00",
+      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
+      "blurb": "A short 3Blue1Brown puzzler from MoMath's monthly Mindbenders series. Watch it, pause before the answer, and each commit to a guess out loud. It's also the seed for this week's build challenge, below.",
+      "ask": "Does it matter which ant is which, or only where the ants are?"
+    },
+    {
+      "id": "de2220c5bc",
+      "section": "science",
+      "title": "Why does everything important run on Linux?",
+      "original_title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "source": "Veritasium",
+      "published": "2026-12-15T14:00:07+00:00",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "blurb": "Veritasium asks why an operating system anyone can download for free ends up running some of the most critical machines on Earth. It's relevant to anyone who has ever set up a server and wondered why every tutorial assumes Linux.",
+      "ask": "Is 'anyone can read the code' a security feature or a security risk?"
+    },
+    {
+      "id": "3115316a61",
+      "section": "minecraft",
+      "title": "Minecraft 26.4.1: no more underground rain",
+      "original_title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "source": "Minecraft Java patch notes",
+      "published": "2026-12-17T14:36:40.000Z",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "blurb": "The first patch after Deep Freeze fixes crashes, Realms issues and 'unwanted underground showers.' It took four release candidates to get there.",
+      "ask": "How does a game even decide where rain is allowed to fall?"
+    },
+    {
+      "id": "27a18b4eea",
+      "section": "first",
+      "title": "A 32:1 gearbox that works by wobbling",
+      "original_title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-17T20:06:07+00:00",
+      "image": null,
+      "blurb": "SDS's new Cyclone 32 is a cycloidal drive: 32:1 reduction in a small package, built for FRC wrists, intakes and arms, and tested past 18,000 cycles. Cycloidal drives get huge reduction from a disc that wobbles around pins instead of spinning, and they look wrong in a satisfying way.",
+      "ask": "Could a cycloidal joint replace a servo on our SO-ARM101?"
+    },
+    {
+      "id": "3acdf78d46",
+      "section": "vibecode",
+      "title": "A CAD mentor used Claude to design a clock",
+      "original_title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
+      "url": "https://www.chiefdelphi.com/t/claude-build123d-and-i-designed-a-falcon-500-clock-mechanism-driving-cad-is-going-to-be-completely-different-soon/527078",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-15T16:43:57+00:00",
+      "image": null,
+      "blurb": "A FIRST CAD mentor who has done CAD professionally since 1991 used Claude plus build123d, a Python CAD library, to design a Falcon 500 clock mechanism. His take: CAD is about to change completely. The thread is worth reading for the honest debate about AI in FIRST.",
+      "ask": "If you can describe a part in code, is it still CAD, or programming?"
+    },
+    {
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "title": "A robot arm brain on an 8 GB Jetson",
+      "original_title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "source": "Hugging Face blog",
+      "published": "2026-12-15T15:47:52+00:00",
+      "image": null,
+      "blurb": "A Hugging Face post shows an AI called Ash driving a real robot arm from an 8 GB Jetson, using skills it learned in simulation first. That's the sim-to-real trick, running on hardware not much bigger than a Raspberry Pi.",
+      "ask": "What breaks first when a skill moves from simulation to a real arm?"
+    },
+    {
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "title": "FICSMAS is live until Jan 18",
+      "original_title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "source": "Satisfactory on Steam",
+      "published": "2026-12-01T18:21:38+00:00",
+      "image": null,
+      "blurb": "Satisfactory's holiday event runs through January 18. There's a calendar near the HUB terminal with a new reward every day until the 25th, and the rewards can be collected retroactively, so nobody has to log in daily.",
+      "ask": "What's the most over-engineered way to deliver a Christmas present by conveyor belt?"
+    }
+  ],
+  "challenge": {
+    "title": "Ghost Ants",
+    "kind": "web toy",
+    "tagline": "Build a tiny ant-on-a-ring simulator, then use it to check the 3Blue1Brown puzzle.",
+    "setup": "Video call. Nick shares his screen with a blank HTML file (or CodePen) open. Dad needs paper and a pen.",
+    "dad": "Before any code: write down the 'ghost ant' argument. When two ants collide and turn around, it looks exactly like they walked through each other and swapped name tags. Predict what the sim should show.",
+    "nick": "Build the toy: a circle on a canvas with N dots, each moving clockwise or counter-clockwise, reversing when two meet. Add a button to re-randomize.",
+    "steps": [
+      "3 min: watch the 16-ants short together, pause, each say a guess",
+      "12 min: Nick gets dots moving around a ring and bouncing off each other",
+      "5 min: add a 'ghost mode' toggle where ants pass through each other instead",
+      "5 min: run both modes side by side. Do the dot positions match?",
+      "5 min: Dad explains the prediction, and you check it against the sim"
+    ],
+    "win": "Ghost mode and bounce mode show the same set of positions at every moment, and you can both explain why.",
+    "bonus": "Color one ant red and track where it really ends up. That's the part the ghost trick doesn't give you for free.",
+    "inspired_by": "7b060c5b5a"
+  },
+  "music": {
+    "week": "2026-12-20",
+    "dad": [],
+    "nick": [],
+    "notes_for_nick": "",
+    "notes_for_dad": "",
+    "guest": [
+      {
+        "title": "Sweden",
+        "artist": "C418",
+        "note": "The Minecraft title theme: three notes and a lot of patience, built for the moment before a world loads."
+      },
+      {
+        "title": "The Robots",
+        "artist": "Kraftwerk",
+        "note": "Released in 1978, it predicted your robot arm, matching shirts included."
+      },
+      {
+        "title": "Harder, Better, Faster, Stronger",
+        "artist": "Daft Punk",
+        "note": "A changelog you can dance to, and the unofficial anthem of every release candidate."
+      }
+    ]
+  },
+  "sections": {
+    "minecraft": {
+      "label": "Minecraft",
+      "emoji": "⛏️",
+      "color": "#5BC236"
+    },
+    "satisfactory": {
+      "label": "Satisfactory",
+      "emoji": "🏭",
+      "color": "#F9A23B"
+    },
+    "first": {
+      "label": "FIRST Robotics",
+      "emoji": "🤖",
+      "color": "#3D8BFF"
+    },
+    "lerobot": {
+      "label": "Robot Arms",
+      "emoji": "🦾",
+      "color": "#FF4FA3"
+    },
+    "science": {
+      "label": "Science Pick",
+      "emoji": "🔬",
+      "color": "#FFD23F"
+    },
+    "vibecode": {
+      "label": "Vibecode / AI",
+      "emoji": "⚡",
+      "color": "#A57BFF"
+    }
+  },
+  "curated_by": "Claude (in chat, no API spend)",
+  "model": null,
+  "usage": null,
+  "sources_status": {
+    "mc-java-patchnotes": "ok 4/433",
+    "mc-news": "ok 5/10",
+    "satisfactory-steam": "ok 2/10",
+    "first-blog": "ok 5/5",
+    "chiefdelphi-top": "ok 5/30",
+    "ftc-reddit": "error https://www.reddit.com/r/FTC/top/.rss?t=week: HTTPError: 404 Client Error: Not Found for url: https://www.reddit.com/r/FTC/top/.rss?t=week",
+    "lerobot-releases": "ok 2/10",
+    "hf-blog-robotics": "ok 1/100",
+    "yt-veritasium": "ok 2/15",
+    "yt-stevemould": "ok 1/15",
+    "yt-markrober": "ok 2/15",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
+    "hn-show": "ok 8/20",
+    "simonw": "ok 0/15"
+  },
+  "generated_at": "2026-12-21T03:01:23+00:00"
+}
