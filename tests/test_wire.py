@@ -101,3 +101,10 @@ def test_build_renders_site(sandbox, monkeypatch):
     assert "THE <span class=\"d\">DAD</span>" in html and "Mock Challenge" in html and 'data-emoji="🤯"' in html
     assert (out / "issues/2026-12-20/index.html").exists() and (out / "archive/index.html").exists()
     assert "<rss" in (out / "feed.xml").read_text()
+
+
+def test_empty_wire_model_env_uses_default(sandbox, monkeypatch):
+    monkeypatch.setenv("WIRE_MODEL", "")  # GitHub passes unset repo variables as ""
+    client = MockClient(RAW)
+    curate.curate("2026-12-20", client=client)
+    assert client.calls[0]["model"] == "claude-haiku-5-5"

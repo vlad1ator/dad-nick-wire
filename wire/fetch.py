@@ -25,10 +25,14 @@ def _id(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:10]
 
 
-def _get(url: str) -> requests.Response:
-    r = requests.get(url, headers={"User-Agent": UA, "Accept": "*/*"}, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r
+def _get(url: str, retries: int = 2) -> requests.Response:
+    for attempt in range(retries + 1):
+        r = requests.get(url, headers={"User-Agent": UA, "Accept": "*/*"}, timeout=TIMEOUT)
+        if r.status_code in (429, 500, 502, 503, 504) and attempt < retries:
+            time.sleep(3 * (attempt + 1))  # YouTube feeds 503 now and then
+            continue
+        r.raise_for_status()
+        return r
 
 
 def _ts(struct) -> dt.datetime | None:

@@ -133,7 +133,7 @@ def call_claude(prompt: str, client=None, model: str | None = None) -> dict:
         import anthropic
 
         client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
-    model = model or os.environ.get("WIRE_MODEL", DEFAULT_MODEL)
+    model = model or os.environ.get("WIRE_MODEL") or DEFAULT_MODEL  # unset repo vars arrive as ""
     msg = client.messages.create(
         model=model,
         max_tokens=MAX_TOKENS,
