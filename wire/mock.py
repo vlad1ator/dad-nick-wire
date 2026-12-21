@@ -37,9 +37,9 @@ class _Messages:
             },
             "music": {"notes_for_dad": "Mock notes for Dad.", "notes_for_nick": "Mock notes for Nick.", "guest": []},
         }
-        text = "```json\n" + json.dumps(body) + "\n```"
         return SimpleNamespace(
-            content=[SimpleNamespace(type="text", text=text)],
+            content=[SimpleNamespace(type="tool_use", name="publish_issue", input=json.loads(json.dumps(body)))],
+            stop_reason="tool_use",
             usage=SimpleNamespace(input_tokens=0, output_tokens=0),
         )
 

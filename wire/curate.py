@@ -41,7 +41,7 @@ Voice rules for every word you write:
 - No cringe: no "epic", "lit", "fam", "no cap", "level up your skills", no emoji spam, no exclamation-mark pileups.
 - Lead with the surprising fact or the question, not "In this video...".
 - Never invent facts that aren't in the item text. If the item is thin, say less.
-Return ONLY valid JSON, no prose around it."""
+Always answer by calling the publish_issue tool."""
 
 
 def system_prompt() -> str:
@@ -56,33 +56,66 @@ Past challenge titles (don't repeat these ideas): {past}
 Music swap this week (from music.yml):
 {music}
 
-Produce JSON with exactly these keys:
-{{
-  "headline": "issue headline, max 8 words, intriguing",
-  "intro": "2 sentences max setting up this week's theme",
-  "items": [  // pick the best 8 (7-9 ok). Cover as many sections as possible; at least one science pick and one vibecode tool if available. Skip boring admin posts (volunteer registration, hotel info) unless big.
-    {{"id": "<candidate id>", "title": "rewritten title, max 9 words", "blurb": "2-3 sentences: what it is + why it's interesting", "ask": "one curiosity question you two could argue about over a call"}}
-  ],
-  "challenge": {{
-    "title": "short catchy name",
-    "kind": "web toy | redstone | robot arm | server | physics",
-    "tagline": "one line",
-    "setup": "what each person needs open (they are on video call, different coasts, each on own computer)",
-    "dad": "Dad's part",
-    "nick": "Nick's part",
-    "steps": ["4-6 concrete steps that fit in 30 minutes"],
-    "win": "how you know you're done / who wins",
-    "bonus": "optional stretch goal",
-    "inspired_by": "<candidate id this riffs on, or null>"
-  }},
-  "music": {{
-    "notes_for_dad": "playful liner notes (2-3 sentences) about NICK's picks, written to Dad. Empty string if Nick picked nothing.",
-    "notes_for_nick": "playful liner notes (2-3 sentences) about DAD's picks, written to Nick. Empty string if Dad picked nothing.",
-    "guest": [  // ONLY if both lists are empty: 3 real, well-known tracks a physics-loving dad and a Minecraft/robotics teen could both like, else []
-      {{"title": "...", "artist": "...", "note": "one-line liner note"}}
-    ]
-  }}
-}}"""
+Call the publish_issue tool with this week's issue.
+- items: pick the best 8 (7-9 ok). Cover as many sections as possible, with at least one science pick and one vibecode/AI tool if available. Skip ads, sponsor segments and boring admin posts (volunteer registration, hotel info, sales).
+- challenge: ONE 30-minute build Dad and Nick can do together on a video call from different coasts, each on their own computer. Make it concrete and doable, ideally riffing on one of this week's items.
+- music: liner notes only for a person who actually picked tracks. If both lists are empty, give 3 real, well-known guest tracks a physics-loving dad and a Minecraft/robotics teen could both like."""
+
+_STR = {"type": "string"}
+ISSUE_TOOL = {
+    "name": "publish_issue",
+    "description": "Publish this week's Dad & Nick Wire issue.",
+    "input_schema": {
+        "type": "object",
+        "required": ["headline", "intro", "items", "challenge", "music"],
+        "properties": {
+            "headline": {"type": "string", "description": "Issue headline, max 8 words, intriguing"},
+            "intro": {"type": "string", "description": "Max 2 sentences setting up this week's theme"},
+            "items": {
+                "type": "array", "minItems": 5, "maxItems": 9,
+                "items": {
+                    "type": "object", "required": ["id", "title", "blurb", "ask"],
+                    "properties": {
+                        "id": {"type": "string", "description": "Candidate id, copied exactly"},
+                        "title": {"type": "string", "description": "Rewritten title, max 9 words"},
+                        "blurb": {"type": "string", "description": "2-3 sentences: what it is and why it's interesting. Only facts from the item text."},
+                        "ask": {"type": "string", "description": "One curiosity question the two of them could argue about on a call"},
+                    },
+                },
+            },
+            "challenge": {
+                "type": "object",
+                "required": ["title", "kind", "tagline", "setup", "dad", "nick", "steps", "win"],
+                "properties": {
+                    "title": {"type": "string", "description": "Short catchy name"},
+                    "kind": {"type": "string", "enum": ["web toy", "redstone", "robot arm", "server", "physics"]},
+                    "tagline": _STR,
+                    "setup": {"type": "string", "description": "What each person needs open"},
+                    "dad": {"type": "string", "description": "Dad's part"},
+                    "nick": {"type": "string", "description": "Nick's part"},
+                    "steps": {"type": "array", "items": _STR, "minItems": 4, "maxItems": 6, "description": "Concrete steps that fit in 30 minutes, each starting with its minutes"},
+                    "win": {"type": "string", "description": "How you know you're done, or who wins"},
+                    "bonus": {"type": "string", "description": "Optional stretch goal"},
+                    "inspired_by": {"type": "string", "description": "Candidate id this riffs on, or empty string"},
+                },
+            },
+            "music": {
+                "type": "object",
+                "required": ["notes_for_dad", "notes_for_nick", "guest"],
+                "properties": {
+                    "notes_for_dad": {"type": "string", "description": "Playful 2-3 sentence liner notes about NICK's picks, written to Dad. Empty if Nick picked nothing."},
+                    "notes_for_nick": {"type": "string", "description": "Playful 2-3 sentence liner notes about DAD's picks, written to Nick. Empty if Dad picked nothing."},
+                    "guest": {
+                        "type": "array", "maxItems": 3,
+                        "description": "Only if BOTH pick lists are empty: 3 real tracks; otherwise []",
+                        "items": {"type": "object", "required": ["title", "artist", "note"],
+                                  "properties": {"title": _STR, "artist": _STR, "note": {"type": "string", "description": "One-line liner note"}}},
+                    },
+                },
+            },
+        },
+    },
+}
 
 
 def current_music(date: str) -> dict:
@@ -128,7 +161,8 @@ def parse_json(text: str) -> dict:
 
 
 def call_claude(prompt: str, client=None, model: str | None = None) -> dict:
-    """One Claude call. `client` is injectable so tests never touch the network."""
+    """One Claude call, forced through the publish_issue tool so the output is
+    always schema-shaped JSON. `client` is injectable so tests never touch the network."""
     if client is None:
         import anthropic
 
@@ -138,12 +172,26 @@ def call_claude(prompt: str, client=None, model: str | None = None) -> dict:
         model=model,
         max_tokens=MAX_TOKENS,
         system=system_prompt(),
+        tools=[ISSUE_TOOL],
+        tool_choice={"type": "tool", "name": ISSUE_TOOL["name"]},
         messages=[{"role": "user", "content": prompt}],
     )
-    text = "".join(getattr(b, "text", "") for b in msg.content)
-    out = parse_json(text)
-    out["_model"] = model
     usage = getattr(msg, "usage", None)
+    if usage is not None:
+        print(f"Claude usage: {getattr(usage, 'input_tokens', '?')} in / {getattr(usage, 'output_tokens', '?')} out ({model})")
+    tool = next((b for b in msg.content if getattr(b, "type", "") == "tool_use"), None)
+    if tool is not None:
+        out = dict(tool.input)
+    else:  # no tool call (shouldn't happen with tool_choice): try text
+        text = "".join(getattr(b, "text", "") for b in msg.content)
+        try:
+            out = parse_json(text)
+        except Exception:
+            print(f"Unparseable model output (first 800 chars): {text[:800]!r}", file=sys.stderr)
+            raise
+    if getattr(msg, "stop_reason", None) == "max_tokens":
+        print("Warning: hit max_tokens; output may be incomplete", file=sys.stderr)
+    out["_model"] = model
     if usage is not None:
         out["_usage"] = {"input_tokens": getattr(usage, "input_tokens", None), "output_tokens": getattr(usage, "output_tokens", None)}
     return out

@@ -48,6 +48,7 @@ def test_mock_client_one_call_and_schema(sandbox):
     assert len(client.calls) == 1, "exactly one model call per issue"
     call = client.calls[0]
     assert call["model"] == "claude-haiku-5-5" and call["max_tokens"] <= 3000
+    assert call["tool_choice"] == {"type": "tool", "name": "publish_issue"}
     assert issue["curated_by"] == "mock"
     assert 3 <= len(issue["items"]) <= 9
     assert issue["challenge"]["title"]
