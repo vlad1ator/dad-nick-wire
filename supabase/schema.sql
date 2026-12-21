@@ -1,5 +1,5 @@
 -- Shared 👍 🤯 🔥 reactions for The Dad & Nick Wire.
--- Applied 2026-12-20 to Supabase project "dad-nick-wire" (ref bsgpvsoupwrzxzvlwvkg, org vladiator@gmail Org).
+-- Applied 2026-12-20 to Supabase project "vlad-personal" (ref bsgpvsoupwrzxzvlwvkg, org vladiator@gmail Org).
 -- The project is shared with other personal apps, so the table is prefixed wire_.
 -- The publishable key ships in the page; these policies are what keep it safe.
 

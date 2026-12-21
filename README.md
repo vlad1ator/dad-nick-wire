@@ -74,7 +74,7 @@ Edit [`music.yml`](music.yml) (the ✏️ pencil on github.com works on a phone)
 
 Reactions are **shared**: tap 🤯 as Dad and Nick sees your "D" badge on his phone. Each reader taps **Reacting as Dad / Nick** once per device.
 
-They're stored in Supabase: project `dad-nick-wire` (ref `bsgpvsoupwrzxzvlwvkg`) in the *vladiator@gmail Org*, table `public.wire_reactions` (schema in [`supabase/schema.sql`](supabase/schema.sql)). The project is meant to be shared with other personal apps, which is why the table has a `wire_` prefix.
+They're stored in Supabase: project `vlad-personal` (ref `bsgpvsoupwrzxzvlwvkg`) in the *vladiator@gmail Org*, table `public.wire_reactions` (schema in [`supabase/schema.sql`](supabase/schema.sql)). The project is shared with other personal apps, which is why the table has a `wire_` prefix.
 
 The publishable key in [`site.yml`](site.yml) is public by design. Row-level security limits it to reading, adding and removing `👍/🤯/🔥` × `dad/nick` on this one table, and a trigger caps the table at 20,000 rows. To turn shared reactions off, blank `supabase_url` in `site.yml`; reactions then fall back to being saved per device.
 
