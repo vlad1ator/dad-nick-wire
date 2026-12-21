@@ -8,8 +8,8 @@ Built autonomously on 2026-12-20. Each entry gives what was decided and why, so 
 |---|---|
 | Issue #1 generated from **live feeds** and published | ✅ Done. 14 of 15 feeds fetched live on GitHub Actions (run 50717715427); site is live on GitHub Pages. |
 | Issue #1 curation | ✅ Written by Claude **in the build chat**, not via the API (no credits spent). Saved as `data/editor/2026-12-20.json` and run through the same `assemble()` code path the API output uses. The issue's colophon says `curated_by: Claude (in chat, no API spend)`. |
-| **Live end-to-end run with the Claude API** | ⏳ **Pending API credits.** The account had under $1 of budget, so the build made **zero** live API calls. Everything is tested with a mocked client. Once `ANTHROPIC_API_KEY` is set as a repo secret: run `smoke-test` once, then `full` (or wait for Sunday). |
-| Smoke test (one tiny Haiku call) | ⏳ Not run yet. The key isn't available to the build environment, and it's never committed. `wire/smoke.py` + the `smoke-test` workflow mode are ready. |
+| **Live end-to-end run with the Claude API** | ⏳ **Pending API credits.** The key is valid (smoke test passed), but the budget is under $1, so no full curation run yet. The first one happens on the Sunday Dec 27 schedule (about a cent with Haiku), or earlier by running `full` manually. |
+| Smoke test (one tiny Haiku call) | ✅ Passed 2026-12-20 on GitHub Actions (run 50722912928): `claude-haiku-5-5` replied `wire ok`, 20 in / 6 out tokens. The `ANTHROPIC_API_KEY` secret works. |
 
 ## Reuse (Step 1 research)
 
