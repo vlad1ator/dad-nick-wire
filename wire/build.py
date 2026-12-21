@@ -17,6 +17,7 @@ from urllib.parse import quote_plus
 from xml.sax.saxutils import escape
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 from .common import ROOT, all_issues, site_config
 
@@ -28,7 +29,8 @@ def _env() -> Environment:
     env.filters["nicedate"] = lambda s: dt.date.fromisoformat(s).strftime("%b %-d, %Y")
     env.filters["shortdate"] = lambda s: dt.date.fromisoformat(s).strftime("%b %-d")
     env.filters["q"] = quote_plus
-    env.filters["tojson_safe"] = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    # JSON for an inline <script>: must NOT be HTML-escaped; "</" is neutralised instead
+    env.filters["tojson_safe"] = lambda o: Markup(json.dumps(o, ensure_ascii=False).replace("</", "<\\/"))
     return env
 
 
@@ -111,6 +113,8 @@ def build() -> int:
         (OUT / "index.html").write_text(env.get_template("archive.html").render(root="", **common), encoding="utf-8")
     (OUT / "feed.xml").write_text(write_feed(issues, cfg), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    # Family site: ask search engines and AI crawlers not to index it (pages also carry a noindex meta tag)
+    (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     print(f"Built {len(issues)} issue(s) → _site/")
     return len(issues)
 

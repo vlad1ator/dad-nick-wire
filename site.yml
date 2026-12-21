@@ -5,6 +5,7 @@ base_url: "https://vlad1ator.github.io/dad-nick-wire"
 repo_url: "https://github.com/vlad1ator/dad-nick-wire"
 
 # Optional shared reactions (👍 🤯 🔥). Leave blank to keep reactions on each device only.
-# The anon key is designed to be public: the table's row-level security (supabase/schema.sql) limits what it can do.
-supabase_url: ""
-supabase_anon_key: ""
+# This publishable key is designed to be public: row-level security on wire_reactions (supabase/schema.sql)
+# limits it to reading/adding/removing 3 emojis x 2 names. Nothing else in the project is open to it.
+supabase_url: "https://bsgpvsoupwrzxzvlwvkg.supabase.co"
+supabase_anon_key: "sb_publishable_n6YAvF-EFcB126K4shvMkg_wtHzuwJr"

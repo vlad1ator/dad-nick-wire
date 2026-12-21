@@ -39,9 +39,13 @@ I looked at the existing "RSS → LLM → static site on GitHub Actions" project
 - Secrets live only in Actions secrets. `.gitignore` covers `.env*`. Email recipients are a secret too.
 
 ## Reactions
-- **Supabase not provisioned.** Creating an account needs you. The full client code and `supabase/schema.sql` are ready, and adding two values to `site.yml` turns shared reactions on.
-- Until then, reactions are saved **per device** (localStorage) and still work and animate. Readers pick "Reacting as Dad/Nick" once.
-- Known trade-off: with Supabase on, anyone who has the site URL could add or remove reactions (no login). For a family toy this is acceptable, and the constraints keep junk out of the table.
+- **Shared via Supabase (set up 2026-12-20).** Project `dad-nick-wire` in Vlad's personal org (vladiator@gmail), us-west-1, free plan. Vlad chose to let other personal apps (PM Gym, Brain Feed) share this project later, so the table is `public.wire_reactions` and future apps should use their own schema or prefix, with nothing open to the public key.
+- Uses the new `sb_publishable_` key (sent only as `apikey`, not as a Bearer token).
+- Anyone with the site can add or remove reactions (no login). The constraints keep junk out, and a trigger caps the table at 20,000 rows. Supabase's security advisor reported no issues after setup.
+- Bug found and fixed while wiring this up: the inline config JSON was being HTML-escaped inside `<script>`, so the page silently ran in device-only mode. A test now covers it.
+
+## Discoverability
+- Pages are `noindex, nofollow, noarchive`, and `robots.txt` disallows everything. The repo stays public because free GitHub Pages requires it. It contains no surnames, ages, school or city.
 
 ## Music swap
 - No Spotify API in V1. Links are Spotify/YouTube **search** URLs, or a pasted `url`.

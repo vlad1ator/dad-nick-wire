@@ -102,6 +102,8 @@ def test_build_renders_site(sandbox, monkeypatch):
     assert "THE <span class=\"d\">DAD</span>" in html and "Mock Challenge" in html and 'data-emoji="🤯"' in html
     assert (out / "issues/2026-12-20/index.html").exists() and (out / "archive/index.html").exists()
     assert "<rss" in (out / "feed.xml").read_text()
+    assert "window.WIRE = {\"supabaseUrl\"" in html, "inline config must be raw JSON, not HTML-escaped"
+    assert 'name="robots" content="noindex' in html and (out / "robots.txt").exists()
 
 
 def test_empty_wire_model_env_uses_default(sandbox, monkeypatch):

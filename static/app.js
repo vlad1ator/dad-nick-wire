@@ -22,7 +22,12 @@
   const remote = Boolean(CFG.supabaseUrl && CFG.supabaseKey);
   const api = (path, opts = {}) => fetch(`${CFG.supabaseUrl}/rest/v1/${path}`, {
     ...opts,
-    headers: { apikey: CFG.supabaseKey, Authorization: `Bearer ${CFG.supabaseKey}`, "Content-Type": "application/json", ...(opts.headers || {}) },
+    headers: {
+      apikey: CFG.supabaseKey,
+      // legacy anon keys are JWTs and go in Authorization too; new sb_publishable_ keys must not
+      ...(CFG.supabaseKey.startsWith("eyJ") ? { Authorization: `Bearer ${CFG.supabaseKey}` } : {}),
+      "Content-Type": "application/json", ...(opts.headers || {}),
+    },
   });
   const localKey = () => `wire-reactions-${ISSUE}`;
 
@@ -30,7 +35,7 @@
     if (!ISSUE) return;
     if (remote) {
       try {
-        const r = await api(`reactions?issue=eq.${encodeURIComponent(ISSUE)}&select=item_id,emoji,who`);
+        const r = await api(`wire_reactions?issue=eq.${encodeURIComponent(ISSUE)}&select=item_id,emoji,who`);
         if (r.ok) {
           state = {};
           for (const row of await r.json()) (state[`${row.item_id}|${row.emoji}`] ||= []).push(row.who);
@@ -71,10 +76,10 @@
     const row = { issue: ISSUE, item_id: item, emoji, who };
     try {
       if (on) {
-        await api("reactions?on_conflict=issue,item_id,emoji,who", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(row) });
+        await api("wire_reactions?on_conflict=issue,item_id,emoji,who", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(row) });
       } else {
         const q = Object.entries(row).map(([k, v]) => `${k}=eq.${encodeURIComponent(v)}`).join("&");
-        await api(`reactions?${q}`, { method: "DELETE" });
+        await api(`wire_reactions?${q}`, { method: "DELETE" });
       }
     } catch (e) { console.warn("reaction not saved", e); }
   }

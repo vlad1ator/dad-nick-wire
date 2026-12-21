@@ -72,11 +72,15 @@ Edit [`music.yml`](music.yml) (the ✏️ pencil on github.com works on a phone)
 
 ## 🔥 Reactions
 
-They work immediately, but each browser keeps its own (localStorage), so Dad's 🤯 doesn't reach Nick's phone. To share them:
-1. Create a free Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
-2. Put the project URL and **anon public** key in [`site.yml`](site.yml) (`supabase_url`, `supabase_anon_key`) and commit.
+Reactions are **shared**: tap 🤯 as Dad and Nick sees your "D" badge on his phone. Each reader taps **Reacting as Dad / Nick** once per device.
 
-The anon key is meant to be public. Row-level security plus check constraints limit the table to `👍/🤯/🔥` × `dad/nick`. Each reader taps **Reacting as Dad / Nick** once per device.
+They're stored in Supabase: project `dad-nick-wire` (ref `bsgpvsoupwrzxzvlwvkg`) in the *vladiator@gmail Org*, table `public.wire_reactions` (schema in [`supabase/schema.sql`](supabase/schema.sql)). The project is meant to be shared with other personal apps, which is why the table has a `wire_` prefix.
+
+The publishable key in [`site.yml`](site.yml) is public by design. Row-level security limits it to reading, adding and removing `👍/🤯/🔥` × `dad/nick` on this one table, and a trigger caps the table at 20,000 rows. To turn shared reactions off, blank `supabase_url` in `site.yml`; reactions then fall back to being saved per device.
+
+## 🙈 Not indexed
+
+Every page carries `<meta name="robots" content="noindex, nofollow, noarchive">` and the site serves a `robots.txt` that disallows all crawlers. Only people with the link should find it. The repo itself is public on GitHub (required for free Pages).
 
 ## 🗂 Layout
 
