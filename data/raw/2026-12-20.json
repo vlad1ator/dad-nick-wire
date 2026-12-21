@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "fetched_at": "2026-12-21T02:57:22+00:00",
+  "fetched_at": "2026-12-21T03:44:06+00:00",
   "items": [
     {
       "title": "Minecraft: Java Edition 26.4.1",
@@ -102,17 +102,6 @@
       "summary": "Grow your farming dreams in Farm it!, a multiplayer Minecraft farming experience from GoE-craft. Plant crops, raise animals, craft goods, and sell your harvest to turn a small plot into a thriving farm. Complete export deliveries to expand, unlock new crops and recipes, and discover seasonal additions that change monthly, while your plants and animals keep growing even when you’re offline. Share a village with up to six players, visit friends’ farms, tackle export goals together, and compete in mini-games and on leaderboards. Find Farm it! in the Minecraft server tab today - your virtual…",
       "image": null,
       "id": "f17b316d34",
-      "section": "minecraft",
-      "source": "Minecraft.net",
-      "source_id": "mc-news"
-    },
-    {
-      "title": "Minecraft: Java Edition 26.4.1",
-      "url": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4-1",
-      "published": "2026-12-17T15:00:00+00:00",
-      "summary": "Minecraft 26.4.1",
-      "image": null,
-      "id": "f997addaf0",
       "section": "minecraft",
       "source": "Minecraft.net",
       "source_id": "mc-news"
@@ -344,43 +333,10 @@
       "source_id": "yt-markrober"
     },
     {
-      "title": "This solution defies* expectations",
-      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
-      "published": "2026-12-16T22:51:55+00:00",
-      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
-      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
-      "id": "523153ff15",
-      "section": "science",
-      "source": "3Blue1Brown",
-      "source_id": "yt-3b1b"
-    },
-    {
-      "title": "16 ants on a circle",
-      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
-      "published": "2026-12-11T14:39:45+00:00",
-      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
-      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
-      "id": "7b060c5b5a",
-      "section": "science",
-      "source": "3Blue1Brown",
-      "source_id": "yt-3b1b"
-    },
-    {
-      "title": "It Took 2 HELICOPTERS and 4 YEARS to make this video (U.S. Coast Guard) - Smarter Every Day 319",
-      "url": "https://www.youtube.com/watch?v=wuKlZtYJzCA",
-      "published": "2026-12-19T15:01:27+00:00",
-      "summary": "Get a sticker: Smarter Every Day on Patreon: http://www.patreon.com/smartereveryday Click here if you're interested in subscribing: http://bit.ly/Subscribe2SED Smarter Every Day On Instagram http://www.instagram.com/smartereveryday Ambiance, audio and musicy things by: Gordon McGladdery https://www.ashellinthepit.com/ http://ashellinthepit.bandcamp.com/ If you feel like this video was worth your time and added value to your life, please SHARE THE VIDEO! If you REALLY liked it, feel free to pitch a few dollars Smarter Every Day by becoming a Patron. http://www.patreon.com/smartereveryday Warm…",
-      "image": "https://i4.ytimg.com/vi/wuKlZtYJzCA/hqdefault.jpg",
-      "id": "0fa44ba953",
-      "section": "science",
-      "source": "SmarterEveryDay",
-      "source_id": "yt-smartereveryday"
-    },
-    {
       "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
       "url": "https://github.com/hitxueliang/cancel-without-pain",
       "published": "2026-12-20T14:40:15+00:00",
-      "summary": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 140 # Comments: 13",
+      "summary": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 143 # Comments: 14",
       "image": null,
       "id": "7e442170b5",
       "section": "vibecode",
@@ -402,7 +358,7 @@
       "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
       "url": "https://github.com/gianklug/esp-dect",
       "published": "2026-12-20T02:43:03+00:00",
-      "summary": "Article URL: https://github.com/gianklug/esp-dect Comments URL: https://news.ycombinator.com/item?id=50972864 Points: 150 # Comments: 49",
+      "summary": "Article URL: https://github.com/gianklug/esp-dect Comments URL: https://news.ycombinator.com/item?id=50972864 Points: 150 # Comments: 52",
       "image": null,
       "id": "03fe379ab2",
       "section": "vibecode",
@@ -424,7 +380,7 @@
       "title": "Show HN: Supergif – Rethinking GIF compression 38 years later",
       "url": "https://github.com/jordanful/supergif",
       "published": "2026-12-18T13:13:40+00:00",
-      "summary": "Article URL: https://github.com/jordanful/supergif Comments URL: https://news.ycombinator.com/item?id=50950997 Points: 167 # Comments: 43",
+      "summary": "Article URL: https://github.com/jordanful/supergif Comments URL: https://news.ycombinator.com/item?id=50950997 Points: 169 # Comments: 44",
       "image": null,
       "id": "3f0b682d17",
       "section": "vibecode",
@@ -435,7 +391,7 @@
       "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
       "url": "https://mightycamera.com/pro",
       "published": "2026-12-17T17:41:40+00:00",
-      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 210 # Comments: 67",
+      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 215 # Comments: 67",
       "image": null,
       "id": "c85fd41d61",
       "section": "vibecode",
@@ -471,14 +427,13 @@
     "satisfactory-steam": "ok 2/10",
     "first-blog": "ok 5/5",
     "chiefdelphi-top": "ok 5/30",
-    "ftc-reddit": "error https://www.reddit.com/r/FTC/top/.rss?t=week: HTTPError: 404 Client Error: Not Found for url: https://www.reddit.com/r/FTC/top/.rss?t=week",
     "lerobot-releases": "ok 2/10",
     "hf-blog-robotics": "ok 1/100",
     "yt-veritasium": "ok 2/15",
     "yt-stevemould": "ok 1/15",
     "yt-markrober": "ok 2/15",
-    "yt-3b1b": "ok 2/15",
-    "yt-smartereveryday": "ok 1/15",
+    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
+    "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
   }
