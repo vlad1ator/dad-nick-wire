@@ -13,9 +13,9 @@ Every Sunday morning (Pacific), a GitHub Action:
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](docs/screenshots/desktop.png) | ![Phone](docs/screenshots/mobile.png) |
+| ![Desktop](docs/screenshots/desktop.jpg) | ![Phone](docs/screenshots/mobile.jpg) |
 
-![Build challenge and music swap](docs/screenshots/challenge.png)
+![Build challenge and music swap](docs/screenshots/challenge.jpg)
 
 ---
 
