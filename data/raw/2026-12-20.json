@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "fetched_at": "2026-12-21T04:06:15+00:00",
+  "fetched_at": "2026-12-21T04:53:57+00:00",
   "items": [
     {
       "title": "Minecraft: Java Edition 26.4.1",
@@ -278,21 +278,65 @@
       "source_id": "hf-blog-robotics"
     },
     {
-      "title": "A Pump With No Moving Parts",
-      "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
-      "published": "2026-12-10T19:09:50+00:00",
-      "summary": "Learn more and apply to Jane Street’s WiSE program in Hong Kong: https://jane-st.co/SteveMould-WiSE-HKG-2027 A Knudsen Pump uses microscopic channels that kill thew fluid model of a gas in a way that seems to defy the second law of thermodynamics in a Maxwell's Demon sort of way. It happens to aerogel and also solve lilies. Thanks to Grant Sanderson from 3B2B for making his excellent maths animation software, manim, available to everyone. Check out his channel here: https://www.youtube.com/@3blue1brown And get manim here: https://github.com/3b1b/manim Thank you Shanyu Zhao for sharing all…",
-      "image": "https://i2.ytimg.com/vi/Qltb4iDnizw/hqdefault.jpg",
-      "id": "6da5074e2b",
+      "title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "published": "2026-12-15T14:00:07+00:00",
+      "summary": "Why is a publically available operating system controlling some of the most important machines on the planet?",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "id": "de2220c5bc",
       "section": "science",
-      "source": "Steve Mould",
-      "source_id": "yt-stevemould"
+      "source": "Veritasium",
+      "source_id": "yt-veritasium"
+    },
+    {
+      "title": "What produces most of the oxygen on Earth?",
+      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+      "published": "2026-12-09T14:38:37+00:00",
+      "summary": "One organism on Earth produces 20% percent of the total oxygen. Do you know what it is? Last year, we launched Elements of Truth on Kickstarter. We’re now in the final stages of production, and Kickstarter rewards are shipping soon. If you missed the campaign, you can order your copy now in the US, and pre-order everywhere else - https://ve42.co/YTOS If you backed us on Kickstarter, don’t worry, your game will ship before any pre-orders are fulfilled.",
+      "image": "https://i3.ytimg.com/vi/2i-S2N7cENw/hqdefault.jpg",
+      "id": "3de461e76f",
+      "section": "science",
+      "source": "Veritasium",
+      "source_id": "yt-veritasium"
+    },
+    {
+      "title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "published": "2026-12-16T22:51:55+00:00",
+      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
+      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
+      "id": "523153ff15",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "16 ants on a circle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+      "published": "2026-12-11T14:39:45+00:00",
+      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
+      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
+      "id": "7b060c5b5a",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "It Took 2 HELICOPTERS and 4 YEARS to make this video (U.S. Coast Guard) - Smarter Every Day 319",
+      "url": "https://www.youtube.com/watch?v=wuKlZtYJzCA",
+      "published": "2026-12-19T15:01:27+00:00",
+      "summary": "Get a sticker: Smarter Every Day on Patreon: http://www.patreon.com/smartereveryday Click here if you're interested in subscribing: http://bit.ly/Subscribe2SED Smarter Every Day On Instagram http://www.instagram.com/smartereveryday Ambiance, audio and musicy things by: Gordon McGladdery https://www.ashellinthepit.com/ http://ashellinthepit.bandcamp.com/ If you feel like this video was worth your time and added value to your life, please SHARE THE VIDEO! If you REALLY liked it, feel free to pitch a few dollars Smarter Every Day by becoming a Patron. http://www.patreon.com/smartereveryday Warm…",
+      "image": "https://i4.ytimg.com/vi/wuKlZtYJzCA/hqdefault.jpg",
+      "id": "0fa44ba953",
+      "section": "science",
+      "source": "SmarterEveryDay",
+      "source_id": "yt-smartereveryday"
     },
     {
       "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
       "url": "https://github.com/hitxueliang/cancel-without-pain",
       "published": "2026-12-20T14:40:15+00:00",
-      "summary": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 143 # Comments: 14",
+      "summary": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 144 # Comments: 14",
       "image": null,
       "id": "7e442170b5",
       "section": "vibecode",
@@ -336,7 +380,7 @@
       "title": "Show HN: Supergif – Rethinking GIF compression 38 years later",
       "url": "https://github.com/jordanful/supergif",
       "published": "2026-12-18T13:13:40+00:00",
-      "summary": "Article URL: https://github.com/jordanful/supergif Comments URL: https://news.ycombinator.com/item?id=50950997 Points: 169 # Comments: 44",
+      "summary": "Article URL: https://github.com/jordanful/supergif Comments URL: https://news.ycombinator.com/item?id=50950997 Points: 170 # Comments: 44",
       "image": null,
       "id": "3f0b682d17",
       "section": "vibecode",
@@ -347,7 +391,7 @@
       "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
       "url": "https://mightycamera.com/pro",
       "published": "2026-12-17T17:41:40+00:00",
-      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 215 # Comments: 68",
+      "summary": "Article URL: https://mightycamera.com/pro Comments URL: https://news.ycombinator.com/item?id=50939404 Points: 216 # Comments: 68",
       "image": null,
       "id": "c85fd41d61",
       "section": "vibecode",
@@ -385,11 +429,11 @@
     "chiefdelphi-top": "ok 5/30",
     "lerobot-releases": "ok 2/10",
     "hf-blog-robotics": "ok 1/100",
-    "yt-veritasium": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
-    "yt-stevemould": "ok 1/15",
+    "yt-veritasium": "ok 2/15",
+    "yt-stevemould": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A",
     "yt-markrober": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg",
-    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
-    "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
   }

@@ -1,122 +1,121 @@
 {
   "issue_no": 1,
   "date": "2026-12-20",
-  "headline": "Fresh off the wire",
-  "intro": "This week's picks from the feeds (auto-curated: the AI editor was offline).",
+  "headline": "Hotfix season: the oxygen, the snow, and the underground rain",
+  "intro": "Minecraft shipped four release candidates for one hotfix, which tells you how much the last update broke. Meanwhile the rest of the feed is a mix of holiday patches, robot arms and a $5 chip that does a job it was never built for.",
   "items": [
     {
-      "id": "6da5074e2b",
-      "section": "science",
-      "title": "A Pump With No Moving Parts",
-      "original_title": "A Pump With No Moving Parts",
-      "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
-      "source": "Steve Mould",
-      "published": "2026-12-10T19:09:50+00:00",
-      "image": "https://i2.ytimg.com/vi/Qltb4iDnizw/hqdefault.jpg",
-      "blurb": "Learn more and apply to Jane Street’s WiSE program in Hong Kong: https://jane-st.co/SteveMould-WiSE-HKG-2027 A Knudsen Pump uses microscopic channels that kill thew fluid model of a gas in a way that seems to defy the second law of thermodynamics in a Maxwell'",
-      "ask": ""
-    },
-    {
-      "id": "47e3fc3298",
+      "id": "3115316a61",
       "section": "minecraft",
-      "title": "Minecraft Dungeons now available on iOS",
-      "original_title": "Minecraft Dungeons now available on iOS",
-      "url": "https://www.minecraft.net/en-us/article/minecraft-dungeons-now-available-on-ios",
-      "source": "Minecraft.net",
-      "published": "2026-12-18T18:00:39+00:00",
-      "image": null,
-      "blurb": "Minecraft Dungeons is now available on iOS! Learn more about the game and how to get it in this article.",
-      "ask": ""
+      "title": "Java 26.4.1 finally stops the underground rain",
+      "original_title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "source": "Minecraft Java patch notes",
+      "published": "2026-12-17T14:36:40.000Z",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "blurb": "Mojang's hotfix for the Deep Freeze update fixes crashes, Realms problems and rain that fell underground. It took four release candidates to get there, with RC4 saying it may be the final build if no new critical bugs turn up.",
+      "ask": "How does rain even get generated underground in a voxel game, and what would it take to make that happen by accident?"
     },
     {
-      "id": "786396b5e2",
-      "section": "lerobot",
-      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "original_title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "source": "Hugging Face blog",
-      "published": "2026-12-15T15:47:52+00:00",
+      "id": "de2220c5bc",
+      "section": "science",
+      "title": "Why does everything important run on Linux?",
+      "original_title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "source": "Veritasium",
+      "published": "2026-12-15T14:00:07+00:00",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "blurb": "Veritasium asks why a publicly available operating system ends up controlling some of the most important machines on the planet. The summary is short, so the real answer is in the video.",
+      "ask": "Would you trust a control system you could read every line of more than one you couldn't?"
+    },
+    {
+      "id": "3de461e76f",
+      "section": "science",
+      "title": "One organism makes about 20% of Earth's oxygen",
+      "original_title": "What produces most of the oxygen on Earth?",
+      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+      "source": "Veritasium",
+      "published": "2026-12-09T14:38:37+00:00",
+      "image": "https://i3.ytimg.com/vi/2i-S2N7cENw/hqdefault.jpg",
+      "blurb": "Veritasium's question: which organism produces roughly a fifth of the planet's oxygen? The source doesn't name the answer in the summary, so it's worth watching for the reveal.",
+      "ask": "Guess the answer before you click. Is it a tree, a plankton, or something you'd never think of?"
+    },
+    {
+      "id": "8c0fe3a1a3",
+      "section": "first",
+      "title": "FIRST previews 2027 Game Manual rule changes",
+      "original_title": "2027 Game Manual Updates",
+      "url": "https://www.firstinspires.org/community-blog/2027-game-manual-updates",
+      "source": "FIRST Community Blog",
+      "published": "2026-12-17T16:55:11+00:00",
       "image": null,
-      "blurb": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "ask": ""
+      "blurb": "Ahead of Kickoff for the BIOCORE presented by Haas season, FIRST published an early look at updates to the Game Manual and its rule philosophy. Teams plan their season around these details, so the early read matters.",
+      "ask": "Do you think rule changes announced before Kickoff make teams more or less creative?"
+    },
+    {
+      "id": "27a18b4eea",
+      "section": "first",
+      "title": "A 32:1 cycloidal drive built for robot wrists and arms",
+      "original_title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-17T20:06:07+00:00",
+      "image": null,
+      "blurb": "SDS is selling the Cyclone 32, a 32:1 reduction cycloidal drive with a 1/2 inch hex input and direct motor-mount adapters. Each unit is assembled in-house and comes pre-greased.",
+      "ask": "What would you design first with a compact 32:1 reduction, a wrist or a swerve module?"
+    },
+    {
+      "id": "3acdf78d46",
+      "section": "first",
+      "title": "Claude and build123d designed a Falcon 500 clock mechanism",
+      "original_title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
+      "url": "https://www.chiefdelphi.com/t/claude-build123d-and-i-designed-a-falcon-500-clock-mechanism-driving-cad-is-going-to-be-completely-different-soon/527078",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-15T16:43:57+00:00",
+      "image": null,
+      "blurb": "A Chief Delphi poster used Claude with the build123d CAD library to design a clock mechanism for a Falcon 500 motor, and argues that driving CAD is about to change. The post is candid about how controversial AI is in FIRST.",
+      "ask": "Is a CAD assistant a shortcut or just a faster pencil, and where would you draw that line on a team?"
     },
     {
       "id": "8f9002d264",
       "section": "first",
-      "title": "Elastic 2027: A New Family",
+      "title": "Elastic, the FRC driver dashboard, starts 2027 beta",
       "original_title": "Elastic 2027: A New Family",
       "url": "https://www.chiefdelphi.com/t/elastic-2027-a-new-family/527233",
       "source": "Chief Delphi (top this week)",
       "published": "2026-12-18T20:53:13+00:00",
       "image": null,
-      "blurb": "I am excited to begin the 2027 beta testing for Elastic. For those unfamiliar, Elastic is a Flutter-based driver dashboard designed for use behind the glass at competitions. Elastic was released in the Fall of 2023 and has grown to be the most widely used driv",
-      "ask": ""
+      "blurb": "The creator announced 2027 beta testing for Elastic, a Flutter-based driver dashboard for use behind the glass at competitions. It was released in fall 2023 and is now the most widely used driver dashboard in FRC.",
+      "ask": "What's the one piece of driver feedback you'd want on a dashboard before a match?"
     },
     {
-      "id": "5596e08275",
-      "section": "satisfactory",
-      "title": "FICSMAS Hotfix v1.2.5.3",
-      "original_title": "FICSMAS Hotfix v1.2.5.3",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134510",
-      "source": "Satisfactory on Steam",
-      "published": "2026-12-15T17:24:54+00:00",
-      "image": null,
-      "blurb": "Hi Pioneers! Today’s patch is a last-minute critical hotfix for the FICSMAS event to fix the issue where the Snow Dispenser wasn’t working, additionally we included a potential fix for Window’s Smart App Control preventing the application from launching in som",
-      "ask": ""
-    },
-    {
-      "id": "7e442170b5",
+      "id": "e1ed1a90e3",
       "section": "vibecode",
-      "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
-      "original_title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
-      "url": "https://github.com/hitxueliang/cancel-without-pain",
+      "title": "A browser where webpages live on an infinite canvas",
+      "original_title": "Show HN: A web browser for going down rabbit holes",
+      "url": "https://news.ycombinator.com/item?id=50975131",
       "source": "Show HN (100+ points)",
-      "published": "2026-12-20T14:40:15+00:00",
+      "published": "2026-12-20T09:50:06+00:00",
       "image": null,
-      "blurb": "Article URL: https://github.com/hitxueliang/cancel-without-pain Comments URL: https://news.ycombinator.com/item?id=50977377 Points: 143 # Comments: 14",
-      "ask": ""
-    },
-    {
-      "id": "d64670ef82",
-      "section": "minecraft",
-      "title": "New on Java Realms: Java Realms Day Across the World",
-      "original_title": "New on Java Realms: Java Realms Day Across the World",
-      "url": "https://www.minecraft.net/en-us/article/new-on-java-realms-festive-edition-2026",
-      "source": "Minecraft.net",
-      "published": "2026-12-18T14:30:59+00:00",
-      "image": null,
-      "blurb": "Celebrate Java Realms Day with seven festive Minecraft Java Realms maps and absolutely zero coal! Join Sabine and Oskar as they set aside their pranks to compare delightfully blocky holiday traditions from Denmark and Sweden, complete with beetroot soup for th",
-      "ask": ""
-    },
-    {
-      "id": "e43d277fcc",
-      "section": "lerobot",
-      "title": "Release v0.7.1",
-      "original_title": "Release v0.7.1",
-      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
-      "source": "LeRobot releases",
-      "published": "2026-12-10T16:25:50+00:00",
-      "image": "https://avatars.githubusercontent.com/in/15368?s=60&v=4",
-      "blurb": "⚠️ Breaking changes (v0.7.0 -> v0.7.1) Trackio on by default ( #5217 ): logged-in users' runs now sync to a private <user>/lerobot-trackio Space. Use --trackio.push_to_hub=false to keep runs local, or --trackio.enable=false to disable. Explicit consent for cus",
-      "ask": ""
+      "blurb": "Canvas Browser replaces tabs with webpages placed on an infinite canvas, built by a solo developer who wanted to apply canvas-style UX to browsing. It's a Show HN project, so it's early, but the idea is easy to picture.",
+      "ask": "Does a spatial layout help you think, or does it just make more places to lose things?"
     }
   ],
   "challenge": {
-    "title": "Redstone Coin Flip",
+    "title": "Redstone Clock, Two Coasts",
     "kind": "redstone",
-    "tagline": "Build a fair random 50/50 in vanilla Minecraft.",
-    "setup": "Both in the same world (Nick's server or a LAN/Realm), or each in a creative world.",
-    "dad": "Argue about what 'fair' means and come up with a test: 20 flips, then count.",
-    "nick": "Build the randomizer (dropper with 1 item + 1 junk item, or a hopper-clock trick).",
+    "tagline": "Build a clock that ticks at a rate you can predict, then argue about why it drifts.",
+    "setup": "Both open Minecraft Java (26.4.1 if you can update), a superflat or creative world, and a voice call with screen share. Each person needs a stack of redstone, repeaters and a few torches.",
+    "dad": "Build a basic repeater clock: a loop of repeaters and a torch that pulses on a set delay. Set the repeater delay to 1 tick and time how many pulses land in 60 seconds using the game's clock or a stopwatch.",
+    "nick": "Build the same loop with a different repeater delay (2, 3 or 4 ticks). Count pulses over the same window and report the number. Then flip the loop with a second signal source and see if it stops or speeds up.",
     "steps": [
-      "5 min: each sketches one randomizer idea in chat",
-      "15 min: build both, side by side",
-      "5 min: 20 flips each, tally heads/tails",
-      "5 min: decide whose is 'more random' and why"
+      "5 min: Both create a flat world and build a simple torch-and-repeater loop.",
+      "10 min: Each set a different repeater delay and get the loop pulsing.",
+      "10 min: Count pulses over one minute and compare notes on the call.",
+      "5 min: Add a second input or extra repeater and predict what happens before testing it."
     ],
-    "win": "Closest to 10/10 after 20 flips. (Then talk about why exactly 10/10 is actually suspicious.)",
-    "bonus": "Make it a 1-in-6 dice with a lamp display.",
-    "inspired_by": null
+    "win": "You both have working clocks with different tick rates, and you can explain the difference in pulse counts from the repeater delay setting.",
+    "bonus": "Build a clock that ticks once every 10 seconds using only repeaters and a single torch."
   },
   "music": {
     "week": "2026-12-20",
@@ -126,19 +125,19 @@
     "notes_for_dad": "",
     "guest": [
       {
-        "title": "Sweden",
-        "artist": "C418",
-        "note": "The Minecraft title theme. It's ambient and patient, like a world that hasn't spawned anything yet."
+        "title": "Here Comes the Sun",
+        "artist": "The Beatles",
+        "note": "A tune about the seasons that a physics dad and a Minecraft teen can both hum while the redstone runs."
       },
       {
-        "title": "The Robots",
-        "artist": "Kraftwerk",
-        "note": "1978. Germans in red shirts predicted your robot arm."
+        "title": "Money for Nothing",
+        "artist": "Dire Straits",
+        "note": "A classic guitar track about tinkering that suits a build session."
       },
       {
         "title": "Harder, Better, Faster, Stronger",
         "artist": "Daft Punk",
-        "note": "Basically a changelog you can dance to."
+        "note": "A robot-themed track that matches the robotics side of this issue."
       }
     ]
   },
@@ -174,9 +173,12 @@
       "color": "#A57BFF"
     }
   },
-  "curated_by": "fallback",
-  "model": null,
-  "usage": null,
+  "curated_by": "claude-api",
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "input_tokens": 8113,
+    "output_tokens": 2102
+  },
   "sources_status": {
     "mc-java-patchnotes": "ok 4/433",
     "mc-news": "ok 5/10",
@@ -185,13 +187,13 @@
     "chiefdelphi-top": "ok 5/30",
     "lerobot-releases": "ok 2/10",
     "hf-blog-robotics": "ok 1/100",
-    "yt-veritasium": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA",
-    "yt-stevemould": "ok 1/15",
+    "yt-veritasium": "ok 2/15",
+    "yt-stevemould": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A",
     "yt-markrober": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg",
-    "yt-3b1b": "error https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
-    "yt-smartereveryday": "error https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA: HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
     "hn-show": "ok 8/20",
     "simonw": "ok 0/15"
   },
-  "generated_at": "2026-12-21T04:06:30+00:00"
+  "generated_at": "2026-12-21T04:54:10+00:00"
 }
