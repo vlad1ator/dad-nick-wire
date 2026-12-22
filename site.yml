@@ -9,3 +9,6 @@ repo_url: "https://github.com/vlad1ator/dad-nick-wire"
 # limits it to reading/adding/removing 3 emojis x 2 names. Nothing else in the project is open to it.
 supabase_url: "https://bsgpvsoupwrzxzvlwvkg.supabase.co"
 supabase_anon_key: "sb_publishable_n6YAvF-EFcB126K4shvMkg_wtHzuwJr"
+
+# Picks and tracks dropped from a phone. Turn on AFTER running supabase/drops.sql and setting both drop codes.
+drops: false

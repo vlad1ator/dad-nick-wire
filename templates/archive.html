@@ -1,20 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Archive · {{ site.title }}{% endblock %}
+{% from "_mast.html" import mast %}
+{% block title %}All issues · {{ site.title }}{% endblock %}
 {% block body %}
-<header class="mast mast-small">
-  <div class="wrap">
-    <div class="kicker"><span>THE ARCHIVE</span><span>·</span><span>{{ issues | length }} issue{{ '' if issues|length == 1 else 's' }}</span></div>
-    <h1 class="logo"><a href="{{ root }}">THE <span class="d">DAD</span> <span class="amp">&amp;</span> <span class="n">NICK</span> WIRE</a></h1>
-  </div>
-</header>
+{{ mast(root, who=False, small=True) }}
 <main class="wrap">
   {% if not issues %}<p class="intro">No issues yet. The first one drops on Sunday morning.</p>{% endif %}
   <ol class="archive">
     {% for i in issues %}
     <li><a href="{{ root }}issues/{{ i.date }}/">
-      <span class="a-no">#{{ '%02d' % i.issue_no }}</span>
-      <span class="a-main"><b>{{ i.headline }}</b><span class="muted">{{ i.date | nicedate }} · 🛠 {{ i.challenge.title }}</span></span>
-      <span class="a-emoji">{% for it in i['items'] %}{{ i.sections[it.section].emoji }}{% endfor %}</span>
+      <span class="px">#{{ '%02d' % i.issue_no }}</span>
+      <span><b>{{ i.headline }}</b><span class="muted">{{ i.date | nicedate }}{% if i.challenge.title %} · 2P: {{ i.challenge.title }}{% endif %}</span></span>
     </a></li>
     {% endfor %}
   </ol>

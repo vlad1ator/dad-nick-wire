@@ -3,13 +3,16 @@
 # Each source can list several urls: the first one that answers wins (official sites move their feeds).
 # lookback_days: how far back to look. Slow sources (FIRST, releases) get a longer window.
 # filter: optional regex; only items whose title/summary match are kept.
+# image: optional fallback picture (the publisher's own art) for sources whose posts have none.
 
 sections:
   minecraft:   {label: "Minecraft",       emoji: "⛏️", color: "#5BC236"}
   satisfactory: {label: "Satisfactory",   emoji: "🏭", color: "#F9A23B"}
   first:       {label: "FIRST Robotics",  emoji: "🤖", color: "#3D8BFF"}
   lerobot:     {label: "Robot Arms",      emoji: "🦾", color: "#FF4FA3"}
-  science:     {label: "Science Pick",    emoji: "🔬", color: "#FFD23F"}
+  science:     {label: "Science",         emoji: "🔬", color: "#FFD23F"}
+  hardware:    {label: "PCs & Servers",   emoji: "🖥️", color: "#5CC8FF"}
+  builds:      {label: "Builds & Hacks",  emoji: "🔧", color: "#FF7A45"}
   vibecode:    {label: "Vibecode / AI",   emoji: "⚡", color: "#A57BFF"}
 
 sources:
@@ -35,7 +38,8 @@ sources:
     section: satisfactory
     name: Satisfactory on Steam
     kind: steam
-    urls: ["https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=526870&count=10&maxlength=800&format=json"]
+    urls: ["https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=526870&count=10&maxlength=0&format=json"]
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/library_hero.jpg"
     lookback_days: 30
     max_items: 4
 
@@ -110,6 +114,53 @@ sources:
     urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA"]
     lookback_days: 21
     max_items: 2
+
+  - id: yt-practicalengineering
+    section: science
+    name: Practical Engineering
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCMOqf8ab-42UUQIdVoKwjlQ"]
+    lookback_days: 14
+    max_items: 1
+  - id: quanta
+    section: science
+    name: Quanta Magazine
+    kind: rss
+    urls: ["https://www.quantamagazine.org/feed/"]
+    lookback_days: 10
+    max_items: 4
+
+  # ---------- PCs, servers, homelab ----------
+  - id: servethehome
+    section: hardware
+    name: ServeTheHome
+    kind: rss
+    urls: ["https://www.servethehome.com/feed/"]
+    lookback_days: 8
+    max_items: 4
+  - id: jeffgeerling
+    section: hardware
+    name: Jeff Geerling
+    kind: rss
+    urls: ["https://www.jeffgeerling.com/blog.xml"]
+    lookback_days: 16
+    max_items: 4
+
+  # ---------- People who build things ----------
+  - id: hackaday
+    section: builds
+    name: Hackaday
+    kind: rss
+    urls: ["https://hackaday.com/blog/feed/"]
+    lookback_days: 7
+    max_items: 7
+  - id: yt-stuffmadehere
+    section: builds
+    name: Stuff Made Here
+    kind: rss
+    urls: ["https://www.youtube.com/feeds/videos.xml?channel_id=UCj1VqrHhDte54oLgPG4xpuQ"]
+    lookback_days: 21
+    max_items: 1
 
   # ---------- Vibecoding / AI tools ----------
   - id: hn-show

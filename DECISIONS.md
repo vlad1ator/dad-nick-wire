@@ -39,7 +39,7 @@ I looked at the existing "RSS → LLM → static site on GitHub Actions" project
 - Secrets live only in Actions secrets. `.gitignore` covers `.env*`. Email recipients are a secret too.
 
 ## Reactions
-- **Shared via Supabase (set up 2026-12-20).** Project `vlad-personal` (originally created as `dad-nick-wire`, renamed by Vlad) in Vlad's personal org (vladiator@gmail), us-west-1, free plan. Vlad chose to let other personal apps (PM Gym, Brain Feed) share this project later, so the table is `public.wire_reactions` and future apps should use their own schema or prefix, with nothing open to the public key.
+- **Shared via Supabase (set up 2026-12-20).** Project `vlad-personal` (originally created as `dad-nick-wire`, renamed by Vlad) in Vlad's personal org, us-west-1, free plan. Vlad chose to let other personal apps (PM Gym, Brain Feed) share this project later, so the table is `public.wire_reactions` and future apps should use their own schema or prefix, with nothing open to the public key.
 - Uses the new `sb_publishable_` key (sent only as `apikey`, not as a Bearer token).
 - Anyone with the site can add or remove reactions (no login). The constraints keep junk out, and a trigger caps the table at 20,000 rows. Supabase's security advisor reported no issues after setup.
 - Bug found and fixed while wiring this up: the inline config JSON was being HTML-escaped inside `<script>`, so the page silently ran in device-only mode. A test now covers it.

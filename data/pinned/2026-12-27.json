@@ -1,0 +1,179 @@
+{
+  "note": "Hand-finished issue. If this file exists on Sunday, the workflow publishes it instead of calling the API. Delete it to let the model write the issue.",
+  "headline": "It works by wobbling",
+  "lead": {
+    "id": "27a18b4eea",
+    "short": "Wobble gearbox",
+    "toy": "wobble",
+    "story": [
+      "This gearbox is three inches across and an inch thick. That's a hockey puck, exactly. Its makers put 250 pounds on the end of a one-foot lever and it didn't break.",
+      "Ordinary gearboxes get strong by stacking gear on gear. A cycloidal drive has one bumpy disc that never properly spins. It wobbles around a ring of pins, and the ring has one more pin than the disc has bumps, so every wobble leaves the disc one bump behind. Thirty-two wobbles, one turn, 32 times the push.",
+      "It's called the Cyclone 32, it's meant for the arms on FRC robots, and it starts shipping this week. Wind one yourself."
+    ],
+    "ask": "Robot shoulder: one wobbling disc you can't see into, or a stack of plain gears you can fix at a competition?"
+  },
+  "items": [
+    {
+      "id": "568ae57c5f",
+      "short": "Mac on a Pi",
+      "title": "macOS now runs on a Raspberry Pi. Badly.",
+      "blurb": "This isn't emulation. It boots straight on the Pi. The desktop crawled along at one or two frames a second, and one version of the graphics code drew random objects on the screen. Before the write-up was even finished, somebody had it up to 10."
+    },
+    {
+      "id": "df33c45a3f",
+      "short": "Impossible asteroids",
+      "title": "66 asteroids that should be in pieces",
+      "blurb": "Most big asteroids are loose rubble. Spin one faster than once every 2.2 hours and it ought to fly apart. A new telescope found 66 that ignore the rule. Two are over a mile wide and do a full spin about every five minutes."
+    },
+    {
+      "id": "3115316a61",
+      "short": "Mobs are back",
+      "title": "Your old world was safe because of a bug",
+      "blurb": "After the last big update, hostile mobs stopped spawning in chunks made in older versions. Java 26.4.1 puts them back. It also stops the rain falling inside caves."
+    },
+    {
+      "id": "0423955134",
+      "short": "NES lottery",
+      "title": "The NES almost sold lottery tickets",
+      "blurb": "In 1991 Minnesota nearly let people play the state lottery from the couch, with a special cartridge and a modem that sat under the console. The idea of children gambling on a Nintendo killed it. A demo cartridge turned up this year."
+    },
+    {
+      "id": "786396b5e2",
+      "short": "Self-taught arm",
+      "title": "This arm learned its job in a simulation",
+      "blurb": "It puts a pen in a mug and hands you a snack bar. Nobody ever showed it how on the real arm. The whole brain runs on an 8 GB Jetson next to it, on about 21 watts."
+    },
+    {
+      "id": "3acdf78d46",
+      "section": "vibecode",
+      "short": "Blind clock",
+      "title": "An AI designed a clock it couldn't see",
+      "blurb": "A robotics mentor asked Claude for a clock driven by a robot motor. It wrote the whole mechanism as Python, blind, in a bit over an hour. He hasn't printed it yet. The cleverest part was his idea, not the AI's.",
+      "ask": "So who designed it?"
+    },
+    {
+      "id": "46b9328901",
+      "short": "FICSMAS",
+      "title": "Skipped December? FICSMAS kept your presents",
+      "blurb": "The Satisfactory calendar can be opened after the fact, so every reward is still there until January 18."
+    }
+  ],
+  "music": {
+    "notes_for_dad": "",
+    "notes_for_nick": "",
+    "guest": [
+      {
+        "title": "Spiral",
+        "artist": "Vangelis",
+        "note": "One pattern going around and around, slightly further along each time."
+      },
+      {
+        "title": "Around the World",
+        "artist": "Daft Punk",
+        "note": "The same three words 144 times. Also a gearbox."
+      },
+      {
+        "title": "Aria Math",
+        "artist": "C418",
+        "note": "From the Minecraft soundtrack. Sounds like creative mode at 1 a.m."
+      }
+    ]
+  },
+  "raw_items": [
+    {
+      "title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "published": "2026-12-17T20:06:07+00:00",
+      "summary": "Cyclone 32 - Cycloidal Drive Cyclone 32 is a 32:1 reduction cycloidal drive in a small, lightweight, and durable package with huge potential. Features include 1/2\" hex input and adapters for direct motor mounting. Each Cyclone 32 is assembled in-house at SDS, comes pre-greased and ready to drive your robot wrist, intake, arm or other mechanism design. More details available Cyclone 32 Product Page Arm joint example Slap down intake deploy example Slap down intake deploy with Jackshaft example The Cyclone 32 has been tested to over 18,000 cycles. Cycle Testing the Cyclone 32 Cycloidal Drive…",
+      "image": "https://cdn.shopify.com/s/files/1/0065/4308/1590/files/Cyclone32-staged-wallpaper.jpg?v=1797537730&width=1200",
+      "id": "27a18b4eea",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "macOS 27 runs on Raspberry Pi 5 (bare metal XNU)",
+      "url": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/",
+      "published": "2026-12-16T03:50:00+00:00",
+      "summary": "Over the weekend, I noticed a few new 'macOS on Raspberry Pi' projects in my feeds, most notably MacOS-on-Raspberry-Pi and ProjectMalum . I've seen plenty of emulator-based approaches to running one OS on a device it doesn't support, so even though it is technically interesting, I didn't pursue testing the former project, as it is based on iDroid and runs macOS within a stripped-down HLE (High-Level Emulation) layer. Instead, I spent a couple days tinkering with ProjectMalum, and at the end, had a functional, though very sluggish macOS 27.2 install booting natively on the Pi, with Metal GPU…",
+      "image": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/pi-5-macos-malum.jpg",
+      "id": "568ae57c5f",
+      "section": "hardware",
+      "source": "Jeff Geerling",
+      "source_id": "jeffgeerling"
+    },
+    {
+      "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+      "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+      "published": "2026-12-16T14:55:43+00:00",
+      "summary": "Newly discovered ‘superfast rotators’ are challenging what scientists assumed about the makeup of asteroids. The post These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They? first appeared on Quanta Magazine",
+      "image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Social.jpg",
+      "id": "df33c45a3f",
+      "section": "science",
+      "source": "Quanta Magazine",
+      "source_id": "quanta"
+    },
+    {
+      "title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "published": "2026-12-17T14:36:40.000Z",
+      "summary": "Today's forecast: No more underground rain! We're releasing Java Edition 26.4.1 to address issues found after the release of Deep Freeze, including crashes, Realms issues, and unwanted underground showers. Happy (a little bit drier) mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "extra": {
+        "version": "26.4.1",
+        "type": "release"
+      },
+      "id": "3115316a61",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "The NES Was Almost A Home Gambling System",
+      "url": "https://hackaday.com/2026/12/22/the-nes-was-almost-a-home-gambling-system/",
+      "published": "2026-12-22T15:00:08+00:00",
+      "summary": "Gambling on a games console sounds like a thoroughly modern problem, what with the modern obsession with loot boxes and tradeable skins and all that. Yet back in 1991, an …read more",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/NES-Console-Set_BG_white.jpg",
+      "id": "0423955134",
+      "section": "builds",
+      "source": "Hackaday",
+      "source_id": "hackaday"
+    },
+    {
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published": "2026-12-15T15:47:52+00:00",
+      "summary": "",
+      "image": "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/B6XIdSgjxasvDx-HgSSHe.png",
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "source": "Hugging Face blog",
+      "source_id": "hf-blog-robotics"
+    },
+    {
+      "title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
+      "url": "https://www.chiefdelphi.com/t/claude-build123d-and-i-designed-a-falcon-500-clock-mechanism-driving-cad-is-going-to-be-completely-different-soon/527078",
+      "published": "2026-12-15T16:43:57+00:00",
+      "summary": "I know that a lot of people are very upset about use of AI especially in FIRST applications. I understand. I am worried about the future as well. And yet, I don’t think that ignoring things is the right approach for anyone. To that end, I have been diving into AI, trying to understand what AIs can and can’t do. And in particular, what they can do with regard to CAD. As background, in addition to having driven CAD professionally since 1991, I have taught hundreds of FIRST kids to use CAD over the years. I have been involved in FIRST since 1995. I mentor our team’s CAD group, teaching CAD to…",
+      "image": "https://www.chiefdelphi.com/uploads/default/optimized/4X/6/0/e/60e12cc7dc72908fa0a5a3e73a1a0c9ba04544e2_2_525x500.png",
+      "id": "3acdf78d46",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "published": "2026-12-01T18:21:38+00:00",
+      "summary": "Hi Pioneers! It’s that time of the year once again where things get a bit more festive than usual everywhere and of course FICSIT is no exception to this FICSMAS is available from December 1st until the 18th of January, all the rewards from the event can be obtained retroactively through the event, so you don’t need to worry about missing out on any days and just play whenever you want If you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive…",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/library_hero.jpg",
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam"
+    }
+  ]
+}

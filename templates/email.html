@@ -4,7 +4,7 @@
   <div style="font:bold 11px monospace;letter-spacing:2px;color:#9c9aa6">ISSUE #{{ issue.issue_no }} · {{ issue.date }}</div>
   <div style="font:900 34px/1 Helvetica,Arial,sans-serif;margin:8px 0 16px">THE <span style="color:#3dd6c6">DAD</span> <span style="color:#ffd23f">&amp;</span> <span style="color:#ff4fa3">NICK</span> WIRE</div>
   <div style="font:bold 24px/1.15 Helvetica,Arial,sans-serif;margin-bottom:6px">{{ issue.headline }}</div>
-  <p style="color:#d7d5cf;margin:0 0 20px">{{ issue.intro }}</p>
+  <p style="color:#d7d5cf;margin:0 0 20px">{{ issue.feedback or issue.intro }}</p>
   {% for it in issue['items'] %}{% set sec = S[it.section] %}
   <div style="border:2px solid {{ sec.color }};border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#1a1a23">
     <div style="font:bold 11px monospace;color:{{ sec.color }}">{{ sec.emoji }} {{ sec.label | upper }}</div>
@@ -15,7 +15,7 @@
   {% endfor %}
   {% if issue.challenge %}
   <div style="background:#1f4fd1;border-radius:12px;padding:16px;margin:20px 0;color:#eaf0ff">
-    <div style="font:bold 11px monospace;letter-spacing:2px">30-MINUTE REMOTE BUILD</div>
+    <div style="font:bold 11px monospace;letter-spacing:2px">2 PLAYERS · {{ issue.challenge.minutes or 30 }} MIN</div>
     <div style="font:900 24px Helvetica,Arial,sans-serif;margin:4px 0">{{ issue.challenge.title }}</div>
     <div>{{ issue.challenge.tagline }}</div>
   </div>

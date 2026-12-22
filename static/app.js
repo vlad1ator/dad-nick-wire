@@ -1,4 +1,4 @@
-/* The Dad & Nick Wire: reactions, "who am I", and the build timer.
+/* The Dad & Nick Wire: reactions, "who am I", and anything dropped since the last build.
    Reactions go to Supabase when site.yml has supabase_url + supabase_anon_key,
    otherwise they stay in this browser's localStorage. */
 (function () {
@@ -52,16 +52,17 @@
       const item = box.dataset.item;
       box.querySelectorAll(".react").forEach(btn => {
         const list = state[`${item}|${btn.dataset.emoji}`] || [];
-        btn.classList.toggle("mine", !!who && list.includes(who));
-        btn.querySelector("i").innerHTML = list.map(w => `<b class="${w[0]}">${w[0].toUpperCase()}</b>`).join("");
-        btn.title = list.length ? list.join(" + ") : "React";
+        btn.classList.toggle("lit", list.length > 0);
+        btn.setAttribute("aria-pressed", String(!!who && list.includes(who)));
+        btn.querySelector("i").innerHTML = list.map(w => w === "dad" ? '<b class="d">P1</b>' : '<b class="n">P2</b>' ).join("");
+        btn.title = list.length ? list.join(" + ") : "";
       });
     });
   }
 
   async function toggle(item, emoji, btn) {
     if (!who) {
-      const box = document.querySelector(".whoami");
+      const box = document.querySelector(".players");
       box.classList.remove("nudge"); void box.offsetWidth; box.classList.add("nudge");
       box.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -90,21 +91,30 @@
   });
   load();
 
-  // ---------- 30-minute timer ----------
-  document.querySelectorAll(".timer").forEach(t => {
-    const face = t.querySelector(".timer-face");
-    const total = Number(t.dataset.seconds) || 1800;
-    let left = total, tick = null;
-    const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-    const go = t.querySelector('[data-t="go"]');
-    t.querySelector('[data-t="reset"]').onclick = () => { clearInterval(tick); tick = null; left = total; face.textContent = fmt(left); go.textContent = "Start"; t.classList.remove("done"); };
-    go.onclick = () => {
-      if (tick) { clearInterval(tick); tick = null; go.textContent = "Resume"; return; }
-      go.textContent = "Pause";
-      tick = setInterval(() => {
-        left = Math.max(0, left - 1); face.textContent = fmt(left);
-        if (!left) { clearInterval(tick); tick = null; go.textContent = "Start"; t.classList.add("done"); face.textContent = "TIME!"; }
-      }, 1000);
-    };
-  });
+  // ---------- picks and tracks dropped since this page was built ----------
+  // Everything here came through a form, so it's only ever set as text, and links must be https.
+  const safe = u => { try { return new URL(u).protocol === "https:" ? u : null; } catch { return null; } };
+  async function drops() {
+    const week = document.querySelector("[data-week]")?.dataset.week;
+    if (!week || !remote || !CFG.drops) return;
+    let rows = [];
+    try { const r = await api(`wire_drops?week=eq.${week}&select=who,kind,title,url,note&order=created_at.asc`); if (r.ok) rows = await r.json(); } catch { return; }
+    for (const w of ["dad", "nick"]) {
+      const pick = rows.filter(r => r.who === w && r.kind === "pick").pop(), box = document.querySelector(`[data-pick="${w}"]`);
+      if (pick && box && safe(pick.url)) {
+        const a = box.querySelector(".pick-link"); if (a.href !== pick.url) a.querySelector("img")?.remove();
+        a.href = pick.url; a.querySelector("b").textContent = pick.title; box.querySelector(".pick-note").textContent = pick.note || "";
+        box.hidden = false; document.getElementById("picks").classList.remove("empty");
+      }
+      const tape = document.querySelector(`[data-tape="${w}"]`), list = tape?.querySelector(".tracks"); if (!list) continue;
+      const have = new Set([...list.querySelectorAll("a")].map(a => a.href));
+      for (const t of rows.filter(r => r.who === w && r.kind === "track").slice(-3)) {
+        const u = safe(t.url); if (!u || have.has(new URL(u).href)) continue;
+        const li = document.createElement("li"), a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.title; li.append(a);
+        if (t.note) { const e = document.createElement("em"); e.textContent = t.note; li.append(e); }
+        list.append(li); tape.classList.remove("blank"); tape.querySelector(".nothing")?.remove();
+      }
+    }
+  }
+  drops();
 })();

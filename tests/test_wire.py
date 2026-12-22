@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from wire import build, curate, fetch
+from wire import build, community, curate, fetch
 from wire.mock import MockClient
 
 RAW = {
@@ -27,6 +27,11 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(curate, "all_issues", lambda: [])
     monkeypatch.setattr(curate, "next_issue_no", lambda d: 1)
     monkeypatch.setattr(curate, "current_music", lambda d: {"week": d, "dad": [], "nick": []})
+    monkeypatch.setattr(curate, "PINNED_DIR", tmp_path / "pinned")
+    monkeypatch.setattr(curate, "FULLTEXT_DIR", tmp_path / "fulltext")
+    monkeypatch.setattr(community, "reactions", lambda: [])
+    monkeypatch.setattr(community, "drops", lambda week: [])
+    monkeypatch.delenv("WIRE_MODEL", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("WIRE_MOCK_CLAUDE", raising=False)
 
@@ -47,7 +52,7 @@ def test_mock_client_one_call_and_schema(sandbox):
     issue = curate.curate("2026-12-20", client=client)
     assert len(client.calls) == 1, "exactly one model call per issue"
     call = client.calls[0]
-    assert call["model"] == "claude-haiku-5-5" and call["max_tokens"] <= 3000
+    assert call["model"] == "claude-haiku-5-5" and call["max_tokens"] <= 10000
     assert call["tool_choice"] == {"type": "tool", "name": "publish_issue"}
     assert issue["curated_by"] == "mock"
     assert 3 <= len(issue["items"]) <= 9
@@ -99,7 +104,8 @@ def test_build_renders_site(sandbox, monkeypatch):
     monkeypatch.setattr(build, "all_issues", lambda: [issue])
     assert build.build() == 1
     html = (out / "index.html").read_text()
-    assert "THE <span class=\"d\">DAD</span>" in html and "Mock Challenge" in html and 'data-emoji="🤯"' in html
+    assert '<span class="d">DAD</span>' in html and issue["challenge"]["title"] in html and "Mock lead" in html and 'data-emoji="🤯"' in html
+    assert (out / "play/brownout/index.html").exists() and (out / "drop/index.html").exists()
     assert (out / "issues/2026-12-20/index.html").exists() and (out / "archive/index.html").exists()
     assert "<rss" in (out / "feed.xml").read_text()
     assert "window.WIRE = {\"supabaseUrl\"" in html, "inline config must be raw JSON, not HTML-escaped"
@@ -111,3 +117,102 @@ def test_empty_wire_model_env_uses_default(sandbox, monkeypatch):
     client = MockClient(RAW)
     curate.curate("2026-12-20", client=client)
     assert client.calls[0]["model"] == "claude-haiku-5-5"
+
+
+def item(i, section="science", **kw):
+    return {**RAW["items"][0], "id": i, "section": section, "title": i, "url": f"https://example.com/{i}", **kw}
+
+
+def test_stronger_models_are_not_forced_and_fall_back_to_haiku(sandbox, monkeypatch):
+    """Sonnet/Opus 5.5+ answer a forced tool_choice with a 400. If the chosen model fails, Haiku gets one try."""
+    calls = []
+    good = MockClient(RAW)
+
+    def create(**k):
+        calls.append((k["model"], k["tool_choice"]["type"]))
+        if "haiku" not in k["model"]:
+            raise RuntimeError("400")
+        return good.messages.create(**k)
+
+    monkeypatch.setenv("WIRE_MODEL", "claude-sonnet-5-6")
+    issue = curate.curate("2026-12-20", client=SimpleNamespace(messages=SimpleNamespace(create=create)))
+    assert calls == [("claude-sonnet-5-6", "auto"), ("claude-haiku-5-5", "tool")]
+    assert issue["curated_by"] == "claude-api" and issue["items"][0]["story"]
+
+
+def test_meta_talk_is_scrubbed():
+    assert curate.scrub("It uses 21 watts. The summary doesn't say more.") == "It uses 21 watts."
+    assert curate.scrub("The post office robot is real. It sorts mail.") == "The post office robot is real. It sorts mail."
+    assert curate.scrub("The source doesn't name the answer in the summary.") == ""
+
+
+def test_prompt_uses_full_text(sandbox):
+    (sandbox / "fulltext").mkdir()
+    (sandbox / "fulltext" / "2026-12-20.json").write_text(json.dumps({"id0": "the buried detail"}))
+    client = MockClient(RAW)
+    curate.curate("2026-12-20", client=client)
+    assert "the buried detail" in client.calls[0]["messages"][0]["content"]
+
+
+def test_pictured_stories_win_when_there_are_enough():
+    secs = ["science", "minecraft", "lerobot", "first", "satisfactory", "vibecode"]
+    raw = {"date": "2026-12-20", "status": {}, "items": [item(f"p{i}", s, image="https://x/y.jpg") for i, s in enumerate(secs)] + [item("bare", "hardware")]}
+    ed = {"items": [{"id": c["id"], "title": c["id"], "blurb": "x"} for c in raw["items"]], "music": {}}
+    out = curate.assemble(raw, {"week": "2026-12-20", "dad": [], "nick": []}, ed, "t")
+    assert all(i["image"] for i in out["items"]) and len(out["items"]) == 6
+
+
+def test_pinned_issue_ships_without_an_api_call(sandbox, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "would-spend-money")  # the sandbox makes building a client an error
+    (sandbox / "pinned").mkdir()
+    ed = {"headline": "Pinned", "lead": {"id": "z0", "story": ["One.", "Two."]}, "raw_items": [item(f"z{i}", s) for i, s in enumerate(["first", "science", "builds"])],
+          "items": [{"id": "z1", "blurb": "x"}, {"id": "z2", "blurb": "y"}], "music": {}}
+    (sandbox / "pinned" / "2026-12-20.json").write_text(json.dumps(ed))
+    issue = curate.curate("2026-12-20")
+    assert issue["headline"] == "Pinned" and [i["id"] for i in issue["items"]] == ["z0", "z1", "z2"]
+
+
+def test_the_real_pinned_issue_is_complete():
+    path = curate.PINNED_DIR / "2026-12-27.json"
+    if not path.exists():
+        pytest.skip("no pinned issue")
+    ed = json.loads(path.read_text())
+    issue = curate.assemble({"date": "2026-12-27", "items": ed["raw_items"]}, {"week": "2026-12-27", "dad": [], "nick": []}, ed, "t")
+    assert len(issue["items"]) == 8 and all(i["image"] and i["short"] for i in issue["items"])
+    assert issue["items"][0]["toy"]["id"] == "wobble"
+    assert not any(curate._META_TALK.search(i["blurb"]) for i in issue["items"])
+
+
+def test_challenges_are_tested_dad_safe_and_rotate():
+    bank = curate.load_yaml(curate.ROOT / "wire" / "challenges.yml")
+    for c in bank:
+        assert c["tested"] and c["minutes"] <= 30 and c["dad"] and c["nick"] and c["win"]
+        assert (curate.ROOT / "templates" / f"play_{c['play']}.html").exists()
+        assert "minecraft" not in (c["dad"] + c["nick"] + c["tagline"]).lower()
+    first = curate.pick_challenge("2026-12-27", [])
+    then = curate.pick_challenge("2027-01-03", [{"date": "2026-12-27", "challenge": first}])
+    assert first["id"] == "brownout" and then["id"] != first["id"]
+
+
+def test_reactions_change_the_mix():
+    past = {"date": "2026-12-20", "items": [{"id": "a", "section": "builds", "title": "Clock"}, {"id": "b", "section": "first", "title": "B"}, {"id": "c", "section": "first", "title": "C"}]}
+    rows = [{"issue": "2026-12-20", "item_id": "a", "emoji": "🔥", "who": "nick"}, {"issue": "2026-12-20", "item_id": "a", "emoji": "🤯", "who": "dad"}]
+    t = community.taste(rows, [past])
+    assert community.limits(t) == {"default": 2, "builds": 3, "first": 1}
+    secs = {"builds": {"label": "Builds"}, "first": {"label": "FIRST"}}
+    assert community.feedback_line(t, [{"section": "builds"}, {"section": "builds"}], secs) == "You both reacted to “Clock”, so there's extra Builds this week."
+    assert "extra" not in community.feedback_line(t, [{"section": "builds"}], secs), "never claim a change that isn't there"
+    assert community.taste([], [past]) == {} and community.feedback_line({}, [], secs) == ""
+
+
+def test_drops_become_picks_and_tracks():
+    row = lambda **k: {"who": "nick", "kind": "pick", "title": "T", "url": "https://a.com", "note": "", **k}  # noqa: E731
+    picks, tracks = community.split_drops([row(title="old"), row(title="new"), row(who="dad", kind="track"), row(url="javascript:alert(1)", title="evil"), row(who="mallory")])
+    assert picks == {"nick": {"title": "new", "url": "https://a.com", "note": ""}} and len(tracks["dad"]) == 1
+
+
+def test_supabase_down_is_not_fatal(monkeypatch):
+    def boom(*a, **k):
+        raise community.requests.ConnectionError("down")
+    monkeypatch.setattr(community.requests, "get", boom)
+    assert community.reactions() == []

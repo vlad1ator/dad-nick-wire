@@ -3,12 +3,15 @@
 _site/index.html                 latest issue
 _site/issues/<date>/index.html   every issue (permalinks)
 _site/archive/index.html         issue archive
+_site/play/<id>/index.html       two-player challenges
+_site/drop/index.html            phone form for picks and tracks
 _site/feed.xml                   RSS of the Wire itself
 _site/static/*                   css/js
 """
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import re
 import shutil
@@ -19,7 +22,7 @@ from xml.sax.saxutils import escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from .common import ROOT, all_issues, site_config
+from .common import ROOT, all_issues, load_yaml, site_config, today_pacific
 
 OUT = ROOT / "_site"
 
@@ -62,6 +65,15 @@ def prepare(issue: dict) -> dict:
     return issue
 
 
+def asset_version() -> str:
+    """Changes whenever css/js changes, so phones don't mix a new page with last week's cached script."""
+    h = hashlib.sha1()
+    for p in sorted((ROOT / "static").rglob("*")):
+        if p.suffix in (".css", ".js"):
+            h.update(p.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def write_feed(issues: list[dict], cfg: dict) -> str:
     base = cfg.get("base_url", "").rstrip("/")
     items = []
@@ -80,19 +92,21 @@ def write_feed(issues: list[dict], cfg: dict) -> str:
     )
 
 
-def build() -> int:
-    cfg = site_config()
-    issues = [prepare(i) for i in all_issues()]
+def build(extra: list[dict] | None = None, overrides: dict | None = None) -> int:
+    """extra / overrides are for wire.preview only: issues and settings that aren't published."""
+    cfg = {**site_config(), **(overrides or {})}
+    issues = sorted([prepare(i) for i in all_issues() + (extra or [])], key=lambda i: i["date"], reverse=True)
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "static").mkdir(parents=True)
     shutil.copytree(ROOT / "static", OUT / "static", dirs_exist_ok=True)
     env = _env()
-    reactions_cfg = {
+    client_cfg = {
         "supabaseUrl": cfg.get("supabase_url") or "",
         "supabaseKey": cfg.get("supabase_anon_key") or "",
+        "drops": bool(cfg.get("drops")),
     }
-    common = {"site": cfg, "issues": issues, "reactions_cfg": reactions_cfg}
+    common = {"site": cfg, "issues": issues, "client_cfg": client_cfg, "asset_v": asset_version()}
     issue_tpl = env.get_template("issue.html")
     for n, issue in enumerate(issues):
         nav = {
@@ -109,6 +123,14 @@ def build() -> int:
             )
     (OUT / "archive").mkdir()
     (OUT / "archive" / "index.html").write_text(env.get_template("archive.html").render(root="../", **common), encoding="utf-8")
+    latest = issues[0]["date"] if issues else today_pacific().isoformat()
+    for c in load_yaml(ROOT / "wire" / "challenges.yml") or []:
+        if c.get("play"):
+            d = OUT / "play" / c["play"]
+            d.mkdir(parents=True)
+            (d / "index.html").write_text(env.get_template(f"play_{c['play']}.html").render(root="../../", date=latest, **common), encoding="utf-8")
+    (OUT / "drop").mkdir()
+    (OUT / "drop" / "index.html").write_text(env.get_template("drop.html").render(root="../", **common), encoding="utf-8")
     if not issues:
         (OUT / "index.html").write_text(env.get_template("archive.html").render(root="", **common), encoding="utf-8")
     (OUT / "feed.xml").write_text(write_feed(issues, cfg), encoding="utf-8")
