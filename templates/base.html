@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ site.title }}{% endblock %}</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="{{ site.tagline }}">
@@ -18,7 +18,7 @@
   <div class="wrap foot-in">
     <a href="{{ root }}">This week</a>
     <a href="{{ root }}archive/">All issues</a>
-    <a href="{{ root }}drop/">Drop a pick or a track</a>
+    {% if site.drops or site.show_drop %}<a href="{{ root }}drop/">Add a pick or a track</a>{% endif %}
     {% if site.repo_url %}<a href="{{ site.repo_url }}">Source</a>{% endif %}
     <span class="muted">Made by Dad, Nick, some feeds and a language model.</span>
   </div>

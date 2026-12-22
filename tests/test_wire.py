@@ -200,8 +200,12 @@ def test_reactions_change_the_mix():
     t = community.taste(rows, [past])
     assert community.limits(t) == {"default": 2, "builds": 3, "first": 1}
     secs = {"builds": {"label": "Builds"}, "first": {"label": "FIRST"}}
-    assert community.feedback_line(t, [{"section": "builds"}, {"section": "builds"}], secs) == "You both reacted to “Clock”, so there's extra Builds this week."
-    assert "extra" not in community.feedback_line(t, [{"section": "builds"}], secs), "never claim a change that isn't there"
+    assert community.feedback_line(t, [{"section": "builds"}] * 3, secs) == "Extra Builds: you both reacted to “Clock”."
+    assert "Extra" not in community.feedback_line(t, [{"section": "builds"}], secs), "never claim a change that isn't there"
+    order = community.promote(t, [{"section": "science"}, {"section": "first"}, {"section": "builds"}])
+    assert [i["section"] for i in order] == ["science", "builds", "first"]
+    assert community.feedback_line(t, order, secs, steered=False) == "Builds moved up: you both reacted to “Clock”."
+    assert community.feedback_line(t, [{"section": "science"}], secs, steered=False) == "", "a hand-picked issue wasn't cut by reactions"
     assert community.taste([], [past]) == {} and community.feedback_line({}, [], secs) == ""
 
 

@@ -6,16 +6,17 @@ A weekly shared feed for a dad on the West Coast and his son on the East Coast. 
 
 Every Sunday morning (Pacific), a GitHub Action:
 
-1. **Fetches** live feeds: Minecraft patch notes + Minecraft.net, Satisfactory (Steam), FIRST (FRC/FTC blog + Chief Delphi), LeRobot releases + Hugging Face robotics posts, science YouTube (Veritasium, Steve Mould, Mark Rober, 3Blue1Brown, SmarterEveryDay), and vibecoding/AI tools (Show HN, Simon Willison).
-2. **Curates** with Claude: it picks the top ~8, writes teen-friendly blurbs plus a "question to argue about" for each, invents one **30-minute remote build challenge**, and writes **liner notes** for the music swap.
-3. **Publishes** a mobile-first static site to GitHub Pages, with an issue archive, an RSS feed and 👍 🤯 🔥 reactions.
-4. **Optionally emails** the issue via Resend.
+1. **Fetches** live feeds (Minecraft, Satisfactory, FIRST and Chief Delphi, robot arms, PCs and servers, builds, science, vibecoding), then reads further into each story where the site allows it and finds a real picture.
+2. **Curates** with Claude: one lead story told properly, 6 or 7 short ones, and an interactive **toy** in the lead when one fits.
+3. **Adds the two-player challenge** from a bank of ones that have been played start to finish. Both players only need a browser.
+4. **Adds what you two dropped**: Nick's Pick, Dad's Pick and tracks. Reactions from past weeks shift the mix.
+5. **Publishes** to GitHub Pages, and optionally emails the issue via Resend.
 
 | Desktop | Phone |
 |---|---|
 | ![Desktop](docs/screenshots/desktop.jpg) | ![Phone](docs/screenshots/mobile.jpg) |
 
-![Build challenge and music swap](docs/screenshots/challenge.jpg)
+![Two-player challenge](docs/screenshots/challenge.jpg)
 
 ---
 
@@ -28,7 +29,7 @@ Direct link: **https://github.com/vlad1ator/dad-nick-wire/settings/secrets/actio
 | Name | Type | Required? | What it does |
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` | **Secret** (Secrets tab → *New repository secret*) | Recommended | Claude curation. Without it the Action still publishes using the no-AI fallback curator. |
-| `WIRE_MODEL` | Variable (Variables tab) | Optional | Model for weekly curation. Default `claude-haiku-5-5` (cheap). Set `claude-sonnet-5-5` for better writing once credits allow. |
+| `WIRE_MODEL` | Variable (Variables tab) | Optional | Model for weekly curation. Default `claude-haiku-5-5`. Set `claude-sonnet-5-6` for better writing. If that model fails, Haiku gets one try, then the no-AI curator. |
 | `WIRE_ABOUT` | Secret | Optional | A private description of you two for Claude (interests, projects). Kept out of the public code. |
 | `RESEND_API_KEY` | Secret | Optional | Turns on the weekly email. |
 | `WIRE_EMAIL_TO` | Secret | Optional | Comma-separated recipient emails (kept secret so addresses stay out of the public repo). |
@@ -40,7 +41,7 @@ Direct link: **https://github.com/vlad1ator/dad-nick-wire/settings/secrets/actio
 3. Name: `ANTHROPIC_API_KEY`. Secret: your key (`sk-ant-...`). Click **Add secret**.
 4. Optional check: **Actions → Weekly Wire → Run workflow → mode: `smoke-test`**. That makes ONE tiny Haiku call (20 output tokens) and prints `wire ok`.
 
-**Cost:** one Claude call per week. With Haiku and ~40 candidates, that's roughly 6k input + 2k output tokens, around a cent a week.
+**Cost:** one call per week, about 21k tokens in and 4–8k out (thinking included). At December 2026 prices that's an estimated half a cent with Haiku 5.5, about 10 cents with Sonnet 5.6 and about 20 cents with Opus 5.6. The real usage is printed in the Action log.
 
 ## ▶️ Running it
 
@@ -63,16 +64,40 @@ WIRE_MOCK_CLAUDE=1 python -m wire.curate --date 2026-12-27   # fake Claude, cost
 python -m wire.build && open _site/index.html
 python -m pytest -q                                # offline tests, Claude is mocked
 ```
+**Preview an issue that isn't published** (no API, no database, nothing written to `data/issues/`):
+```bash
+python -m wire.preview --sample && python -m http.server -d _preview 8000
+```
+`--sample` adds made-up picks, tracks and reactions. Leave it off to see exactly what will ship.
+
+**Pin an issue:** if `data/pinned/<date>.json` exists, Sunday's run publishes that instead of calling the API. Delete the file to let the model write it.
+
 Hand-edit an issue without any API: write an editor JSON (same shape the model returns, see `data/editor/2026-12-20.json`) and run
 `python -m wire.curate --date <date> --editor-json data/editor/<date>.json`.
 
-## 📼 Music swap
+## 📼 Picks and music
 
-Edit [`music.yml`](music.yml) (the ✏️ pencil on github.com works on a phone). Each of you adds up to 3 tracks under the week's Sunday date. Claude writes liner notes about Dad's picks for Nick and about Nick's picks for Dad. Links are Spotify/YouTube searches unless you paste a `url`. If both lists are empty, a 🤖 guest DJ fills in.
+**From a phone, no GitHub account:** open `/drop/` on the site, tap who you are, paste a link, done. A *pick* leads Sunday's page; a *track* goes on your tape. Each of you has a drop code, typed once per phone.
+
+This is **off until you switch it on**:
+1. Run [`supabase/drops.sql`](supabase/drops.sql) in the Supabase SQL editor.
+2. In the same editor, run the commented-out `insert` at the bottom with your two real codes. Never commit them.
+3. Set `drops: true` in [`site.yml`](site.yml).
+
+The public key can read drops but not write them. The only way in is a database function that checks the code (stored as a bcrypt hash) and locks a person's drops for up to 15 minutes after 10 wrong tries.
+
+[`music.yml`](music.yml) still works too: up to 3 tracks each under the week's Sunday date. If both tapes are blank, a robot picks three.
+
+## 🎮 Challenges and toys
+
+- **Challenges** live in [`wire/challenges.yml`](wire/challenges.yml). Each needs a `tested` date from someone who played both roles; without one it never runs. The least recently used goes next, and each week's puzzle comes from the issue date.
+- **Toys** live in `static/toys/<id>.js` and are listed in [`wire/toys.yml`](wire/toys.yml) with what they explain. Copy `wobble.js` to start a new one.
 
 ## 🔥 Reactions
 
-Reactions are **shared**: tap 🤯 as Dad and Nick sees your "D" badge on his phone. Each reader taps **Reacting as Dad / Nick** once per device.
+Reactions are **shared**: tap 🤯 as Dad and Nick sees a P1 badge on his phone. Each reader taps **P1 Dad** or **P2 Nick** once per device.
+
+They also **steer the next issue**. Over the last 4 issues, the best-liked section may have 3 stories instead of 2 and goes right after the lead, and a section you both ignored twice is held to 1. The "TUNED" line says what changed.
 
 They're stored in Supabase: project `vlad-personal` (ref `bsgpvsoupwrzxzvlwvkg`) in a personal org, table `public.wire_reactions` (schema in [`supabase/schema.sql`](supabase/schema.sql)). The project is shared with other personal apps, which is why the table has a `wire_` prefix.
 
@@ -88,13 +113,18 @@ Every page carries `<meta name="robots" content="noindex, nofollow, noarchive">`
 .github/workflows/wire.yml   weekly cron + manual modes + Pages deploy
 wire/sources.yml             every feed (edit to add/remove sources)
 wire/fetch.py                feeds → data/raw/<date>.json
-wire/curate.py               Claude (or mock/fallback) → data/issues/<date>.json
-wire/fallback.py             no-API curator + challenge bank
+wire/enrich.py               fuller text (never committed) and a real picture per story
+wire/community.py            reactions, picks and tracks, and what they change
+wire/curate.py               pinned issue, Claude, or fallback → data/issues/<date>.json
+wire/fallback.py             no-AI curator
+wire/preview.py              look at an unpublished issue
+wire/toys.yml                toys the lead story can use
+wire/challenges.yml          two-player challenges that have been played
 wire/mock.py                 fake Anthropic client for tests/dev
 wire/smoke.py                one tiny live Haiku call
 wire/build.py                issues → _site/ (Jinja2)
 wire/email_issue.py          optional Resend email
-templates/ static/           the site
+templates/ static/           the site, its toys (static/toys) and games (static/play)
 music.yml  site.yml          the two files you'll actually edit
 ```
 

@@ -27,7 +27,7 @@ def main(argv=None):
     issue = make(a.date, path, a.sample)
     build.OUT = ROOT / "_preview"
     # no Supabase in a preview: reactions stay on the device, so trying things out can't touch the live table
-    build.build(extra=[issue], overrides={"supabase_url": "", "supabase_anon_key": "", "drops": False})
+    build.build(extra=[issue], overrides={"supabase_url": "", "supabase_anon_key": "", "drops": False, "show_drop": True})
     print(f"Preview of #{issue['issue_no']} “{issue['headline']}”: python -m http.server -d _preview 8000  → http://localhost:8000")
 
 

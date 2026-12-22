@@ -55,7 +55,7 @@ sources:
     max_items: 5
   - id: chiefdelphi-top
     section: first
-    name: Chief Delphi (top this week)
+    name: Chief Delphi
     kind: rss
     urls: ["https://www.chiefdelphi.com/top.rss?period=weekly"]
     lookback_days: 10

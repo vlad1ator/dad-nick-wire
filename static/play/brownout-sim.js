@@ -24,7 +24,9 @@
   function lineup(date) {
     let s = [...String(date)].reduce((h, c) => (h * 33 + c.charCodeAt(0)) >>> 0, 5381);
     const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
-    const pool = CRATES.slice(0, 6).map(c => [rnd(), c]).sort((a, b) => a[0] - b[0]).map(p => p[1]).slice(0, 4).sort((a, b) => HARD.indexOf(a.icon) - HARD.indexOf(b.icon));
+    const mixed = CRATES.slice(0, 6).map(c => [rnd(), c]).sort((a, b) => a[0] - b[0]).map(p => p[1]), star = c => c.icon === "piano" || c.icon === "tank";
+    const pool = [...mixed.filter(star), ...mixed.filter(c => !star(c)).slice(0, 2)]        // the piano and the aquarium always turn up
+      .sort((a, b) => HARD.indexOf(a.icon) - HARD.indexOf(b.icon));
     const vary = c => ({ ...c, kg: Math.round(c.kg * (.92 + rnd() * .16)), trip: 2 * Math.round(c.trip * (.96 + rnd() * .08) / 2) });
     return [pool[0], pool[2], pool[1], pool[3], CRATES[6 + Math.floor(rnd() * 2)]].map(vary);
   }

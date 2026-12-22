@@ -6,7 +6,7 @@
 {% macro reacts(it) %}<div class="reacts" data-item="{{ it.id }}">
   <button class="react" data-emoji="👍" aria-label="Good">👍<i></i></button><button class="react" data-emoji="🤯" aria-label="Mind blown">🤯<i></i></button><button class="react" data-emoji="🔥" aria-label="Fire">🔥<i></i></button>
 </div>{% endmacro %}
-{% macro pic(it, eager=False) %}{% if it.image %}<img src="{{ it.image }}" alt="" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" onerror="{% if it.image_fallback %}this.onerror=function(){this.remove()};this.src='{{ it.image_fallback }}'{% else %}this.remove(){% endif %}">{% endif %}<span class="plate" aria-hidden="true">{{ S[it.section].emoji }}</span>{% endmacro %}
+{% macro pic(it, eager=False) %}{% if it.image %}<img src="{{ it.image }}" alt=""{% if it.image_style %} style="{{ it.image_style }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" onerror="{% if it.image_fallback %}this.onerror=function(){this.remove()};this.src='{{ it.image_fallback }}'{% else %}this.remove(){% endif %}">{% endif %}<span class="plate" aria-hidden="true">{{ S[it.section].emoji }}</span>{% endmacro %}
 
 {% block body %}
 {% set lead = issue['items'][0] %}{% set rest = issue['items'][1:] %}{% set ch = issue.challenge %}
@@ -37,7 +37,7 @@
       <h2 class="lead-title"><span>{{ issue.headline if lead.story else lead.title }}</span></h2>
       <div class="lead-cols">
         <div class="lead-text">
-          {% set story = lead.story or [lead.blurb] %}{% for p in story[:2] %}<p{% if loop.first %} class="first"{% endif %}>{{ p }}</p>{% endfor %}
+          {% set story = lead.story or [lead.blurb] %}{% for p in story[:1] %}<p{% if loop.first %} class="first"{% endif %}>{{ p }}</p>{% endfor %}
         </div>
         {% if lead.toy %}
         <figure class="toy" data-toy="{{ lead.toy.id }}" data-params='{{ (lead.toy.params or {}) | tojson }}'>
@@ -48,7 +48,7 @@
         </figure>
         {% endif %}
         <div class="lead-text more">
-          {% for p in story[2:] %}<p>{{ p }}</p>{% endfor %}
+          {% for p in story[1:] %}<p>{{ p }}</p>{% endfor %}
           {% if lead.ask %}<p class="ask">{{ lead.ask }}</p>{% endif %}
           <div class="by"><a href="{{ lead.url }}" target="_blank" rel="noopener">{{ lead.source }}</a>{{ reacts(lead) }}</div>
         </div>
@@ -56,7 +56,7 @@
     </div>
   </article>
 
-  {% if issue.feedback %}<p class="tuned wrap"><span>TUNED</span> {{ issue.feedback }}</p>{% endif %}
+  <p class="tuned wrap"><span>TUNED</span> {{ issue.feedback or "Nobody's reacted yet. Tap 🔥 on something and its section moves up next Sunday." }}</p>
 
   {# ---------- the wire: one strip, not a grid of boxes ---------- #}
   <section class="wirelist wrap">
@@ -78,7 +78,7 @@
   {# ---------- two-player challenge ---------- #}
   {% if ch %}
   <section class="cab" id="challenge"><div class="wrap cab-in">
-    <div class="cab-top"><span class="px">2 PLAYERS</span><span class="px">{{ ch.minutes or 30 }} MIN</span></div>
+    <div class="cab-top"><span class="px">2 PLAYERS</span><span class="px">{% if ch.quick %}{{ ch.quick }} OR {% endif %}{{ ch.minutes or 30 }} MIN</span></div>
     <h2>{{ ch.title }}</h2>
     <p class="cab-tag">{{ ch.tagline }}</p>
     <div class="vs">
@@ -109,7 +109,7 @@
       </div>
       {% endfor %}
     </div>
-    <a class="drop-btn" href="{{ root }}drop/">Drop a track or a pick</a>
+    {% if site.drops or site.show_drop %}<a class="drop-btn" href="{{ root }}drop/">Add a track or a pick</a>{% endif %}
     {% if m.guest %}<div class="guest"><b>Until then, the robot's playing:</b>
       <ol class="tracks">{% for t in m.guest %}<li><a href="{{ t.spotify }}" target="_blank" rel="noopener">{{ t.title }}</a> <span>{{ t.artist }}</span>{% if t.note %}<em>{{ t.note }}</em>{% endif %}</li>{% endfor %}</ol></div>{% endif %}
   </section>

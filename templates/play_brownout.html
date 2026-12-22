@@ -6,21 +6,22 @@
 {{ mast(root, who=False, small=True) }}
 <main class="wrap" id="play" data-date="{{ date }}">
   <h2 class="play-title">Brownout</h2>
-  <p class="play-tag">One crane, two operators, one battery that hates you both. Get on a call. Don't share screens: you each know something the other doesn't.</p>
+  <p class="play-tag">One robot arm between you. Set your motor, swap codes on a call, then watch it lift or smash. Don't share screens: you each know something the other doesn't.</p>
   <div class="players" role="group" aria-label="Who are you?">
     <button class="who" data-who="dad"><i>P1</i> I'm Dad</button><button class="who" data-who="nick"><i>P2</i> I'm Nick</button>
   </div>
   <div id="game" hidden>
     <nav id="pips" aria-label="Crates"></nav>
+    <button type="button" id="quick">Only got 8 minutes? Skip to the duel</button>
     <h3 id="crate"></h3><p id="job"></p>
-    <canvas id="scene" role="img" aria-label="The crane, the crate and the battery meter"></canvas>
-    <div id="out" class="out" aria-live="polite"></div>
+    <div id="rig"><canvas id="scene" role="img" aria-label="The robot arm, the crate and the battery meter"></canvas>
+    <div id="out" class="out" aria-live="polite"></div></div>
     <div id="stage"></div>
   </div>
   <details class="rules"><summary>Rules</summary>
     <ul>
       <li>Set your joint, read your 4-character code out loud, type theirs, both press Lift. You'll both see the same lift.</li>
-      <li>Taller gearing is stronger, slower and lands softer. More amps is stronger and drains the battery you share.</li>
+      <li>Higher gearing is stronger, slower and lands softer. More amps is stronger and drains the battery you share.</li>
       <li>Three runs per crate, best one counts. Two crates, swap jobs, two more, then a duel: same crate, one whole arm each.</li>
       <li>No Minecraft, no account, nothing to install. Codes only carry gear settings.</li>
     </ul>

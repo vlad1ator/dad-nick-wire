@@ -29,20 +29,20 @@
     if (!who) return say("Tap who you are first.", true);
     if (!/^https:\/\/\S+$/.test(url)) return say("The link has to start with https://", true);
     if (!title) return say("Give it a name so the other one knows what it is.", true);
-    if (!code) { $("#d-codewrap").hidden = false; return say("Needs your drop code.", true); }
-    if (!CFG.drops) return say("Dropping isn't switched on yet. (This is the preview, or the database step hasn't been done.)", true);
-    say("Dropping…");
+    if (!code) { $("#d-codewrap").hidden = false; return say("Needs your code.", true); }
+    if (!CFG.drops) return say("This isn't switched on yet. (This is the preview, or the database step hasn't been done.)", true);
+    say("Adding…");
     let r, out = "";
     try {
       r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/wire_drop`, { method: "POST", headers: { apikey: CFG.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_who: who, p_code: code, p_week: week, p_kind: kind, p_title: title, p_url: url, p_note: note }) });
       out = await r.json().catch(() => "");
     } catch { return say("No connection. Nothing was lost, try again.", true); }
-    if (r.status === 404) return say("Dropping isn't switched on yet.", true);
+    if (r.status === 404) return say("This isn't switched on yet.", true);
     if (!r.ok) return say("That didn't save. Try again in a minute.", true);
-    if (out === "bad code") { mem.set(`wire-code-${who}`, null); $("#d-code").value = ""; paint(); return say("Wrong drop code.", true); }
+    if (out === "bad code") { mem.set(`wire-code-${who}`, null); $("#d-code").value = ""; paint(); return say("Wrong code.", true); }
     if (out === "slow down") return say("Too many wrong codes. Try again in 15 minutes.", true);
     if (out !== "ok") return say(String(out || "That didn't save."), true);
     mem.set(`wire-code-${who}`, code); ["#d-url", "#d-title", "#d-note"].forEach(s => { $(s).value = ""; }); paint();
-    say(kind === "pick" ? "Dropped. It leads the page on Sunday." : "On the tape for Sunday.");
+    say(kind === "pick" ? "Added. It leads the page on Sunday." : "On the tape for Sunday.");
   };
 })();

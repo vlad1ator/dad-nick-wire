@@ -40,20 +40,14 @@
   "reactions": [
     {
       "issue": "2026-12-20",
-      "item_id": "3acdf78d46",
+      "item_id": "e1ed1a90e3",
       "emoji": "🔥",
       "who": "nick"
     },
     {
       "issue": "2026-12-20",
-      "item_id": "3acdf78d46",
+      "item_id": "e1ed1a90e3",
       "emoji": "🤯",
-      "who": "dad"
-    },
-    {
-      "issue": "2026-12-20",
-      "item_id": "de2220c5bc",
-      "emoji": "👍",
       "who": "dad"
     }
   ]

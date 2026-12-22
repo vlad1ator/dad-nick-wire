@@ -11,3 +11,4 @@ __pycache__/
 data/fulltext/
 # local previews
 _preview/
+_preview_phone/

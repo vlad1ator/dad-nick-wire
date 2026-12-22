@@ -249,7 +249,8 @@ def scrub(text: str) -> str:
     return " ".join(keep).strip()
 
 
-def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | None = None, taste: dict | None = None) -> dict:
+def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | None = None, taste: dict | None = None,
+             steered: bool = True) -> dict:
     """Merge the editor's picks with the raw item data into the issue schema."""
     cfg = sources_config()
     taste = taste or {}
@@ -275,6 +276,7 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | No
                 "source": c["source"],
                 "published": c.get("published"),
                 "image": c.get("image"),
+                **({"image_style": c["image_style"]} if c.get("image_style") else {}),
                 "short": pick.get("short", ""),
                 "blurb": scrub(pick.get("blurb", "")) or pick.get("title") or c["title"],
                 "ask": pick.get("ask", ""),
@@ -294,7 +296,7 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | No
             capped.append(it)
     # A picture for every story: drop the ones without, as long as that leaves a full issue.
     pictured = [it for it in capped if it.get("image")]
-    items = pictured if len(pictured) >= 6 else capped
+    items = community.promote(taste, pictured if len(pictured) >= 6 else capped)
     if len(items) < 3:
         raise ValueError(f"editor returned only {len(items)} valid items")
     m = ed.get("music", {}) or {}
@@ -313,7 +315,7 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | No
         "intro": ed.get("intro", ""),
         "items": items,
         "picks": picks or {},
-        "feedback": community.feedback_line(taste, items, cfg["sections"]),
+        "feedback": community.feedback_line(taste, items, cfg["sections"], steered),
         "challenge": ed.get("challenge") or pick_challenge(raw["date"], all_issues()),
         "music": issue_music,
         "sections": cfg["sections"],
@@ -363,7 +365,7 @@ def curate(date: str, client=None, editor_json: str | None = None, label: str = 
         # it can carry its own source items, so it still works after a story scrolls out of a feed
         own = {c["id"]: c for c in ed.get("raw_items", [])}
         raw = {**raw, "items": list({**{c["id"]: c for c in raw["items"]}, **own}.values())}
-        return assemble(raw, music, ed, label, **extra)
+        return assemble(raw, music, ed, label, steered=False, **extra)
 
     raw = read_json(raw_path)
     ft = FULLTEXT_DIR / f"{date}.json"

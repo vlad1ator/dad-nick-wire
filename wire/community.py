@@ -97,8 +97,15 @@ def limits(t: dict, default: int = 2) -> dict:
     return {"default": default, **lim}
 
 
-def feedback_line(t: dict, items: list[dict], sections: dict) -> str:
-    """One line saying what the reactions changed. Only claims a change that is visible in this issue."""
+def promote(t: dict, items: list[dict]) -> list[dict]:
+    """The best-liked section's top story goes straight after the lead."""
+    i = next((n for n, it in enumerate(items) if n and it["section"] == t.get("favourite")), None)
+    return items if i is None else [items[0], items[i], *items[1:i], *items[i + 1:]]
+
+
+def feedback_line(t: dict, items: list[dict], sections: dict, steered: bool = True) -> str:
+    """One line saying what the reactions changed. Only claims a change that is visible in this issue.
+    steered=False means the stories were chosen by hand, so only the running order can be down to reactions."""
     if not t:
         return ""
     count: dict[str, int] = {}
@@ -106,10 +113,14 @@ def feedback_line(t: dict, items: list[dict], sections: dict) -> str:
         count[it["section"]] = count.get(it["section"], 0) + 1
     label = lambda s: sections.get(s, {}).get("label", s)  # noqa: E731
     fav = t.get("favourite")
-    if fav and count.get(fav, 0) >= 2:
+    if fav:
         who = "You both" if len(t["who"]) == 2 else NAMES[t["who"][0]]
-        return f"{who} reacted to “{t['because']}”, so there's extra {label(fav)} this week."
-    dropped = [s for s in t.get("ignored", []) if count.get(s, 0) <= 1]
-    if dropped:
-        return f"Neither of you touched {label(dropped[0])} lately, so it's cut back this week."
+        why = f"{who.replace('You', 'you')} reacted to “{t['because']}”."
+        if steered and count.get(fav, 0) > 2:
+            return f"Extra {label(fav)}: {why}"
+        if len(items) > 1 and items[1]["section"] == fav:
+            return f"{label(fav)} moved up: {why}"
+    held = [s for s in t.get("ignored", []) if count.get(s, 0) <= 1]
+    if steered and held:
+        return f"Less {label(held[0])}: neither of you reacted to it lately."
     return ""

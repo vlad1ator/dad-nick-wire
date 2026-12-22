@@ -8,11 +8,12 @@
   play: brownout
   kind: co-op, then duel
   minutes: 25
-  tagline: "One crane. Two operators. One battery that can't feed you both."
-  dad: "Runs the shoulder first. He knows when the battery trips."
-  nick: "Runs the wrist first. He knows what breaks."
+  quick: 8   # just the duel
+  tagline: "One robot arm between you. Set your motor, swap codes, and see if the piano makes it to the shelf. Then race."
+  dad: "Runs the shoulder first. Only he knows when the battery trips."
+  nick: "Runs the wrist first. Only he knows how fragile it is."
   setup: "A call and any two browsers. Phones are fine. No Minecraft, no accounts."
-  win: "Four crates as a team, then the same mystery crate alone. Fastest clean lift takes it."
+  win: "Four crates as a team, then the same mystery crate alone. Fastest clean lift takes it. Short on time? Skip to the duel."
 - id: blindprint
   tested: 2026-12-22
   title: Blindprint

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% from "_mast.html" import mast %}
-{% block title %}Drop something · {{ site.title }}{% endblock %}
+{% block title %}Add something · {{ site.title }}{% endblock %}
 {% block body %}
 {{ mast(root, who=False, small=True) }}
 <main class="wrap drop">
-  <h2 class="play-title">Drop something</h2>
+  <h2 class="play-title">Add something</h2>
   <p class="play-tag">A pick goes at the very top of Sunday's page. A track goes on your tape.</p>
   <form id="drop">
     <div class="players" role="group" aria-label="Who are you?">
@@ -14,8 +14,8 @@
     <label for="d-url">Paste a link</label><input id="d-url" name="url" type="url" inputmode="url" placeholder="https://" autocomplete="off">
     <label for="d-title">What is it?</label><input id="d-title" name="title" maxlength="120" autocomplete="off">
     <label for="d-note">Why? One line, optional</label><input id="d-note" name="note" maxlength="160" autocomplete="off">
-    <div id="d-codewrap"><label for="d-code">Your drop code</label><input id="d-code" name="code" type="password" autocomplete="current-password" maxlength="80"><p class="muted">Only asked once on this phone.</p></div>
-    <button class="go" type="submit">Drop it</button>
+    <div id="d-codewrap"><label for="d-code">Your code</label><input id="d-code" name="code" type="password" autocomplete="current-password" maxlength="80"><p class="muted">Only asked once on this phone.</p></div>
+    <button class="go" type="submit">Add it</button>
     <p class="drop-msg" role="status"></p>
   </form>
   <div id="d-mine"></div>

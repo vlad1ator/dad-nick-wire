@@ -6,11 +6,11 @@
     "short": "Wobble gearbox",
     "toy": "wobble",
     "story": [
-      "This gearbox is three inches across and an inch thick. That's a hockey puck, exactly. Its makers put 250 pounds on the end of a one-foot lever and it didn't break.",
-      "Ordinary gearboxes get strong by stacking gear on gear. A cycloidal drive has one bumpy disc that never properly spins. It wobbles around a ring of pins, and the ring has one more pin than the disc has bumps, so every wobble leaves the disc one bump behind. Thirty-two wobbles, one turn, 32 times the push.",
-      "It's called the Cyclone 32, it's meant for the arms on FRC robots, and it starts shipping this week. Wind one yourself."
+      "This gearbox is three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
+      "Inside is one bumpy disc that never properly spins. It wobbles around a ring of pins, and every wobble leaves it one bump behind. This one needs 32 wobbles for a single turn, so it pushes about 32 times harder.",
+      "It's called the Cyclone 32. It's meant for the arms on FRC robots, and it starts shipping this coming week."
     ],
-    "ask": "Robot shoulder: one wobbling disc you can't see into, or a stack of plain gears you can fix at a competition?"
+    "ask": "On your own robot: this, or plain gears you can fix with a hex key?"
   },
   "items": [
     {
@@ -88,7 +88,7 @@
       "image": "https://cdn.shopify.com/s/files/1/0065/4308/1590/files/Cyclone32-staged-wallpaper.jpg?v=1797537730&width=1200",
       "id": "27a18b4eea",
       "section": "first",
-      "source": "Chief Delphi (top this week)",
+      "source": "Chief Delphi",
       "source_id": "chiefdelphi-top"
     },
     {
@@ -148,7 +148,8 @@
       "id": "786396b5e2",
       "section": "lerobot",
       "source": "Hugging Face blog",
-      "source_id": "hf-blog-robotics"
+      "source_id": "hf-blog-robotics",
+      "image_style": "object-position:10% 50%;transform:scale(2);transform-origin:43% 86%"
     },
     {
       "title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
@@ -158,7 +159,7 @@
       "image": "https://www.chiefdelphi.com/uploads/default/optimized/4X/6/0/e/60e12cc7dc72908fa0a5a3e73a1a0c9ba04544e2_2_525x500.png",
       "id": "3acdf78d46",
       "section": "first",
-      "source": "Chief Delphi (top this week)",
+      "source": "Chief Delphi",
       "source_id": "chiefdelphi-top"
     },
     {
@@ -173,7 +174,8 @@
       "id": "46b9328901",
       "section": "satisfactory",
       "source": "Satisfactory on Steam",
-      "source_id": "satisfactory-steam"
+      "source_id": "satisfactory-steam",
+      "image_style": "object-position:8% 50%"
     }
   ]
 }
