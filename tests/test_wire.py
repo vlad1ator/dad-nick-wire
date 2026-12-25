@@ -241,6 +241,7 @@ def test_the_pinned_issue_only_repeats_its_lead():
 def test_fallback_blurbs_are_readable():
     from wire.fallback import tidy
     assert tidy("Article URL: https://a.b/c Comments URL: https://n.y/z Points: 250 # Comments: 89") == ""
+    assert tidy("A real sentence. The post A Real Title appeared first on Some Site.") == "A real sentence."
     assert tidy("Some festive music and even …read more") == "Some festive music and even"
     assert tidy("A first sentence that is long enough to stand on its own feet. " + "word " * 80).endswith("own feet.")
 

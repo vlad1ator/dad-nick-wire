@@ -13,7 +13,7 @@ SECTION_ORDER = ["science", "builds", "hardware", "minecraft", "lerobot", "first
 BORING = ("volunteer", "hotel", "registration", "preferencing", "advancement", "housing", "survey", "webinar", "sale", "discount", "% off",
           "release candidate", "hotfix", "advisors", " review")
 
-_JUNK = re.compile(r"Article URL:.*|Comments URL:.*|Points: \d+.*|https?://\S+|\s*…?\s*read more\s*$", re.I | re.S)
+_JUNK = re.compile(r"\bThe post .{5,200} (?:appeared|first appeared) .*|\bThe post [A-Z][^.]*$|Article URL:.*|Comments URL:.*|Points: \d+.*|https?://\S+|\s*…?\s*read more\s*$", re.I | re.S)
 
 
 def tidy(text: str, limit: int = 260) -> str:
