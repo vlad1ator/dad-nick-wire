@@ -72,7 +72,6 @@ def test_no_key_uses_fallback(sandbox):
     assert issue["curated_by"] == "fallback"
     assert len(issue["items"]) == 8
     assert {i["section"] for i in issue["items"]} >= {"science", "minecraft", "lerobot", "first", "satisfactory", "vibecode"}
-    assert len(issue["music"]["guest"]) == 3
 
 
 def test_broken_model_output_falls_back(sandbox):
@@ -83,7 +82,7 @@ def test_broken_model_output_falls_back(sandbox):
 def test_liner_notes_only_for_people_who_picked(sandbox, monkeypatch):
     monkeypatch.setattr(curate, "current_music", lambda d: {"week": d, "dad": [{"title": "So What", "artist": "Miles Davis"}], "nick": []})
     issue = curate.curate("2026-12-20", client=MockClient(RAW))
-    assert issue["music"]["notes_for_nick"] and not issue["music"]["notes_for_dad"] and not issue["music"]["guest"]
+    assert issue["music"]["notes_for_nick"] and not issue["music"]["notes_for_dad"]
 
 
 def test_fetch_rss_parsing(monkeypatch):
@@ -220,3 +219,48 @@ def test_supabase_down_is_not_fatal(monkeypatch):
         raise community.requests.ConnectionError("down")
     monkeypatch.setattr(community.requests, "get", boom)
     assert community.reactions() == []
+
+
+def test_past_stories_are_not_run_again(sandbox, monkeypatch):
+    past = {"date": "2026-12-13", "issue_no": 1, "items": [{"id": "id0", "section": "science", "title": "x"}]}
+    monkeypatch.setattr(curate, "all_issues", lambda: [past])
+    issue = curate.curate("2026-12-20")
+    assert issue["curated_by"] == "fallback" and "id0" not in [i["id"] for i in issue["items"]]
+    assert len(curate.unseen(RAW, [{"items": [{"id": f"id{i}"} for i in range(5)]}])["items"]) == 9, "a thin week keeps them all"
+
+
+def test_the_pinned_issue_only_repeats_its_lead():
+    path = curate.PINNED_DIR / "2026-12-27.json"
+    if not path.exists():
+        pytest.skip("no pinned issue")
+    ed = json.loads(path.read_text())
+    ran = {i["id"] for i in json.loads((curate.ROOT / "data/issues/2026-12-20.json").read_text())["items"]}
+    assert not ran & {i["id"] for i in ed["items"]}
+
+
+def test_fallback_blurbs_are_readable():
+    from wire.fallback import tidy
+    assert tidy("Article URL: https://a.b/c Comments URL: https://n.y/z Points: 250 # Comments: 89") == ""
+    assert tidy("Some festive music and even …read more") == "Some festive music and even"
+    assert tidy("A first sentence that is long enough to stand on its own feet. " + "word " * 80).endswith("own feet.")
+
+
+def test_hostile_feed_values_stay_inert(sandbox, monkeypatch):
+    evil = "https://i.ytimg.com/vi/abc/hqdefault.jpg?';document.title='PWNED';//"
+    raw = {**RAW, "items": [item("a", image=evil), item("bad", "builds", image=None) | {"url": "javascript:alert(1)"}, *[item(f"b{i}", s) for i, s in enumerate(["first", "minecraft", "lerobot"])]]}
+    ed = {"items": [{"id": c["id"], "title": c["id"], "blurb": "x"} for c in raw["items"]], "music": {}}
+    issue = curate.assemble(raw, {"week": "2026-12-20", "dad": [], "nick": []}, ed, "t")
+    assert "bad" not in [i["id"] for i in issue["items"]]
+    monkeypatch.setattr(build, "OUT", sandbox / "_site")
+    monkeypatch.setattr(build, "all_issues", lambda: [issue])
+    build.build()
+    html = (sandbox / "_site" / "index.html").read_text()
+    import re
+    assert "PWNED" in html and not any("PWNED" in h for h in re.findall(r'onerror="[^"]*"', html))
+
+
+def test_preview_replaces_the_published_issue_of_the_same_date(sandbox, monkeypatch):
+    issue = curate.curate("2026-12-20", client=MockClient(RAW))
+    monkeypatch.setattr(build, "OUT", sandbox / "_site")
+    monkeypatch.setattr(build, "all_issues", lambda: [issue])
+    assert build.build(extra=[{**issue, "headline": "Newer copy"}]) == 1

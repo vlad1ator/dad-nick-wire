@@ -74,7 +74,7 @@ Call publish_issue.
 - lead: the one story you'd interrupt someone for. Something surprising with a mechanism you can explain, and has_image true. Not a sale, a product launch for its own sake, or a policy notice. If a toy genuinely demonstrates how it works, name it; otherwise leave toy empty.
 - items: 6 or 7 more, has_image true where possible, from as many different sections as you can. Skip ads, sales, admin notices, event registration and anything you can't say something specific about.
 - ask: only for the lead and at most one other story, and only if two people would really disagree. Leave it empty otherwise.
-- music: liner notes only for someone who picked tracks. If neither did, give 3 real, well-known guest tracks."""
+- music: liner notes only for someone who picked tracks."""
 
 _STR = {"type": "string"}
 
@@ -113,15 +113,10 @@ def issue_tool(toys: dict) -> dict:
                 },
                 "music": {
                     "type": "object",
-                    "required": ["notes_for_dad", "notes_for_nick", "guest"],
+                    "required": ["notes_for_dad", "notes_for_nick"],
                     "properties": {
                         "notes_for_dad": {"type": "string", "description": "1-2 sentences about NICK's tracks, written to Dad. Empty if Nick picked nothing."},
                         "notes_for_nick": {"type": "string", "description": "1-2 sentences about DAD's tracks, written to Nick. Empty if Dad picked nothing."},
-                        "guest": {
-                            "type": "array", "maxItems": 3,
-                            "items": {"type": "object", "required": ["title", "artist", "note"],
-                                      "properties": {"title": _STR, "artist": _STR, "note": {"type": "string", "description": "One line"}}},
-                        },
                     },
                 },
             },
@@ -261,8 +256,8 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | No
     wanted = ([{**lead, "title": ed.get("headline"), "blurb": story[0]}] if story and lead.get("id") in by_id else []) + list(ed.get("items", []))
     for pick in wanted:
         c = by_id.get(pick.get("id"))
-        if not c:
-            continue  # model hallucinated an id: drop it
+        if not c or not str(c["url"]).startswith(("https://", "http://")):
+            continue  # model hallucinated an id, or a feed sent something that isn't a web link: drop it
         if c["id"] in seen:
             continue
         seen.add(c["id"])
@@ -306,7 +301,6 @@ def assemble(raw: dict, music: dict, ed: dict, curated_by: str, picks: dict | No
         "nick": music["nick"],
         "notes_for_nick": m.get("notes_for_nick", "") if music["dad"] else "",
         "notes_for_dad": m.get("notes_for_dad", "") if music["nick"] else "",
-        "guest": (m.get("guest") or [])[:3] if not (music["dad"] or music["nick"]) else [],
     }
     return {
         "issue_no": next_issue_no(raw["date"]),
@@ -343,6 +337,13 @@ def add_pick_images(picks: dict) -> dict:
     return picks
 
 
+def unseen(raw: dict, past: list[dict]) -> dict:
+    """Leave out anything an earlier issue already ran, whoever does the choosing. A thin week keeps them all."""
+    ran = {it["id"] for i in past for it in i["items"]}
+    fresh = [c for c in raw["items"] if c["id"] not in ran]
+    return {**raw, "items": fresh} if len(fresh) >= 8 else raw
+
+
 def curate(date: str, client=None, editor_json: str | None = None, label: str = "hand", drops: list[dict] | None = None,
            reactions: list[dict] | None = None) -> dict:
     picks, tracks = community.split_drops(community.drops(date) if drops is None else drops)
@@ -367,7 +368,7 @@ def curate(date: str, client=None, editor_json: str | None = None, label: str = 
         raw = {**raw, "items": list({**{c["id"]: c for c in raw["items"]}, **own}.values())}
         return assemble(raw, music, ed, label, steered=False, **extra)
 
-    raw = read_json(raw_path)
+    raw = unseen(read_json(raw_path), past)
     ft = FULLTEXT_DIR / f"{date}.json"
     fulltext = read_json(ft) if ft.exists() else {}
     if os.environ.get("WIRE_MOCK_CLAUDE") == "1" and client is None:

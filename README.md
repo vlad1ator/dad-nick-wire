@@ -28,7 +28,7 @@ Direct link: **https://github.com/vlad1ator/dad-nick-wire/settings/secrets/actio
 
 | Name | Type | Required? | What it does |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | **Secret** (Secrets tab → *New repository secret*) | Recommended | Claude curation. Without it the Action still publishes using the no-AI fallback curator. |
+| `ANTHROPIC_API_KEY` | **Secret** (Secrets tab → *New repository secret*) | Recommended | Claude curation. Without it the Action still publishes using the no-AI fallback curator, then marks the run as failed so GitHub can email you. |
 | `WIRE_MODEL` | Variable (Variables tab) | Optional | Model for weekly curation. Default `claude-haiku-5-5`. Set `claude-sonnet-5-6` for better writing. If that model fails, Haiku gets one try, then the no-AI curator. |
 | `WIRE_ABOUT` | Secret | Optional | A private description of you two for Claude (interests, projects). Kept out of the public code. |
 | `RESEND_API_KEY` | Secret | Optional | Turns on the weekly email. |
@@ -86,7 +86,7 @@ This is **off until you switch it on**:
 
 The public key can read drops but not write them. The only way in is a database function that checks the code (stored as a bcrypt hash) and locks a person's drops for up to 15 minutes after 10 wrong tries.
 
-[`music.yml`](music.yml) still works too: up to 3 tracks each under the week's Sunday date. If both tapes are blank, a robot picks three.
+[`music.yml`](music.yml) still works too: up to 3 tracks each under the week's Sunday date. With posting off and both tapes blank, the section stays hidden.
 
 ## 🎮 Challenges and toys
 
@@ -97,7 +97,7 @@ The public key can read drops but not write them. The only way in is a database 
 
 Reactions are **shared**: tap 🤯 as Dad and Nick sees a P1 badge on his phone. Each reader taps **P1 Dad** or **P2 Nick** once per device.
 
-They also **steer the next issue**. Over the last 4 issues, the best-liked section may have 3 stories instead of 2 and goes right after the lead, and a section you both ignored twice is held to 1. The "TUNED" line says what changed.
+They also **steer the next issue**. Over the last 4 issues, the best-liked section may have 3 stories instead of 2 and goes right after the lead, and a section you both ignored twice is held to 1. The "TUNED" line says what changed, and is hidden until something has.
 
 They're stored in Supabase: project `vlad-personal` (ref `bsgpvsoupwrzxzvlwvkg`) in a personal org, table `public.wire_reactions` (schema in [`supabase/schema.sql`](supabase/schema.sql)). The project is shared with other personal apps, which is why the table has a `wire_` prefix.
 

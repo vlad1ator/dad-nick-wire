@@ -52,12 +52,12 @@ YT = re.compile(r"https://i\d?\.ytimg\.com/vi/([\w-]+)/\w+\.jpg")
 
 def prepare(issue: dict) -> dict:
     for it in issue["items"]:
-        m = YT.match(it.get("image") or "")
+        m = YT.fullmatch(it.get("image") or "")
         if m:  # feed thumbnails are letterboxed 4:3; maxres is clean 16:9 (falls back if missing)
             it["image_fallback"] = it["image"]
             it["image"] = f"https://i.ytimg.com/vi/{m.group(1)}/maxresdefault.jpg"
     m = issue.get("music", {})
-    for k in ("dad", "nick", "guest"):
+    for k in ("dad", "nick"):
         m[k] = [track_links(t) for t in m.get(k, [])]
     ch = issue.get("challenge") or {}
     if ch.get("inspired_by"):
@@ -95,7 +95,8 @@ def write_feed(issues: list[dict], cfg: dict) -> str:
 def build(extra: list[dict] | None = None, overrides: dict | None = None) -> int:
     """extra / overrides are for wire.preview only: issues and settings that aren't published."""
     cfg = {**site_config(), **(overrides or {})}
-    issues = sorted([prepare(i) for i in all_issues() + (extra or [])], key=lambda i: i["date"], reverse=True)
+    by_date = {i["date"]: i for i in all_issues() + (extra or [])}  # a preview replaces the published issue of that date
+    issues = [prepare(by_date[d]) for d in sorted(by_date, reverse=True)]
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "static").mkdir(parents=True)

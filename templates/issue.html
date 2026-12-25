@@ -6,28 +6,31 @@
 {% macro reacts(it) %}<div class="reacts" data-item="{{ it.id }}">
   <button class="react" data-emoji="👍" aria-label="Good">👍<i></i></button><button class="react" data-emoji="🤯" aria-label="Mind blown">🤯<i></i></button><button class="react" data-emoji="🔥" aria-label="Fire">🔥<i></i></button>
 </div>{% endmacro %}
-{% macro pic(it, eager=False) %}{% if it.image %}<img src="{{ it.image }}" alt=""{% if it.image_style %} style="{{ it.image_style }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" onerror="{% if it.image_fallback %}this.onerror=function(){this.remove()};this.src='{{ it.image_fallback }}'{% else %}this.remove(){% endif %}">{% endif %}<span class="plate" aria-hidden="true">{{ S[it.section].emoji }}</span>{% endmacro %}
+{% macro pic(it, eager=False) %}{% if it.image %}<img src="{{ it.image }}" alt=""{% if it.image_style %} style="{{ it.image_style }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" {% if it.image_fallback %}data-fallback="{{ it.image_fallback }}" {% endif %}onerror="var f=this.dataset.fallback;if(f){delete this.dataset.fallback;this.src=f}else this.remove()">{% endif %}<span class="plate" aria-hidden="true">{{ S[it.section].emoji }}</span>{% endmacro %}
 
 {% block body %}
 {% set lead = issue['items'][0] %}{% set rest = issue['items'][1:] %}{% set ch = issue.challenge %}
+{% set can_add = site.drops or site.show_drop %}{# two blank tapes and no way to fill them is a dead end, so skip the section #}
+{% set tapes = can_add or issue.music.dad or issue.music.nick %}
 {{ mast(root, issue.issue_no, issue.date) }}
 
 <nav class="tape" aria-label="In this issue"><div class="tape-in wrap">
   {% if ch %}<a href="#challenge" class="hot">2P: {{ ch.title }}</a>{% endif %}
   {% for it in issue['items'] %}<a href="#i-{{ it.id }}">{{ it.short or it.title }}</a>{% endfor %}
-  <a href="#music">Tapes</a>
+  {% if tapes %}<a href="#music">Tapes</a>{% endif %}
 </div></nav>
 
 <main>
   {# ---------- picks: always in the page, app.js fills in anything dropped since the last build ---------- #}
   {% set picks = issue.picks or {} %}
-  <section class="picks wrap{{ '' if picks.nick or picks.dad else ' empty' }}" id="picks">
+  <section class="picks wrap{{ '' if picks.nick or picks.dad or (can_add and is_latest) else ' empty' }}" id="picks">
     {% for who, label in [('nick', 'Nick'), ('dad', 'Dad')] %}{% set p = picks[who] %}
     <article class="pick pick-{{ who }}" data-pick="{{ who }}"{% if not p %} hidden{% endif %}>
       <span class="pick-who">{{ label }}'s pick</span>
       <a class="pick-link" href="{{ p.url if p else '#' }}" target="_blank" rel="noopener">{% if p and p.image %}<img src="{{ p.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<b>{{ p.title if p else '' }}</b></a>
       <p class="pick-note">{{ p.note if p else '' }}</p>
     </article>{% endfor %}
+    {% if can_add and is_latest and not picks.nick %}<a class="pick pick-nick pick-open" id="pick-open" href="{{ root }}drop/"><span class="pick-who">Nick's pick</span><b>Empty. Add one</b></a>{% endif %}
   </section>
 
   {# ---------- the lead ---------- #}
@@ -56,7 +59,7 @@
     </div>
   </article>
 
-  <p class="tuned wrap"><span>TUNED</span> {{ issue.feedback or "Nobody's reacted yet. Tap 🔥 on something and its section moves up next Sunday." }}</p>
+  {% if issue.feedback %}<p class="tuned wrap"><span>TUNED</span> {{ issue.feedback }}</p>{% endif %}
 
   {# ---------- the wire: one strip, not a grid of boxes ---------- #}
   <section class="wirelist wrap">
@@ -86,6 +89,7 @@
       <div class="p2"><span class="px">P2 NICK</span><p>{{ ch.nick }}</p></div>
     </div>
     {% if ch.play %}<a class="start" href="{{ root }}play/{{ ch.play }}/?d={{ issue.date }}">Start</a>
+    {% if ch.by_text %}<a class="by-text" href="{{ root }}play/{{ ch.play }}/?d={{ issue.date }}#duel">{{ ch.by_text }}</a>{% endif %}
     <p class="cab-need">{{ ch.setup }}</p>{% elif ch.setup %}<p class="cab-need"><b>You need:</b> {{ ch.setup }}</p>{% endif %}
     {% if ch.steps %}<ol class="steps">{% for s in ch.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
     <p class="win"><b>Who wins:</b> {{ ch.win }}</p>
@@ -94,7 +98,7 @@
   {% endif %}
 
   {# ---------- tapes ---------- #}
-  {% set m = issue.music %}
+  {% if tapes %}{% set m = issue.music %}
   <section class="music wrap" id="music" data-week="{{ issue.date }}">
     <h2>Tapes</h2>
     <div class="tapes">
@@ -109,10 +113,9 @@
       </div>
       {% endfor %}
     </div>
-    {% if site.drops or site.show_drop %}<a class="drop-btn" href="{{ root }}drop/">Add a track or a pick</a>{% endif %}
-    {% if m.guest %}<div class="guest"><b>Until then, the robot's playing:</b>
-      <ol class="tracks">{% for t in m.guest %}<li><a href="{{ t.spotify }}" target="_blank" rel="noopener">{{ t.title }}</a> <span>{{ t.artist }}</span>{% if t.note %}<em>{{ t.note }}</em>{% endif %}</li>{% endfor %}</ol></div>{% endif %}
+    {% if can_add %}<a class="drop-btn" href="{{ root }}drop/">Add a track or a pick</a>{% endif %}
   </section>
+  {% endif %}
 
   <nav class="pager wrap">
     {% if nav.older %}<a href="{{ root }}issues/{{ nav.older.date }}/">← #{{ nav.older.issue_no }} {{ nav.older.headline }}</a>{% endif %}

@@ -31,7 +31,7 @@ Where this section disagrees with the 2026-12-20 notes below, this one wins.
 
 ## C. Challenges
 - **The model no longer invents challenges.** They come from a bank and need a `tested` date. The Minecraft and hand-signal ones are gone.
-- **No server.** Players read each other a 4-character code. A check character catches misheard codes and codes from another crate, and the physics is deterministic, so both screens show the same lift.
+- **No server.** Players read each other a 4-character code. A check character catches misheard codes and codes from another crate or week, and the physics is deterministic, so both screens show the same lift.
 - **Brownout (Dec 27)** was played by script in both roles in two browsers, phone and laptop: 12 co-op lifts and a duel, all matching. That found and fixed: crates nobody could win, stuck lifts that replayed for 18 seconds, a crate half off a phone screen, and a finish that vanished when the phone's address bar moved.
 - **Blindprint (next)** got the same treatment. Its first scoring gave random scribble 88/100; it now gives 1–3.
 - The times (8 minutes for the duel, 25 for everything) are estimates. No two people have timed it.
@@ -47,6 +47,17 @@ Where this section disagrees with the 2026-12-20 notes below, this one wins.
 ## Look
 - Removed the card grid, the scrolling ticker and the repeated section chips. The yellow tape is now the jump links, named after the stories. Stories run as one torn-off strip in mixed sizes.
 - Fonts are self-hosted.
+
+## Second review, Dec 24-25
+A fresh reviewer read all the code and ran the Sunday flow in a copy.
+- **Dec 27 repeated three stories from issue #1.** Two were swapped for newer ones (the singing 3D printer, the Berlin Wall in a browser). The lead stays, because the toy is built on it, and its first line now says you've met it. From now on code removes stories that already ran, whoever curates.
+- **Duel by text.** A duel link carries the sender's settings, and the other player races their arm on every lift, whenever they like. No server: the time is recomputed on the other phone, so it can't be edited. The settings are readable by anyone determined enough to decode them; that's fine between two people.
+- Codes now also know the week, and the physics uses its own cosine, because browsers may round theirs differently.
+- **Story pictures can't run code.** A hostile picture address could have ended up inside a script. It's now plain data, and non-web links are dropped.
+- **The backup issue** skips old stories and link boilerplate. After it publishes, the workflow run is marked failed on purpose: that's how the owner hears about it.
+- **Removed:** the robot's guest tracks (filler), and the "nobody's reacted yet" nag. The tapes are hidden while they're empty and there's no way to add to them.
+- Nick's pick shows an empty slot at the top once posting is switched on.
+- **Not taken:** removing reaction steering altogether. It costs nothing while it's quiet, and it was asked for.
 
 ## Teen review, two rounds
 Two fresh agents saw only phone screenshots.

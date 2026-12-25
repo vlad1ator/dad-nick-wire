@@ -6,7 +6,7 @@
     "short": "Wobble gearbox",
     "toy": "wobble",
     "story": [
-      "This gearbox is three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
+      "You met this gearbox last week, in one dull line about its specs. It's three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
       "Inside is one bumpy disc that never properly spins. It wobbles around a ring of pins, and every wobble leaves it one bump behind. This one needs 32 wobbles for a single turn, so it pushes about 32 times harder.",
       "It's called the Cyclone 32. It's meant for the arms on FRC robots, and it starts shipping this coming week."
     ],
@@ -26,10 +26,10 @@
       "blurb": "Most big asteroids are loose rubble. Spin one faster than once every 2.2 hours and it ought to fly apart. A new telescope found 66 that ignore the rule. Two are over a mile wide and do a full spin about every five minutes."
     },
     {
-      "id": "3115316a61",
-      "short": "Mobs are back",
-      "title": "Your old world was safe because of a bug",
-      "blurb": "After the last big update, hostile mobs stopped spawning in chunks made in older versions. Java 26.4.1 puts them back. It also stops the rain falling inside caves."
+      "id": "fe4799c15f",
+      "short": "Singing printer",
+      "title": "A 3D printer playing Carol of the Bells",
+      "blurb": "Each note is one move of the print head, and its speed sets the pitch. The recording is cleaned up and mixed, but every sound is the printer. It's plain G-code for a Bambu P2S, no firmware changes."
     },
     {
       "id": "0423955134",
@@ -44,12 +44,11 @@
       "blurb": "It puts a pen in a mug and hands you a snack bar. Nobody ever showed it how on the real arm. The whole brain runs on an 8 GB Jetson next to it, on about 21 watts."
     },
     {
-      "id": "3acdf78d46",
-      "section": "vibecode",
-      "short": "Blind clock",
-      "title": "An AI designed a clock it couldn't see",
-      "blurb": "A robotics mentor asked Claude for a clock driven by a robot motor. It wrote the whole mechanism as Python, blind, in a bit over an hour. He hasn't printed it yet. The cleverest part was his idea, not the AI's.",
-      "ask": "So who designed it?"
+      "id": "b02d337b8b",
+      "short": "Berlin in 3D",
+      "title": "Walk the Berlin Wall in a browser tab",
+      "blurb": "Somebody rebuilt 5.3 km of it as it stood in June 1984, graffiti included. The words are real and in the right places. The drawings are made up, because the photos they came from are still in copyright.",
+      "ask": "Made-up drawings, or a blank wall?"
     },
     {
       "id": "46b9328901",
@@ -60,24 +59,7 @@
   ],
   "music": {
     "notes_for_dad": "",
-    "notes_for_nick": "",
-    "guest": [
-      {
-        "title": "Spiral",
-        "artist": "Vangelis",
-        "note": "One pattern going around and around, slightly further along each time."
-      },
-      {
-        "title": "Around the World",
-        "artist": "Daft Punk",
-        "note": "The same three words 144 times. Also a gearbox."
-      },
-      {
-        "title": "Aria Math",
-        "artist": "C418",
-        "note": "From the Minecraft soundtrack. Sounds like creative mode at 1 a.m."
-      }
-    ]
+    "notes_for_nick": ""
   },
   "raw_items": [
     {
@@ -114,26 +96,22 @@
       "source_id": "quanta"
     },
     {
-      "title": "Minecraft: Java Edition 26.4.1",
-      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
-      "published": "2026-12-17T14:36:40.000Z",
-      "summary": "Today's forecast: No more underground rain! We're releasing Java Edition 26.4.1 to address issues found after the release of Deep Freeze, including crashes, Realms issues, and unwanted underground showers. Happy (a little bit drier) mining!",
-      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
-      "extra": {
-        "version": "26.4.1",
-        "type": "release"
-      },
-      "id": "3115316a61",
-      "section": "minecraft",
-      "source": "Minecraft Java patch notes",
-      "source_id": "mc-java-patchnotes"
+      "title": "3D Printer Music Just in Time for the Holidays",
+      "url": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
+      "published": "2026-12-24T19:30:28+00:00",
+      "summary": "What better way to add some hacker flare to your holidays than some festive music from your 3D printer? [Ryan] at Mostly Automated has composed some holiday tunes and even …read more",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-23-163007.jpg?w=1200",
+      "id": "fe4799c15f",
+      "section": "builds",
+      "source": "Hackaday",
+      "source_id": "hackaday"
     },
     {
       "title": "The NES Was Almost A Home Gambling System",
       "url": "https://hackaday.com/2026/12/22/the-nes-was-almost-a-home-gambling-system/",
       "published": "2026-12-22T15:00:08+00:00",
       "summary": "Gambling on a games console sounds like a thoroughly modern problem, what with the modern obsession with loot boxes and tradeable skins and all that. Yet back in 1991, an …read more",
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/NES-Console-Set_BG_white.jpg",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/NES-Console-Set_BG_white.jpg?w=1200",
       "id": "0423955134",
       "section": "builds",
       "source": "Hackaday",
@@ -152,15 +130,15 @@
       "image_style": "object-position:10% 50%;transform:scale(2);transform-origin:43% 86%"
     },
     {
-      "title": "Claude + build123d (and I) designed a Falcon 500 clock mechanism. Driving CAD is going to be completely different soon",
-      "url": "https://www.chiefdelphi.com/t/claude-build123d-and-i-designed-a-falcon-500-clock-mechanism-driving-cad-is-going-to-be-completely-different-soon/527078",
-      "published": "2026-12-15T16:43:57+00:00",
-      "summary": "I know that a lot of people are very upset about use of AI especially in FIRST applications. I understand. I am worried about the future as well. And yet, I don’t think that ignoring things is the right approach for anyone. To that end, I have been diving into AI, trying to understand what AIs can and can’t do. And in particular, what they can do with regard to CAD. As background, in addition to having driven CAD professionally since 1991, I have taught hundreds of FIRST kids to use CAD over the years. I have been involved in FIRST since 1995. I mentor our team’s CAD group, teaching CAD to…",
-      "image": "https://www.chiefdelphi.com/uploads/default/optimized/4X/6/0/e/60e12cc7dc72908fa0a5a3e73a1a0c9ba04544e2_2_525x500.png",
-      "id": "3acdf78d46",
-      "section": "first",
-      "source": "Chief Delphi",
-      "source_id": "chiefdelphi-top"
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "published": "2026-12-24T11:07:04+00:00",
+      "summary": "A walkable 3D reconstruction of 5.3 km of the Berlin Wall as it was in June 1984.",
+      "image": "https://mackgrenfell.com/berlin-wall/viewer/share.jpg",
+      "id": "b02d337b8b",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
     },
     {
       "title": "FICS*MAS 2026 available now!",

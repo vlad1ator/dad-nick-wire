@@ -1,4 +1,4 @@
-/* BROWNOUT screen: two phones or laptops, one call, no server. Everything crosses the country as a spoken code. */
+/* BROWNOUT screen: two phones or laptops, no server. Everything crosses the country as a code: spoken on a call, or inside a link. */
 (function () {
   const B = window.Brownout, $ = (s, r = document) => r.querySelector(s);
   const app = $("#play"), DATE = app.dataset.date, crates = B.lineup(DATE);
@@ -10,7 +10,8 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
   const st = Object.assign({ at: 0, best: {}, log: {}, set: {}, duel: {} }, load(KEY, {}));
   let me = load("wire-who", null), playing = null;
-  const RUNS = 3, DUEL = 4;
+  const RUNS = 3, DUEL = 4, WEEK = 5 * Math.round(Date.parse(DATE + "T00:00Z") / 864e5) || 0;
+  const encode = (role, p, i) => B.encode(role, ...p, i + WEEK), decode = (text, role, i) => B.decode(text, role, i + WEEK);
 
   const other = () => me === "dad" ? "nick" : "dad";
   const roleOf = (who, i) => (who === "dad") === (i < 2) ? "S" : "W";           // crates 1-2 Dad is the shoulder, 3-4 they swap
@@ -43,7 +44,7 @@
     g.fillStyle = "#23232f"; g.fillRect(x + 12, top, bw, 9);
     const k = bw / 125; let px = x + 12;
     [[i1, colors[0]], [i2, colors[1]]].forEach(([i, c]) => { const d = Math.max(0, i) * k; g.fillStyle = c; g.fillRect(px, top, d, 9); px += d; });
-    g.fillStyle = "#9c9aa6"; g.fillText(dark ? "BROWNOUT. REBOOTING…" : `BATTERY ${Math.round(total)} A`, x + 12, top + 23);
+    g.fillStyle = "#9c9aa6"; g.fillText(dark ? (w < 250 ? "BROWNOUT" : "BROWNOUT. REBOOTING…") : `BATTERY ${Math.round(total)} A`, x + 12, top + 23);
     g.textAlign = "right"; g.font = "700 20px 'JetBrains Mono', monospace"; g.fillStyle = dark ? "#ff5a5a" : "#f3f1ea"; if (clock != null) g.fillText(clock, x + w - 12, top + 31);
   }
   const look = () => { const r = $("#rig").getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $("#rig").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
@@ -111,7 +112,7 @@
     save();
   }
   function tries(i) {
-    const row = el("div", "tries"); row.append(el("span", "", i === DUEL ? "Test lifts" : "Runs")); const l = st.log[i] || [];
+    const row = el("div", "tries"); row.append(el("span", "", i === DUEL ? "Lifts" : "Runs")); const l = st.log[i] || [];
     for (let k = 0; k < Math.max(i === DUEL ? RUNS + 2 : RUNS, l.length); k++) row.append(el("i", l[k] == null ? "" : typeof l[k] === "number" ? "ok" : "bad", l[k] == null ? k + 1 : typeof l[k] === "number" ? fmt(l[k]) : VERDICT[l[k]].toLowerCase()));
     return row;
   }
@@ -132,9 +133,9 @@
     right.innerHTML = `<label for="their"></label><input id="their" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="${theirs}···"><p class="err" role="alert"></p>`;
     $("label", right).textContent = `Type ${NAME[other()]}'s code`;
     const input = $("input", right), err = $(".err", right), go = el("button", "go", "4. Both lift"); go.type = "submit"; right.append(go);
-    const j = joint(i, mine, () => slot.replaceChildren(codeBox(B.encode(mine, ...setOf(i, mine), i))));
+    const j = joint(i, mine, () => slot.replaceChildren(codeBox(encode(mine, setOf(i, mine), i))));
     right.onsubmit = e => {
-      e.preventDefault(); const d = B.decode(input.value, theirs, i); err.textContent = d.error || ""; if (d.error) return input.focus();
+      e.preventDefault(); const d = decode(input.value, theirs, i); err.textContent = d.error || ""; if (d.error) return input.focus();
       st.set[`${i}${theirs}`] = [d.g, d.a]; save();
       const S = B.settings(...setOf(i, "S")), W = B.settings(...setOf(i, "W")), r = B.run(c, S, W);
       go.disabled = true; $("#out").className = "out"; $("#out").replaceChildren(el("p", "", "Lifting…")); look();
@@ -151,56 +152,126 @@
     const btn = el("button", "go", i === 1 ? "Swap jobs →" : i === 3 ? "Now duel →" : "Next crate →"); btn.type = "button"; btn.onclick = () => show(i + 1); n.append(btn); $("#stage").append(n);
   }
 
-  function duel() {
-    const c = crates[DUEL], stage = $("#stage"), card = el("div", "secret " + me);
-    card.append(el("span", "", "You run the whole arm. Keep your settings secret until you have a time."), el("p", "", `Stay under ${c.trip} amps in total. Land slower than ${+c.soft.toFixed(2)} rad/s. ${RUNS + 2} test lifts, then trade codes.`));
-    const test = el("button", "go", "Test lift"); test.type = "button";
-    const js = joint(DUEL, "S", () => {}, () => B.settings(...setOf(DUEL, "W")).gear), jw = joint(DUEL, "W", () => js.refresh?.());
-    const mine = () => { const w = $("#mine"); if (st.duel.p) w.replaceChildren(el("span", "", `Your best: ${fmt(st.duel.t)}. Read this out:`), codeBox(B.encode("S", ...st.duel.p.slice(0, 2), DUEL) + B.encode("W", ...st.duel.p.slice(2), DUEL))); else w.replaceChildren(el("span", "", "Land one test lift to get your duel code.")); };
-    const left = () => { const n = RUNS + 2 - (st.log[DUEL] || []).length; test.textContent = n > 0 ? `Test lift (${n} left)` : "Out of test lifts"; test.disabled = n <= 0; };
-    test.onclick = () => {
-      const p = [...setOf(DUEL, "S"), ...setOf(DUEL, "W")], r = B.run(c, B.settings(p[0], p[1]), B.settings(p[2], p[3])); test.disabled = true; $("#out").className = "out"; $("#out").replaceChildren(el("p", "", "Lifting…"));
-      look();
-      replay([{ res: r, colors: [INK[me], INK[me]] }], () => { log(DUEL, r); if (r.ok && r.time < (st.duel.t ?? 99)) { st.duel.t = r.time; st.duel.p = p; save(); } result(r, DUEL); $(".tries", stage).replaceWith(tries(DUEL)); left(); mine(); pips(); });
+  // ---------------------------------------------------------------- duel: on a call with codes, or by text with a link
+  const both = p => B.run(crates[DUEL], B.settings(p[0], p[1]), B.settings(p[2], p[3]));
+  const duelCode = p => encode("S", p.slice(0, 2), DUEL) + encode("W", p.slice(2), DUEL);
+  function readDuel(text) {
+    const t = String(text).replace(/[^0-9a-z]/gi, ""); if (t.length !== 8) return { error: "Duel codes are 8 characters." };
+    const a = decode(t.slice(0, 4), "S", DUEL), b = decode(t.slice(4), "W", DUEL);
+    return a.error || b.error ? { error: a.error || b.error } : { p: [a.g, a.a, b.g, b.a] };
+  }
+  const link = () => { const u = new URL(location.href); u.search = `?d=${DATE}`; u.hash = `${me}-${duelCode(st.duel.p)}`; return u.href; };
+  const landed = r => r.ok ? r.time : 99;
+  const lane = (w, res) => ({ res, colors: [INK[w], INK[w]] });
+  const sides = (mine, theirs) => theirs ? (me === "dad" ? [lane("dad", mine), lane("nick", theirs)] : [lane("dad", theirs), lane("nick", mine)]) : [lane(me, mine)];   // Dad's always on the left, on both screens
+
+  function sendBox(label, text) {
+    const box = el("div", "send"), b = el("button", "go", label), note = el("p"); b.type = "button"; box.append(b, note);
+    b.onclick = async () => {
+      const url = link(); note.replaceChildren();
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(`${text} ${url}`); note.textContent = `Copied. Paste it to ${NAME[other()]}.`; }
+      catch { const i = el("input"); i.readOnly = true; i.value = url; i.setAttribute("aria-label", "Your duel link"); note.append("Copy this link:", i); i.select(); }
     };
-    const f = el("form", "race"); f.innerHTML = `<label for="rival"></label><input id="rival" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="S···W···"><p class="err" role="alert"></p>`;
+    return box;
+  }
+
+  function duel() {
+    const c = crates[DUEL], stage = $("#stage"), MAX = RUNS + 2, D = st.duel, ghost = D.rival ? both(D.rival) : null;
+    const card = el("div", "secret " + me);
+    if (ghost) { const d = el("div", "dare " + other()); d.append(el("b", "", `${NAME[other()]}: ${ghost.ok ? fmt(ghost.time) : "smashed"}`), el("p", "", D.p ? "You race it on every lift." : `Beat it. You get ${MAX} lifts, and you race ${NAME[other()]}'s arm on every one.`)); $("#dare").replaceChildren(d); }
+    card.append(el("span", "", "You run the whole arm."), el("p", "", `Stay under ${c.trip} amps in total. Land slower than ${+c.soft.toFixed(2)} rad/s. ${MAX} lifts, fastest one counts.`));
+    const test = el("button", "go", "Lift"); test.type = "button";
+    const js = joint(DUEL, "S", () => {}, () => B.settings(...setOf(DUEL, "W")).gear), jw = joint(DUEL, "W", () => js.refresh?.());
+    const m = el("div", "minebox"); m.id = "mine";
+    const mine = () => {
+      if (!D.p) return m.replaceChildren(el("span", "", "Land one lift, then send it."));
+      if (ghost) return D.done === D.t ? m.replaceChildren() : m.replaceChildren(finish());
+      m.replaceChildren(sendBox(`Text ${NAME[other()]} your ${fmt(D.t)}`, `Brownout: ${NAME[me]} got ${fmt(D.t)}. Beat it.`), codes);
+      $(".own", codes).replaceChildren(el("span", "", "Your duel code. Read it out:"), codeBox(duelCode(D.p)));
+    };
+    const finish = () => { const b = el("button", "go", `Finish with ${fmt(D.t)}`); b.type = "button"; b.onclick = () => race(both(D.p), ghost); return b; };
+    const left = () => { const n = MAX - (st.log[DUEL] || []).length; test.textContent = n > 0 ? `Lift (${n} left)` : "Out of lifts"; test.disabled = n <= 0; };
+    test.onclick = () => {
+      const p = [...setOf(DUEL, "S"), ...setOf(DUEL, "W")], r = both(p); test.disabled = true; $("#out").className = "out"; $("#out").replaceChildren(el("p", "", "Lifting…"));
+      look();
+      replay(sides(r, ghost), () => {
+        log(DUEL, r); if (r.ok && r.time < (D.t ?? 99)) { D.t = r.time; D.p = p; save(); }
+        result(r, DUEL); if (ghost && r.ok) $("#out p").textContent = gap(r.time, landed(ghost)); $(".tries", stage).replaceWith(tries(DUEL)); left(); mine(); pips();
+      });
+    };
+    const codes = el("details", "typed"), f = el("form", "race"); codes.append(el("summary", "", "On a call? Swap codes instead"), el("div", "own"), f);
+    f.innerHTML = `<label for="rival"></label><input id="rival" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="S···W···"><p class="err" role="alert"></p>`;
     $("label", f).textContent = `Type ${NAME[other()]}'s duel code`; const go = el("button", "go", "Race"); go.type = "submit"; f.append(go);
     f.onsubmit = e => {
-      e.preventDefault(); const t = $("input", f).value.replace(/[^0-9a-z]/gi, ""), a = B.decode(t.slice(0, 4), "S", DUEL), b = B.decode(t.slice(4), "W", DUEL), err = $(".err", f);
-      err.textContent = !st.duel.p ? "Land one of your own first." : t.length !== 8 ? "Duel codes are 8 characters." : a.error || b.error || ""; if (err.textContent) return;
-      const P = st.duel.p, r1 = B.run(c, B.settings(P[0], P[1]), B.settings(P[2], P[3])), r2 = B.run(c, B.settings(a.g, a.a), B.settings(b.g, b.a));
-      const lanes = [{ res: r1, colors: [INK[me], INK[me]] }, { res: r2, colors: [INK[other()], INK[other()]] }]; $("#out").replaceChildren(el("p", "", "Racing…")); if (me === "nick") lanes.reverse();   // Dad's always on the left, on both screens
-      look();
-      replay(lanes, () => { st.duel.them = r2.ok ? r2.time : 99; save(); finale(); });
+      e.preventDefault(); const d = readDuel($("input", f).value), err = $(".err", f); err.textContent = !D.p ? "Land one of your own first." : d.error || ""; if (err.textContent) return;
+      D.rival = d.p; save(); race(both(D.p), both(d.p));
     };
-    const m = el("div", "minebox"); m.id = "mine"; stage.replaceChildren(card, js, jw, test, tries(DUEL), m, f); left(); mine(); if (st.duel.them) finale();
+    stage.replaceChildren(card, js, jw, test, tries(DUEL), m); left(); mine();
+  }
+  function gap(t, them) {
+    if (them === 99) return `${NAME[other()]}'s crate smashed, so you're ahead.`;
+    const d = Math.abs(t - them).toFixed(2); return t === them ? "Dead level." : t < them ? `${d}s faster than ${NAME[other()]}.` : `${NAME[other()]} is still ${d}s faster.`;
+  }
+  function race(r1, r2) {
+    $("#out").className = "out"; $("#out").replaceChildren(el("p", "", "Racing…")); look();
+    replay(sides(r1, r2), () => { st.duel.done = st.duel.t; save(); duel(); finale(); });
   }
 
   function finale() {
-    const mine = st.duel.t, them = st.duel.them, out = $("#out"), win = mine === them ? null : mine < them ? me : other();
+    const D = st.duel, mine = D.t, them = landed(both(D.rival)), out = $("#out"), win = mine === them ? null : mine < them ? me : other();
     const times = [0, 1, 2, 3].map(i => st.best[i]), team = times.every(Boolean) ? times.reduce((a, b) => a + b) : null;
-    const T = { [me]: mine, [other()]: them };
-    const line = [`BROWNOUT ${DATE}`, team ? `Team: ${times.map(fmt).join(" + ")} = ${fmt(team)}` : times.some(Boolean) ? `Team: ${times.filter(Boolean).length}/4 crates` : null, `Duel: Dad ${T.dad < 99 ? fmt(T.dad) : "smashed"} · Nick ${T.nick < 99 ? fmt(T.nick) : "smashed"}`].filter(Boolean).join("\n");
+    const T = { [me]: mine, [other()]: them }, says = t => t < 99 ? fmt(t) : "smashed";
+    const line = [`BROWNOUT ${DATE}`, team ? `Team: ${times.map(fmt).join(" + ")} = ${fmt(team)}` : times.some(Boolean) ? `Team: ${times.filter(Boolean).length}/4 crates` : null, `Duel: Dad ${says(T.dad)} · Nick ${says(T.nick)}`].filter(Boolean).join("\n");
     $("#rig").classList.add("free"); $("#rig").scrollIntoView({ block: "start" }); out.className = "out ok " + (win || ""); out.replaceChildren(el("b", "", win ? `${NAME[win].toUpperCase()} WINS` : "DEAD HEAT"), el("pre", "", line));
-    const c = el("button", "go", "Copy the scoreboard"); c.type = "button"; c.onclick = () => navigator.clipboard?.writeText(line).then(() => { c.textContent = "Copied"; }, () => {}); out.append(c);
-    out.append(el("p", "solver", `A solver got ${fmt(B.solve(crates[DUEL]).time)} on this one.`));
+    const more = RUNS + 2 - (st.log[DUEL] || []).length;
+    out.append(sendBox(`Send ${NAME[other()]} the result`, win === me ? `Brownout: ${NAME[me]} got ${fmt(mine)}. That beats ${says(them)}.` : win ? `Brownout: ${NAME[other()]} wins, ${says(them)} to ${fmt(mine)}.` : `Brownout: dead heat at ${fmt(mine)}.`));
+    out.append(el("p", "solver", `A solver got ${fmt(B.solve(crates[DUEL]).time)} on this one.${more > 0 ? ` You still have ${more} lift${more === 1 ? "" : "s"}.` : ""}`));
   }
+
+  /* A duel link ends in #dad-S57GW9K2: who sent it and their settings. The time is worked out here, so it can't be edited. */
+  function readLink() {
+    if (location.hash === "#duel") { st.at = DUEL; return { open: true }; }
+    const m = /^#(dad|nick)-([0-9a-z]{8})$/i.exec(location.hash); if (!m) return null;
+    const from = m[1].toLowerCase(), d = readDuel(m[2]); st.at = DUEL;
+    return d.error ? { from, error: "That duel link is broken, or it's for another week. Ask for a new one." } : { from, p: d.p };
+  }
+  function openLink() {
+    const l = readLink(); if (!l) return false;
+    if (l.open) { if (me) start(me); return true; }
+    if (l.from === me) { start(me); say(`That's ${NAME[me]}'s own link. Send it to ${NAME[other()]}. If you're ${NAME[other()]}, tap your name at the top.`); return true; }
+    const to = l.from === "dad" ? "nick" : "dad"; become(to);
+    const fresh = l.p && String(st.duel.rival) !== String(l.p); if (l.p) { st.duel.rival = l.p; if (fresh) st.duel.done = false; save(); }
+    start(to); if (l.error) say(l.error); else if (st.duel.p && fresh) race(both(st.duel.p), both(l.p));   // the reply to a duel you already flew: show the race
+    return true;
+  }
+  const say = text => $("#out").replaceChildren(el("p", "", text));
 
   function pips() {
     $("#pips").replaceChildren(...crates.map((c, i) => { const b = el("button", (i === st.at ? "on " : "") + (st.best[i] || (i === DUEL && st.duel.t) ? "done" : "")); b.type = "button"; b.textContent = i === DUEL ? "DUEL" : ICON[c.icon]; b.setAttribute("aria-label", i === DUEL ? "Duel" : `Crate ${i + 1}: ${c.name}`); b.onclick = () => show(i); return b; }));
   }
   function show(i) {
-    st.at = i; save(); playing = null; last = null; $("#rig").classList.remove("free"); $("#out").className = "out"; $("#out").replaceChildren(el("p", "", i === DUEL ? "Try things. Break things. Your fastest lift is the one that races." : (st.log[i] || []).length ? "" : ""));
+    st.at = i; save(); playing = null; $("#dare").replaceChildren(); last = null; $("#rig").classList.remove("free"); $("#out").className = "out"; $("#out").replaceChildren(el("p", "", i === DUEL && !st.duel.rival ? "Try things. Break things. Only your fastest lift counts." : ""));
     const c = crates[i]; $("#crate").textContent = i === DUEL ? "Duel: mystery crate" : `Crate ${i + 1}: ${c.name}`;
     $("#job").textContent = i === DUEL ? "One arm each. Fastest clean lift wins." : `${c.kg} kg. You're the ${roleOf(me, i) === "S" ? "shoulder" : "wrist"}, ${NAME[other()]} is the ${roleOf(me, i) === "S" ? "wrist" : "shoulder"}.`;
-    $("#quick").hidden = i !== 0 || (st.log[0] || []).length > 0; pips(); idle(); i === DUEL ? duel() : coop(i); $("#game").scrollIntoView({ block: "start" });
+    $("#quick").hidden = i !== 0 || (st.log[0] || []).length > 0; pips(); idle(); i === DUEL ? duel() : coop(i); $("#game").scrollIntoView({ block: "start" }); if (i === DUEL && st.duel.done && st.duel.p && st.duel.rival) finale();
+  }
+  /* Both names can play on one device: each keeps their own duel. */
+  function become(w) {
+    if (st.who && st.who !== w) {
+      const mine = [`${DUEL}S`, `${DUEL}W`], box = st.kept ||= {};
+      box[st.who] = { duel: st.duel, log: st.log[DUEL], set: mine.map(k => st.set[k]) };
+      const b = box[w] || { duel: {}, set: [] }; st.duel = b.duel; st.log[DUEL] = b.log || []; mine.forEach((k, i) => { if (b.set[i]) st.set[k] = b.set[i]; else delete st.set[k]; });
+    }
+    me = st.who = w; save();
   }
   function start(w) {
-    me = w; try { localStorage.setItem("wire-who", JSON.stringify(w)); } catch {}
+    become(w); try { localStorage.setItem("wire-who", JSON.stringify(w)); } catch {}
     document.querySelectorAll(".who").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === w)));
     $("#game").hidden = false; show(st.at);
   }
   $("#quick").onclick = () => show(DUEL);
-  document.querySelectorAll(".who").forEach(b => b.addEventListener("click", () => start(b.dataset.who)));
-  if (me) { document.querySelectorAll(".who").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === me))); if (Object.keys(st.log).length) start(me); }
+  document.querySelectorAll(".who").forEach(b => b.addEventListener("click", () => { const l = readLink(); start(b.dataset.who); if (l?.from && l.from !== me) openLink(); }));
+  addEventListener("hashchange", openLink);
+  if (!openLink() && me) { document.querySelectorAll(".who").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === me))); if (Object.keys(st.log).length) start(me); }
 })();

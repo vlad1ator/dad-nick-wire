@@ -23,7 +23,7 @@ class _Messages:
                 {"id": c["id"], "title": c["title"][:60], "short": "Mock", "blurb": f"Mock blurb for {c['source']}."}
                 for c in picks
             ],
-            "music": {"notes_for_dad": "Mock notes for Dad.", "notes_for_nick": "Mock notes for Nick.", "guest": []},
+            "music": {"notes_for_dad": "Mock notes for Dad.", "notes_for_nick": "Mock notes for Nick."},
         }
         return SimpleNamespace(
             content=[SimpleNamespace(type="tool_use", name="publish_issue", input=json.loads(json.dumps(body)))],

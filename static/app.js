@@ -104,7 +104,7 @@
       if (pick && box && safe(pick.url)) {
         const a = box.querySelector(".pick-link"); if (a.href !== pick.url) a.querySelector("img")?.remove();
         a.href = pick.url; a.querySelector("b").textContent = pick.title; box.querySelector(".pick-note").textContent = pick.note || "";
-        box.hidden = false; document.getElementById("picks").classList.remove("empty");
+        box.hidden = false; document.getElementById("picks").classList.remove("empty"); if (w === "nick") document.getElementById("pick-open")?.remove();
       }
       const tape = document.querySelector(`[data-tape="${w}"]`), list = tape?.querySelector(".tracks"); if (!list) continue;
       const have = new Set([...list.querySelectorAll("a")].map(a => a.href));
