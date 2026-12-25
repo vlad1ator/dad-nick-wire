@@ -1,0 +1,28 @@
+# Two-player challenges. The site only ever runs ones listed here: no more untested ideas from the model.
+# Rules: works in a browser for both, no Minecraft or paid account for Dad, different roles, a visible result,
+# fits in 30 minutes. `tested` is the date someone played both roles start to finish. No date = never used.
+# Rotation: least recently used first. `play` is the page under /play/.
+- id: brownout
+  tested: 2026-12-22
+  title: Brownout
+  play: brownout
+  kind: co-op, then duel
+  minutes: 25
+  quick: 8   # just the duel
+  tagline: "One robot arm between you. Set your motor, swap codes, and see if the piano makes it to the shelf. Then race."
+  dad: "Runs the shoulder first. Only he knows when the battery trips."
+  nick: "Runs the wrist first. Only he knows how fragile it is."
+  setup: "Any two browsers, phones are fine. No Minecraft, no accounts."
+  by_text: "Not on a call? Duel by text"
+  win: "Four crates as a team, then the same mystery crate alone. Fastest clean lift takes it."
+- id: blindprint
+  tested: 2026-12-22
+  title: Blindprint
+  play: blindprint
+  kind: co-op, then swap
+  minutes: 20
+  tagline: "One of you can see the drawing. The other one has to draw it."
+  dad: "Describes first. Words only, no holding the phone up to the camera."
+  nick: "Draws first. Can ask anything, sees nothing."
+  setup: "A call and any two browsers. Phones are fine. No Minecraft, no accounts."
+  win: "Three drawings each. The page scores the overlap. Higher total takes it."

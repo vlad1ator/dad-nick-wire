@@ -1,5 +1,73 @@
 # Decisions & assumptions
 
+# 2026-12-22: the "Nick would show a friend" pass
+
+Where this section disagrees with the 2026-12-20 notes below, this one wins.
+
+## Research, and what each finding decided
+
+| Finding | Decision here |
+|---|---|
+| Teens don't read much, leave slow or dull pages fast, like quizzes, voting and games, and the word "kid" repels them ([NN/g](https://www.nngroup.com/articles/usability-of-websites-for-teenagers/)) | Blurbs are 1–3 short sentences. "A kid" is gone from the footer and banned in the prompt. The page's own weight is about 130 KB. |
+| Few readers touch interactive content, and not everything needs it ([Distill](https://distill.pub/2020/communicating-with-interactive-articles/)) | One toy per issue, only in the lead, only if it explains the story. It has to look good untouched. |
+| The best explainers put the control on the object itself, with colour-coded parts ([Ciechanowski's Mechanical Watch](https://ciechanow.ski/mechanical-watch/)) | You wind the crank with your finger. Yellow is what you turn, pink is what moves. The caption reacts to what you did. |
+| In a four-family trial, a shared activity on a call more than doubled how much separated families talked, and children started more of the calls ([ShareTable](https://www.microsoft.com/en-us/research/?p=187627), abstract only) | The challenge is something to do *on a call*. Each player holds a fact the other needs, so talking is the game. |
+| Boys in the study who had a say reported more intrinsic motivation ([PMC12150481](https://pmc.ncbi.nlm.nih.gov/articles/PMC12150481)) | Nick's Pick goes above Dad's and above the editor's lead. |
+
+## A. Stories
+- **Fuller text.** The curator reads up to 2,400 characters per story, not 350. Text comes from the feed itself, official patch notes, public READMEs, or the page if its robots.txt allows our user agent and doesn't opt out of AI crawlers. It is used to write a blurb and link, and `data/fulltext/` is gitignored so it's never republished.
+- **Pictures.** Every candidate is checked for a real image under 700 KB, hotlinked from the source. Stories without one are dropped if at least 6 remain.
+- **Mix.** New sections for PCs & Servers and Builds & Hacks. Still at most 2 per section, enforced in code.
+- **One lead**, told in 2–4 paragraphs. Questions went from one per story to at most two per issue, because eight read like a worksheet.
+- **Meta-talk** ("the summary doesn't say") is removed in code as well as banned in the prompt.
+- **Model calls.** Sonnet and Opus from 5.5 on reject a forced tool call, so the old advice to set Sonnet would have fallen back to the no-AI curator every week. They now get an unforced call, then Haiku, then no AI.
+
+## Dec 27 is pinned
+- `data/pinned/2026-12-27.json` is a finished issue written in chat from live feeds on Dec 22. Sunday's run publishes it without an API call, so what was previewed is what ships. Picks, tracks and reactions still get merged in. Delete the file to let the model write that issue instead.
+
+## B. Toys
+- `wobble` is a cycloidal drive with the real curve geometry. `chaos` (double pendulum) is ready for a future lead; it hasn't been used in an issue yet.
+- Toys load when they're about to scroll into view and stop when they leave it. `wobble` waits for you; `chaos` waits too if you have reduced motion on.
+
+## C. Challenges
+- **The model no longer invents challenges.** They come from a bank and need a `tested` date. The Minecraft and hand-signal ones are gone.
+- **No server.** Players read each other a 4-character code. A check character catches misheard codes and codes from another crate or week, and the physics is deterministic, so both screens show the same lift.
+- **Brownout (Dec 27)** was played by script in both roles in two browsers, phone and laptop: 12 co-op lifts and a duel, all matching. That found and fixed: crates nobody could win, stuck lifts that replayed for 18 seconds, a crate half off a phone screen, and a finish that vanished when the phone's address bar moved.
+- **Blindprint (next)** got the same treatment. Its first scoring gave random scribble 88/100; it now gives 1–3.
+- The times (8 minutes for the duel, 25 for everything) are estimates. No two people have timed it.
+
+## D. Picks and drops
+- A small form posts to one database function, so no GitHub account is needed. Off by default. The SQL was tested on a throwaway local Postgres, not the live project.
+- Drops only show as plain text with https links.
+
+## E. Reactions
+- The limits are applied in code, not left to the model. The "TUNED" line only claims a change that's visible in that issue.
+- Reactions have no login, so a stranger with the link could skew them. The worst case is one extra story from a section, so I left that alone.
+
+## Look
+- Removed the card grid, the scrolling ticker and the repeated section chips. The yellow tape is now the jump links, named after the stories. Stories run as one torn-off strip in mixed sizes.
+- Fonts are self-hosted.
+
+## Second review, Dec 24-25
+A fresh reviewer read all the code and ran the Sunday flow in a copy.
+- **Dec 27 repeated three stories from issue #1.** Two were swapped for newer ones (the singing 3D printer, the Berlin Wall in a browser). The lead stays, because the toy is built on it, and its first line now says you've met it. From now on code removes stories that already ran, whoever curates.
+- **Duel by text.** A duel link carries the sender's settings, and the other player races their arm on every lift, whenever they like. No server: the time is recomputed on the other phone, so it can't be edited. The settings are readable by anyone determined enough to decode them; that's fine between two people.
+- Codes now also know the week, and the physics uses its own cosine, because browsers may round theirs differently.
+- **Story pictures can't run code.** A hostile picture address could have ended up inside a script. It's now plain data, and non-web links are dropped.
+- **The backup issue** skips old stories and link boilerplate. After it publishes, the workflow run is marked failed on purpose: that's how the owner hears about it.
+- **Removed:** the robot's guest tracks (filler), and the "nobody's reacted yet" nag. The tapes are hidden while they're empty and there's no way to add to them.
+- Nick's pick shows an empty slot at the top once posting is switched on.
+- **Not taken:** removing reaction steering altogether. It costs nothing while it's quiet, and it was asked for.
+
+## Teen review, two rounds
+Two fresh agents saw only phone screenshots.
+- **Taken:** toy before the explanation, numbered steps, a duel-only option, a pitch that says what you do, the arm pinned above the sliders on a phone, a crate that lands on the shelf instead of floating, "Higher gearing" for "Taller", "Add" for "Drop", full-colour reactions, better crops.
+- **Not taken:** deleting the "TUNED" line (both asked) because showing what reactions changed is the point; it's now half as long. Dropping the cassettes, which both read as Dad's nostalgia: it's half Dad's page. Worth asking Nick.
+
+---
+
+# 2026-12-20: the first build
+
 Built autonomously on 2026-12-20. Each entry gives what was decided and why, so any of it can be undone.
 
 ## Status
@@ -39,7 +107,7 @@ I looked at the existing "RSS → LLM → static site on GitHub Actions" project
 - Secrets live only in Actions secrets. `.gitignore` covers `.env*`. Email recipients are a secret too.
 
 ## Reactions
-- **Shared via Supabase (set up 2026-12-20).** Project `vlad-personal` (originally created as `dad-nick-wire`, renamed by Vlad) in Vlad's personal org (vladiator@gmail), us-west-1, free plan. Vlad chose to let other personal apps (PM Gym, Brain Feed) share this project later, so the table is `public.wire_reactions` and future apps should use their own schema or prefix, with nothing open to the public key.
+- **Shared via Supabase (set up 2026-12-20).** Project `vlad-personal` (originally created as `dad-nick-wire`, renamed by Vlad) in Vlad's personal org, us-west-1, free plan. Vlad chose to let other personal apps (PM Gym, Brain Feed) share this project later, so the table is `public.wire_reactions` and future apps should use their own schema or prefix, with nothing open to the public key.
 - Uses the new `sb_publishable_` key (sent only as `apikey`, not as a Bearer token).
 - Anyone with the site can add or remove reactions (no login). The constraints keep junk out, and a trigger caps the table at 20,000 rows. Supabase's security advisor reported no issues after setup.
 - Bug found and fixed while wiring this up: the inline config JSON was being HTML-escaped inside `<script>`, so the page silently ran in device-only mode. A test now covers it.

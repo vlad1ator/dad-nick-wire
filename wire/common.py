@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RAW_DIR = DATA / "raw"
+FULLTEXT_DIR = DATA / "fulltext"  # gitignored: other people's articles, for the curator only
 ISSUES_DIR = DATA / "issues"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
@@ -52,7 +53,7 @@ def clean_text(s: str | None, limit: int = 600) -> str:
     s = _TAG.sub(" ", s)
     s = html.unescape(s)
     s = re.sub(r"\[/?[a-z0-9]+[^\]]*\]", " ", s)  # Steam BBCode
-    s = re.sub(r"\{STEAM_CLAN_IMAGE\}\S*", " ", s)
+    s = re.sub(r"\{STEAM_CLAN_IMAGE\}[\w/.-]*", " ", s)
     s = _WS.sub(" ", s).strip()
     if len(s) > limit:
         s = s[: limit - 1].rsplit(" ", 1)[0] + "…"

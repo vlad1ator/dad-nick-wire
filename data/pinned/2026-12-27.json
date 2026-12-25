@@ -1,0 +1,159 @@
+{
+  "note": "Hand-finished issue. If this file exists on Sunday, the workflow publishes it instead of calling the API. Delete it to let the model write the issue.",
+  "headline": "It works by wobbling",
+  "lead": {
+    "id": "27a18b4eea",
+    "short": "Wobble gearbox",
+    "toy": "wobble",
+    "story": [
+      "You met this gearbox last week, in one dull line about its specs. It's three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
+      "Inside is one bumpy disc that never properly spins. It wobbles around a ring of pins, and every wobble leaves it one bump behind. This one needs 32 wobbles for a single turn, so it pushes about 32 times harder.",
+      "It's called the Cyclone 32. It's meant for the arms on FRC robots, and it starts shipping this coming week."
+    ],
+    "ask": "On your own robot: this, or plain gears you can fix with a hex key?"
+  },
+  "items": [
+    {
+      "id": "568ae57c5f",
+      "short": "Mac on a Pi",
+      "title": "macOS now runs on a Raspberry Pi. Badly.",
+      "blurb": "This isn't emulation. It boots straight on the Pi. The desktop crawled along at one or two frames a second, and one version of the graphics code drew random objects on the screen. Before the write-up was even finished, somebody had it up to 10."
+    },
+    {
+      "id": "df33c45a3f",
+      "short": "Impossible asteroids",
+      "title": "66 asteroids that should be in pieces",
+      "blurb": "Most big asteroids are loose rubble. Spin one faster than once every 2.2 hours and it ought to fly apart. A new telescope found 66 that ignore the rule. Two are over a mile wide and do a full spin about every five minutes."
+    },
+    {
+      "id": "fe4799c15f",
+      "short": "Singing printer",
+      "title": "A 3D printer playing Carol of the Bells",
+      "blurb": "Each note is one move of the print head, and its speed sets the pitch. The recording is cleaned up and mixed, but every sound is the printer. It's plain G-code for a Bambu P2S, no firmware changes."
+    },
+    {
+      "id": "0423955134",
+      "short": "NES lottery",
+      "title": "The NES almost sold lottery tickets",
+      "blurb": "In 1991 Minnesota nearly let people play the state lottery from the couch, with a special cartridge and a modem that sat under the console. The idea of children gambling on a Nintendo killed it. A demo cartridge turned up this year."
+    },
+    {
+      "id": "786396b5e2",
+      "short": "Self-taught arm",
+      "title": "This arm learned its job in a simulation",
+      "blurb": "It puts a pen in a mug and hands you a snack bar. Nobody ever showed it how on the real arm. The whole brain runs on an 8 GB Jetson next to it, on about 21 watts."
+    },
+    {
+      "id": "b02d337b8b",
+      "short": "Berlin in 3D",
+      "title": "Walk the Berlin Wall in a browser tab",
+      "blurb": "Somebody rebuilt 5.3 km of it as it stood in June 1984, graffiti included. The words are real and in the right places. The drawings are made up, because the photos they came from are still in copyright.",
+      "ask": "Made-up drawings, or a blank wall?"
+    },
+    {
+      "id": "46b9328901",
+      "short": "FICSMAS",
+      "title": "Skipped December? FICSMAS kept your presents",
+      "blurb": "The Satisfactory calendar can be opened after the fact, so every reward is still there until January 18."
+    }
+  ],
+  "music": {
+    "notes_for_dad": "",
+    "notes_for_nick": ""
+  },
+  "raw_items": [
+    {
+      "title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "published": "2026-12-17T20:06:07+00:00",
+      "summary": "Cyclone 32 - Cycloidal Drive Cyclone 32 is a 32:1 reduction cycloidal drive in a small, lightweight, and durable package with huge potential. Features include 1/2\" hex input and adapters for direct motor mounting. Each Cyclone 32 is assembled in-house at SDS, comes pre-greased and ready to drive your robot wrist, intake, arm or other mechanism design. More details available Cyclone 32 Product Page Arm joint example Slap down intake deploy example Slap down intake deploy with Jackshaft example The Cyclone 32 has been tested to over 18,000 cycles. Cycle Testing the Cyclone 32 Cycloidal Drive…",
+      "image": "https://cdn.shopify.com/s/files/1/0065/4308/1590/files/Cyclone32-staged-wallpaper.jpg?v=1797537730&width=1200",
+      "id": "27a18b4eea",
+      "section": "first",
+      "source": "Chief Delphi",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "macOS 27 runs on Raspberry Pi 5 (bare metal XNU)",
+      "url": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/",
+      "published": "2026-12-16T03:50:00+00:00",
+      "summary": "Over the weekend, I noticed a few new 'macOS on Raspberry Pi' projects in my feeds, most notably MacOS-on-Raspberry-Pi and ProjectMalum . I've seen plenty of emulator-based approaches to running one OS on a device it doesn't support, so even though it is technically interesting, I didn't pursue testing the former project, as it is based on iDroid and runs macOS within a stripped-down HLE (High-Level Emulation) layer. Instead, I spent a couple days tinkering with ProjectMalum, and at the end, had a functional, though very sluggish macOS 27.2 install booting natively on the Pi, with Metal GPU…",
+      "image": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/pi-5-macos-malum.jpg",
+      "id": "568ae57c5f",
+      "section": "hardware",
+      "source": "Jeff Geerling",
+      "source_id": "jeffgeerling"
+    },
+    {
+      "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+      "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+      "published": "2026-12-16T14:55:43+00:00",
+      "summary": "Newly discovered ‘superfast rotators’ are challenging what scientists assumed about the makeup of asteroids. The post These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They? first appeared on Quanta Magazine",
+      "image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Social.jpg",
+      "id": "df33c45a3f",
+      "section": "science",
+      "source": "Quanta Magazine",
+      "source_id": "quanta"
+    },
+    {
+      "title": "3D Printer Music Just in Time for the Holidays",
+      "url": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
+      "published": "2026-12-24T19:30:28+00:00",
+      "summary": "What better way to add some hacker flare to your holidays than some festive music from your 3D printer? [Ryan] at Mostly Automated has composed some holiday tunes and even …read more",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-23-163007.jpg?w=1200",
+      "id": "fe4799c15f",
+      "section": "builds",
+      "source": "Hackaday",
+      "source_id": "hackaday"
+    },
+    {
+      "title": "The NES Was Almost A Home Gambling System",
+      "url": "https://hackaday.com/2026/12/22/the-nes-was-almost-a-home-gambling-system/",
+      "published": "2026-12-22T15:00:08+00:00",
+      "summary": "Gambling on a games console sounds like a thoroughly modern problem, what with the modern obsession with loot boxes and tradeable skins and all that. Yet back in 1991, an …read more",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/NES-Console-Set_BG_white.jpg?w=1200",
+      "id": "0423955134",
+      "section": "builds",
+      "source": "Hackaday",
+      "source_id": "hackaday"
+    },
+    {
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published": "2026-12-15T15:47:52+00:00",
+      "summary": "",
+      "image": "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/B6XIdSgjxasvDx-HgSSHe.png",
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "source": "Hugging Face blog",
+      "source_id": "hf-blog-robotics",
+      "image_style": "object-position:10% 50%;transform:scale(2);transform-origin:43% 86%"
+    },
+    {
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "published": "2026-12-24T11:07:04+00:00",
+      "summary": "A walkable 3D reconstruction of 5.3 km of the Berlin Wall as it was in June 1984.",
+      "image": "https://mackgrenfell.com/berlin-wall/viewer/share.jpg",
+      "id": "b02d337b8b",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "published": "2026-12-01T18:21:38+00:00",
+      "summary": "Hi Pioneers! It’s that time of the year once again where things get a bit more festive than usual everywhere and of course FICSIT is no exception to this FICSMAS is available from December 1st until the 18th of January, all the rewards from the event can be obtained retroactively through the event, so you don’t need to worry about missing out on any days and just play whenever you want If you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive…",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/library_hero.jpg",
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam",
+      "image_style": "object-position:8% 50%"
+    }
+  ]
+}
