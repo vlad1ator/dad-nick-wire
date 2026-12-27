@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-27",
+  "fetched_at": "2026-12-27T20:42:50+00:00",
+  "items": [
+    {
+      "title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "published": "2026-12-17T14:36:40.000Z",
+      "summary": "Today's forecast: No more underground rain! We're releasing Java Edition 26.4.1 to address issues found after the release of Deep Freeze, including crashes, Realms issues, and unwanted underground showers. Happy (a little bit drier) mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "extra": {
+        "version": "26.4.1",
+        "type": "release"
+      },
+      "id": "3115316a61",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 4",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-4",
+      "published": "2026-12-16T13:12:00.000Z",
+      "summary": "We're not quite done yet! Today we're shipping release candidate 4 for 26.4.1. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc4540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-4",
+        "type": "snapshot"
+      },
+      "id": "7cfe9bac49",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 3",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-3",
+      "published": "2026-12-15T14:17:22.000Z",
+      "summary": "Another day, another release candidate! Today we're shipping the third release candidate for 26.4.1, addressing one more bug found after the release of Deep Freeze. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc3540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-3",
+        "type": "snapshot"
+      },
+      "id": "bbe90e5b0a",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "Minecraft 26.4.1 Release Candidate 1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-1",
+      "published": "2026-12-10T10:08:56.000Z",
+      "summary": "Today we're shipping a release candidate for 26.4.1! We're addressing issues found after the release of Deep Freeze. If no further critical issues are found, this will be the version we ship for the full hotfix release. Happy mining!",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1rc1540x540.jpg",
+      "extra": {
+        "version": "26.4.1-rc-1",
+        "type": "snapshot"
+      },
+      "id": "8e72bbd037",
+      "section": "minecraft",
+      "source": "Minecraft Java patch notes",
+      "source_id": "mc-java-patchnotes"
+    },
+    {
+      "title": "FICSMAS Hotfix v1.2.5.3",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134510",
+      "published": "2026-12-15T17:24:54+00:00",
+      "summary": "Hi Pioneers! Today’s patch is a last-minute critical hotfix for the FICSMAS event to fix the issue where the Snow Dispenser wasn’t working, additionally we included a potential fix for Window’s Smart App Control preventing the application from launching in some scenarios. FICSMAS is currently active and If you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive FICSMAS themed buildings and production lines FICSMAS is available from December 1st…",
+      "image": null,
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "5596e08275",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam"
+    },
+    {
+      "title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "published": "2026-12-01T18:21:38+00:00",
+      "summary": "Hi Pioneers!It’s that time of the year once again where things get a bit more festive than usual everywhere and of course FICSIT is no exception to thisFICSMAS is available from December 1st until the 18th of January, all the rewards from the event can be obtained retroactively through the event, so you don’t need to worry about missing out on any days and just play whenever you wantIf you’ve never heard of FICSMAS before… In the HUB, near the terminal, you can find the FICSMAS calendar and collect new rewards each day from until the 25th of December which you can use to build exclusive…",
+      "image": null,
+      "extra": {
+        "feed": "Community Announcements"
+      },
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "source": "Satisfactory on Steam",
+      "source_id": "satisfactory-steam"
+    },
+    {
+      "title": "Event Preferencing: BIOBUZZ presented by RTX",
+      "url": "https://www.firstinspires.org/community-blog/2026-event-preferencing-biobuzz-presented-by-rtx",
+      "published": "2026-12-21T22:11:47+00:00",
+      "summary": "Where will FIRST take your team?",
+      "image": null,
+      "id": "d7dd3323c0",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "Advancement to the 2027 FIRST Championship presented by BAE Systems",
+      "url": "https://www.firstinspires.org/community-blog/2026-advancement-to-the-2027-first-championship-presented-by-bae-systems",
+      "published": "2026-12-21T19:16:31+00:00",
+      "summary": "Note 12/22 at ~9:30am ET: There was a typo for the Rookie All Star number in FIRST Texas when this blog was originally posted. This has been corrected on the Championship Eligibility webpage.",
+      "image": null,
+      "id": "94a26807e9",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "2027 Game Manual Updates",
+      "url": "https://www.firstinspires.org/community-blog/2027-game-manual-updates",
+      "published": "2026-12-17T16:55:11+00:00",
+      "summary": "The BIOCORE TM presented by Haas season is quickly approaching and we wanted to share in advance of Kickoff an update to the FIRST ® Robotics Competition Game Manual content and rule philosophy.",
+      "image": null,
+      "id": "8c0fe3a1a3",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "Introducing FIRST Green Light",
+      "url": "https://www.firstinspires.org/community-blog/2026-introducing-first-green-light",
+      "published": "2026-12-16T19:46:18+00:00",
+      "summary": "FIRST ® Robotics Competition Field Management System (FMS) development has increasingly relied on a combined staff/volunteer model. Volunteers largely built the regional advancement and double-elimination tournament features, which had large positive impacts on team experience.",
+      "image": null,
+      "id": "3d1274636e",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "New Global Control System Advisors",
+      "url": "https://www.firstinspires.org/community-blog/2026-new-global-control-system-advisors",
+      "published": "2026-12-11T18:28:39+00:00",
+      "summary": "FIRST ® has several volunteers who are identified as Global Volunteers such as Robot Inspector, FTAs, Volunteer Coordinator, and many other roles. These Global Volunteers serve as sounding boards for FIRST ® Robotics Competition staff and do things such as support training. They are also a resource for volunteers in their areas of specialization, able to provide support and guidance when needed. They are a critical bridge between program staff and the key volunteers. When someone is asked to be a Global Volunteer, it means FIRST thinks that person is an outstanding role model for others in…",
+      "image": null,
+      "id": "bf75d8e029",
+      "section": "first",
+      "source": "FIRST Community Blog",
+      "source_id": "first-blog"
+    },
+    {
+      "title": "FRC 6328 Mechanical Advantage 2027 Resource Thread",
+      "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2027-resource-thread/527369",
+      "published": "2026-12-22T21:08:22+00:00",
+      "summary": "Welcome to the 6328 Mechanical Advantage Resource Thread for 2027! New for this year, you’ll notice a new title, “Resource Thread,” which describes what we want this to be, a place to find useful content to improve both organizationally and competitively. We’re posting independently of the Open Alliance this year. You can expect similar content to what you’ve seen from us before, but we’re hoping to put more internal focus on our students’ development work. When we joined the group that was starting the Open Alliance (never our idea, we just jumped on the bandwagon with Allen, Ty, Justin,…",
+      "image": null,
+      "id": "d471b9546f",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "2767 Stryke Force Swerve for 2027 CAD",
+      "url": "https://www.chiefdelphi.com/t/2767-stryke-force-swerve-for-2027-cad/527433",
+      "published": "2026-12-24T19:30:44+00:00",
+      "summary": "Boiler Plate Stuff: 5x7.2 in package Gear based azimuth Belt based drive Interesting Items: Custom azimuth gear Resin printed encoder lens Variable idler dimension tensioning 3.59 lbs (without motors) Before the 2027 season, we knew that we wanted to make our swerve drive shorter, as many limitations in Rebuilt stemmed from our azimuth motor sticking up too high. This led us to pursue a new layout of swerve, more conventional to the liking of MK5ns, X2cs, and Thrifty Swerve Narrow. with both motors flipped and packaged side by side, allowing for a module significantly shorter in height and…",
+      "image": null,
+      "id": "5d16e85fb7",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Introducing Actuate - Physics Based Mechanism and Robot Simulation Software",
+      "url": "https://www.chiefdelphi.com/t/introducing-actuate-physics-based-mechanism-and-robot-simulation-software/527454",
+      "published": "2026-12-25T23:19:55+00:00",
+      "summary": "Merry Christmas, Chief Delphi! We know everyone’s patiently waiting for kickoff, but we figured the FIRST community deserved to open one more present this Christmas. Introducing Actuate! We’ve been working on something that we wish we had access to during our time in FIRST: a robotics development platform utilizing rigid and deformable body physics, built specifically for robotics teams. As two FIRST alumni, we’ve both experienced the frustration of having an idea for a mechanism but not having the time, materials, or resources to properly test it. We’ve also experienced how difficult it can…",
+      "image": null,
+      "id": "d338be5543",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Canary",
+      "url": "https://www.chiefdelphi.com/t/canary/527336",
+      "published": "2026-12-21T21:05:00+00:00",
+      "summary": "I’m excited to release Canary, a small touch-screen board that shows your robot’s status at a glance. Plug it into the Systemcore with a USB cable, mount it anywhere on your robot or carry it with you to hot-plug. It needs no setup and no vendordep. Consider it your robot’s canary in the coal mine. The goal for Canary is to be a handy companion to the Systemcore that is actually useful with minimal effort while also being extensible. Some Features: Shows whether the robot is ready for a match: whether or not the robot code is running, Driver Station & FMS connectivity, alerts, and battery…",
+      "image": null,
+      "id": "19ff1c0dfd",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Backtesting Early Season Advice Threads",
+      "url": "https://www.chiefdelphi.com/t/backtesting-early-season-advice-threads/527387",
+      "published": "2026-12-23T03:29:53+00:00",
+      "summary": "I’m bored. I’m itching for kickoff. I’ve already been thinking too much about “how do you land on architectures that don’t rebuild.” I’ve scrolled through lists of teams, looking at which ones rebuilt, and asking “why did they all rebuild?” (answer: in most cases it’s cuz they built a lane shooter and wanted a drum shooter) So now i’m looking at past strat advice threads. Can we learn something from this? I don’t know anymore. 2026: Was climb worth it? The Cost of a Climb General Forum I’ve been doing some analysis to understand the value of an L3 climb. I’ve considered many variables…",
+      "image": null,
+      "id": "71879d4711",
+      "section": "first",
+      "source": "Chief Delphi (top this week)",
+      "source_id": "chiefdelphi-top"
+    },
+    {
+      "title": "Release v0.7.1",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "published": "2026-12-10T16:25:50+00:00",
+      "summary": "⚠️ Breaking changes (v0.7.0 -> v0.7.1) Trackio on by default ( #5217 ): logged-in users' runs now sync to a private <user>/lerobot-trackio Space. Use --trackio.push_to_hub=false to keep runs local, or --trackio.enable=false to disable. Explicit consent for custom code ( #5384 ): PI0-FAST, FineART, WALL-X (FAST tokenizer) and reward classifiers with a custom encoder need --policy.trust_remote_code=true ( --reward_model. for reward models, --model. for lerobot-policy-server ). EnvHub ( #5276 , #5361 , #5513 ): lerobot-env-server requires --trust_remote_code=true ; lerobot-eval…",
+      "image": "https://avatars.githubusercontent.com/in/15368?s=60&v=4",
+      "id": "e43d277fcc",
+      "section": "lerobot",
+      "source": "LeRobot releases",
+      "source_id": "lerobot-releases"
+    },
+    {
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published": "2026-12-15T15:47:52+00:00",
+      "summary": "",
+      "image": null,
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "source": "Hugging Face blog",
+      "source_id": "hf-blog-robotics"
+    },
+    {
+      "title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "published": "2026-12-15T14:00:07+00:00",
+      "summary": "Why is a publically available operating system controlling some of the most important machines on the planet?",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "id": "de2220c5bc",
+      "section": "science",
+      "source": "Veritasium",
+      "source_id": "yt-veritasium"
+    },
+    {
+      "title": "I Finally Have My Dream Job",
+      "url": "https://www.youtube.com/watch?v=Vd0ZKnoib7A",
+      "published": "2026-12-25T14:00:01+00:00",
+      "summary": "Schooled! my new Netflix series premieres January 1 https://Netflix.com/Schooled Welcome to CrunchLabs Academy where I’m your Principal. 14 students compete to win a half a million dollars for college and an apprenticeship at CrunchLabs. Thanks to these folks for providing some of the music in the video: Ponder- ‪@Pondermusic Blue Wednesday - @BlueWednesday",
+      "image": "https://i3.ytimg.com/vi/Vd0ZKnoib7A/hqdefault.jpg",
+      "id": "f9dbd3e996",
+      "section": "science",
+      "source": "Mark Rober",
+      "source_id": "yt-markrober"
+    },
+    {
+      "title": "The SECRET to Super Smell",
+      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
+      "published": "2026-12-16T14:00:39+00:00",
+      "summary": "Test your super popcorn senses and watch Avengers: Doomsday coming to theaters December 18. #MarvelPartner @marvel",
+      "image": "https://i4.ytimg.com/vi/C57hGV_qovw/hqdefault.jpg",
+      "id": "bce14fd323",
+      "section": "science",
+      "source": "Mark Rober",
+      "source_id": "yt-markrober"
+    },
+    {
+      "title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "published": "2026-12-16T22:51:55+00:00",
+      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations are largely made using a custom Python library, manim. See the FAQ comments here:…",
+      "image": "https://i3.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg",
+      "id": "523153ff15",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "16 ants on a circle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+      "published": "2026-12-11T14:39:45+00:00",
+      "summary": "Part of a series of monthly puzzlers: https://momath.org/mindbenders/",
+      "image": "https://i3.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg",
+      "id": "7b060c5b5a",
+      "section": "science",
+      "source": "3Blue1Brown",
+      "source_id": "yt-3b1b"
+    },
+    {
+      "title": "It Took 2 HELICOPTERS and 4 YEARS to make this video (U.S. Coast Guard) - Smarter Every Day 319",
+      "url": "https://www.youtube.com/watch?v=wuKlZtYJzCA",
+      "published": "2026-12-19T15:01:27+00:00",
+      "summary": "Get a sticker: Smarter Every Day on Patreon: http://www.patreon.com/smartereveryday Click here if you're interested in subscribing: http://bit.ly/Subscribe2SED Smarter Every Day On Instagram http://www.instagram.com/smartereveryday Ambiance, audio and musicy things by: Gordon McGladdery https://www.ashellinthepit.com/ http://ashellinthepit.bandcamp.com/ If you feel like this video was worth your time and added value to your life, please SHARE THE VIDEO! If you REALLY liked it, feel free to pitch a few dollars Smarter Every Day by becoming a Patron. http://www.patreon.com/smartereveryday Warm…",
+      "image": "https://i4.ytimg.com/vi/wuKlZtYJzCA/hqdefault.jpg",
+      "id": "0fa44ba953",
+      "section": "science",
+      "source": "SmarterEveryDay",
+      "source_id": "yt-smartereveryday"
+    },
+    {
+      "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "published": "2026-12-26T10:26:18+00:00",
+      "summary": "Best solution so far for configuring touch screens for Home Assistant - easy and beautiful! Would anyone recommend another solution? Comments URL: https://news.ycombinator.com/item?id=51059526 Points: 250 # Comments: 67",
+      "image": null,
+      "id": "d9074b0069",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "published": "2026-12-24T11:07:04+00:00",
+      "summary": "Article URL: https://mackgrenfell.com/berlin-wall Comments URL: https://news.ycombinator.com/item?id=51035998 Points: 305 # Comments: 101",
+      "image": null,
+      "id": "b02d337b8b",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
+      "url": "https://wikimile.com/",
+      "published": "2026-12-24T07:51:17+00:00",
+      "summary": "Hey HN! I've been working for the past 2 months on Wikimile. It takes Wikipedia articles that have coordinates and turns them into secret cards on a map. To get a card you have to actually walk to the place! It started in Tokyo: I kept walking around and realizing later that I'd passed places with great stories without knowing. It's been really fun to work on, and I'm learning a bit more about Taipei (where I live now). One guy collected 32 cards while visiting Tokyo. He told me he loved it because it let him see the unusual parts of the city more than the mainstream stuffs, and sometimes…",
+      "image": null,
+      "id": "68a2ce8f65",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Say Sans – see how English sounds",
+      "url": "https://adam.am/saysans/",
+      "published": "2026-12-23T20:34:29+00:00",
+      "summary": "Article URL: https://adam.am/saysans/ Comments URL: https://news.ycombinator.com/item?id=51028540 Points: 273 # Comments: 150",
+      "image": null,
+      "id": "c23a7a9b85",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "published": "2026-12-23T17:46:50+00:00",
+      "summary": "Article URL: https://www.adriankrebs.ch/hn-lab-sentiment/ Comments URL: https://news.ycombinator.com/item?id=51026332 Points: 496 # Comments: 246",
+      "image": null,
+      "id": "7c80bad92a",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "url": "https://github.com/erfanzar/inferrex",
+      "published": "2026-12-23T13:43:24+00:00",
+      "summary": "Article URL: https://github.com/erfanzar/inferrex Comments URL: https://news.ycombinator.com/item?id=51022963 Points: 338 # Comments: 109",
+      "image": null,
+      "id": "522c6b265f",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)",
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "published": "2026-12-22T20:11:22+00:00",
+      "summary": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. There are some trade-offs, though. Links are keys, and not every provider gives its agents the same freedom to browse. We originally built PCP as part of an upcoming proprietary product. But given where LLM providers are heading (looking at you, Dario!), we decided to fully open-source it. Have fun building on PCP. And please…",
+      "image": null,
+      "id": "ce5676ceba",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+      "url": "https://github.com/day50-dev/unrefuse",
+      "published": "2026-12-22T03:39:25+00:00",
+      "summary": "Article URL: https://github.com/day50-dev/unrefuse Comments URL: https://news.ycombinator.com/item?id=51001491 Points: 144 # Comments: 28",
+      "image": null,
+      "id": "011014f917",
+      "section": "vibecode",
+      "source": "Show HN (100+ points)",
+      "source_id": "hn-show"
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "published": "2026-12-21T23:47:39+00:00",
+      "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period. The release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish: Starting with our next Opus model, we’ll block research on LLM…",
+      "image": null,
+      "id": "d48d3b9de1",
+      "section": "vibecode",
+      "source": "Simon Willison",
+      "source_id": "simonw"
+    }
+  ],
+  "status": {
+    "mc-java-patchnotes": "ok 4/433",
+    "mc-news": "error https://www.minecraft.net/en-us/feeds/community-content/rss: ReadTimeout: HTTPSConnectionPool(host='www.minecraft.net', port=443): Read timed out. (read timeout=20)",
+    "satisfactory-steam": "ok 2/10",
+    "first-blog": "ok 5/5",
+    "chiefdelphi-top": "ok 5/30",
+    "lerobot-releases": "ok 1/10",
+    "hf-blog-robotics": "ok 1/100",
+    "yt-veritasium": "ok 1/15",
+    "yt-stevemould": "ok 0/15",
+    "yt-markrober": "ok 2/15",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
+    "hn-show": "ok 8/20",
+    "simonw": "ok 1/15"
+  }
+}

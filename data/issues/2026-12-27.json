@@ -1,0 +1,188 @@
+{
+  "issue_no": 2,
+  "date": "2026-12-27",
+  "headline": "Underground rain, Linux everywhere, and a Berlin Wall you can walk",
+  "intro": "Minecraft fixed its underground rain, which is the kind of bug that makes you wonder who tested the weather. Also this week: why nearly every critical machine runs an open operating system, and a physics engine built for robots.",
+  "items": [
+    {
+      "id": "de2220c5bc",
+      "section": "science",
+      "title": "Why does everything important run on Linux?",
+      "original_title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "source": "Veritasium",
+      "published": "2026-12-15T14:00:07+00:00",
+      "image": "https://i2.ytimg.com/vi/QazQbr7aFWo/hqdefault.jpg",
+      "blurb": "A publicly available operating system ends up controlling some of the most important machines on the planet. Veritasium asks how a free, shared project got there without a company owning it.",
+      "ask": "Is Linux winning because it's better, or because nobody could afford to lose the argument?"
+    },
+    {
+      "id": "786396b5e2",
+      "section": "lerobot",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "original_title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "source": "Hugging Face blog",
+      "published": "2026-12-15T15:47:52+00:00",
+      "image": null,
+      "blurb": "A real robot arm is driven by a small 8 GB Jetson board, and its skills were learned in simulation first. The item is short on details, but the setup is the interesting part: train in a virtual world, then move the behavior onto hardware.",
+      "ask": "How much of a robot arm's skill can you really transfer from a simulator before the real world pushes back?"
+    },
+    {
+      "id": "d338be5543",
+      "section": "first",
+      "title": "Actuate: physics-based mechanism and robot simulation software",
+      "original_title": "Introducing Actuate - Physics Based Mechanism and Robot Simulation Software",
+      "url": "https://www.chiefdelphi.com/t/introducing-actuate-physics-based-mechanism-and-robot-simulation-software/527454",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-25T23:19:55+00:00",
+      "image": null,
+      "blurb": "A new platform that simulates rigid and deformable bodies for robot and mechanism development, built by people who wanted it during their own FIRST years. It's aimed at testing designs before you bend metal.",
+      "ask": "Would you trust a simulator to tell you a mechanism works, or only to tell you what not to build?"
+    },
+    {
+      "id": "d471b9546f",
+      "section": "first",
+      "title": "FRC 6328 publishes its 2027 resource thread",
+      "original_title": "FRC 6328 Mechanical Advantage 2027 Resource Thread",
+      "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2027-resource-thread/527369",
+      "source": "Chief Delphi (top this week)",
+      "published": "2026-12-22T21:08:22+00:00",
+      "image": null,
+      "blurb": "Team 6328 Mechanical Advantage is posting its 2027 season resources independently of the Open Alliance this year. The thread is meant as a place for organizational and competitive help, not just a link dump.",
+      "ask": "What would you put in a team resource thread that nobody has written yet?"
+    },
+    {
+      "id": "68a2ce8f65",
+      "section": "vibecode",
+      "title": "Wikimile turns Wikipedia coordinates into cards you have to walk to",
+      "original_title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
+      "url": "https://wikimile.com/",
+      "source": "Show HN (100+ points)",
+      "published": "2026-12-24T07:51:17+00:00",
+      "image": null,
+      "blurb": "A two-month project that takes Wikipedia articles with coordinates and places them as secret cards on a map, claimable only by physically going there. It started in Tokyo, where its builder kept passing places with good stories and never knew.",
+      "ask": "Would you actually walk to a Wikipedia article, or is the game just a reason to look at your phone differently?"
+    },
+    {
+      "id": "3115316a61",
+      "section": "minecraft",
+      "title": "Minecraft 26.4.1 fixes the underground rain",
+      "original_title": "Minecraft: Java Edition 26.4.1",
+      "url": "https://minecraft.wiki/w/Java_Edition_26.4.1",
+      "source": "Minecraft Java patch notes",
+      "published": "2026-12-17T14:36:40.000Z",
+      "image": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg",
+      "blurb": "Java Edition 26.4.1 is a hotfix after Deep Freeze, covering crashes, Realms problems, and rain that showed up underground. It shipped after several release candidates, which tells you how many small things were broken.",
+      "ask": "Why does a bug like rain falling underground survive into a release at all?"
+    },
+    {
+      "id": "7c80bad92a",
+      "section": "vibecode",
+      "title": "Tracking Hacker News sentiment on AI labs and their models",
+      "original_title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "source": "Show HN (100+ points)",
+      "published": "2026-12-23T17:46:50+00:00",
+      "image": null,
+      "blurb": "A project that follows how Hacker News feels about each AI lab and its models over time. It's a neat example of measuring online mood with a small script and a lot of comments.",
+      "ask": "Can sentiment on a forum tell you anything about a model that its benchmarks miss?"
+    }
+  ],
+  "challenge": {
+    "title": "Redstone Clock Across Two Coasts",
+    "kind": "redstone",
+    "tagline": "Count the ticks, then argue about them.",
+    "setup": "Both need Minecraft Java 26.4.1 open in a flat creative world with redstone unlocked. Nick shares his screen; Dad joins the call and opens the same world via a shared LAN or a Realm.",
+    "dad": "Dad designs the timing question: given a repeater chain, predict how many game ticks one full cycle takes before testing. He writes the prediction on paper first.",
+    "nick": "Nick builds the clock from the prediction, then checks it in-game with a comparator or observer and reports the real tick count.",
+    "steps": [
+      "5 min: Both load the 26.4.1 creative world. Nick sets up a flat test area and confirms repeaters are available.",
+      "10 min: Nick builds a simple repeater loop with three repeaters on delay 1. Dad predicts the period in ticks before watching.",
+      "10 min: Nick adds a second loop with mixed delays. Both predict, then time it with the in-game tick counter or a stopwatch on a 20-tick-per-second clock.",
+      "5 min: Compare predictions to results. Each explains the one that was off, then they pick the next clock to build."
+    ],
+    "bonus": "Build a clock that runs for exactly 60 real seconds and then stops.",
+    "win": "Both predictions are written down before the test, and the one with the smaller error wins the argument for the week.",
+    "inspired_by": ""
+  },
+  "music": {
+    "week": "2026-12-27",
+    "dad": [],
+    "nick": [],
+    "notes_for_nick": "",
+    "notes_for_dad": "",
+    "guest": [
+      {
+        "title": "Money",
+        "artist": "Pink Floyd",
+        "note": "A clock-based song about time running out, which is fitting for a redstone challenge."
+      },
+      {
+        "title": "Digital Love",
+        "artist": "Daft Punk",
+        "note": "Built on a machine groove that sounds like someone tuned a loop until it hit exactly right."
+      },
+      {
+        "title": "Fade Into You",
+        "artist": "Mazzy Star",
+        "note": "Slow and patient, for the part where you wait for the clock to settle."
+      }
+    ]
+  },
+  "sections": {
+    "minecraft": {
+      "label": "Minecraft",
+      "emoji": "⛏️",
+      "color": "#5BC236"
+    },
+    "satisfactory": {
+      "label": "Satisfactory",
+      "emoji": "🏭",
+      "color": "#F9A23B"
+    },
+    "first": {
+      "label": "FIRST Robotics",
+      "emoji": "🤖",
+      "color": "#3D8BFF"
+    },
+    "lerobot": {
+      "label": "Robot Arms",
+      "emoji": "🦾",
+      "color": "#FF4FA3"
+    },
+    "science": {
+      "label": "Science Pick",
+      "emoji": "🔬",
+      "color": "#FFD23F"
+    },
+    "vibecode": {
+      "label": "Vibecode / AI",
+      "emoji": "⚡",
+      "color": "#A57BFF"
+    }
+  },
+  "curated_by": "claude-api",
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "input_tokens": 7429,
+    "output_tokens": 2055
+  },
+  "sources_status": {
+    "mc-java-patchnotes": "ok 4/433",
+    "mc-news": "error https://www.minecraft.net/en-us/feeds/community-content/rss: ReadTimeout: HTTPSConnectionPool(host='www.minecraft.net', port=443): Read timed out. (read timeout=20)",
+    "satisfactory-steam": "ok 2/10",
+    "first-blog": "ok 5/5",
+    "chiefdelphi-top": "ok 5/30",
+    "lerobot-releases": "ok 1/10",
+    "hf-blog-robotics": "ok 1/100",
+    "yt-veritasium": "ok 1/15",
+    "yt-stevemould": "ok 0/15",
+    "yt-markrober": "ok 2/15",
+    "yt-3b1b": "ok 2/15",
+    "yt-smartereveryday": "ok 1/15",
+    "hn-show": "ok 8/20",
+    "simonw": "ok 1/15"
+  },
+  "generated_at": "2026-12-27T20:43:02+00:00"
+}
