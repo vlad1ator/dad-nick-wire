@@ -265,3 +265,15 @@ def test_preview_replaces_the_published_issue_of_the_same_date(sandbox, monkeypa
     monkeypatch.setattr(build, "OUT", sandbox / "_site")
     monkeypatch.setattr(build, "all_issues", lambda: [issue])
     assert build.build(extra=[{**issue, "headline": "Newer copy"}]) == 1
+
+
+def test_tapes_load_the_player_only_when_there_is_a_tape(sandbox, monkeypatch):
+    issue = curate.curate("2026-12-20", client=MockClient(RAW))
+    monkeypatch.setattr(build, "OUT", sandbox / "_site")
+    monkeypatch.setattr(build, "all_issues", lambda: [json.loads(json.dumps(issue))])
+    build.build(overrides={"drops": False})
+    assert "static/tape.js" not in (sandbox / "_site/index.html").read_text()
+    issue["music"]["nick"] = [{"title": "Sweden", "url": "https://youtu.be/8GW6sLrK40k"}]
+    build.build(overrides={"drops": False})
+    html = (sandbox / "_site/index.html").read_text()
+    assert "static/tape.js" in html and "<iframe" not in html, "no player until someone taps"

@@ -105,7 +105,7 @@
       {% for who, label, other, notes in [('dad','Dad','Nick', m.notes_for_nick), ('nick','Nick','Dad', m.notes_for_dad)] %}
       <div class="cassette {{ who }}{{ '' if m[who] else ' blank' }}" data-tape="{{ who }}">
         <div class="label"><b>{{ label }}</b><span>side {{ 'A' if who == 'dad' else 'B' }}</span></div>
-        <div class="reels" aria-hidden="true"><i></i><u></u><i></i></div>
+        <div class="reels"><i></i><u></u><i></i></div>
         <ol class="tracks">{% for t in m[who] %}
           <li><a href="{{ t.url or t.spotify }}" target="_blank" rel="noopener">{{ t.title }}</a>{% if t.artist %} <span>{{ t.artist }}</span>{% endif %}{% if t.note %}<em>{{ t.note }}</em>{% endif %}</li>{% endfor %}</ol>
         {% if notes %}<p class="liner"><b>For {{ other }}:</b> {{ notes }}</p>{% endif %}
@@ -128,4 +128,4 @@
   </details>
 </main>
 {% endblock %}
-{% block scripts %}{% if issue['items'][0].toy %}<script src="{{ root }}static/toys/toys.js?v={{ asset_v }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if site.drops or site.show_drop or issue.music.dad or issue.music.nick %}<script src="{{ root }}static/tape.js?v={{ asset_v }}" defer></script>{% endif %}{% if issue['items'][0].toy %}<script src="{{ root }}static/toys/toys.js?v={{ asset_v }}" defer></script>{% endif %}{% endblock %}

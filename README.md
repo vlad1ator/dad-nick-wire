@@ -88,6 +88,8 @@ The public key can read drops but not write them. The only way in is a database 
 
 [`music.yml`](music.yml) still works too: up to 3 tracks each under the week's Sunday date. With posting off and both tapes blank, the section stays hidden.
 
+**The tapes play in the page** when a track has a real Spotify or YouTube link. YouTube plays the whole song; Spotify plays about 30 seconds unless that browser is signed in to Spotify. A track without a link still opens a Spotify search.
+
 ## 🎮 Challenges and toys
 
 - **Challenges** live in [`wire/challenges.yml`](wire/challenges.yml). Each needs a `tested` date from someone who played both roles; without one it never runs. The least recently used goes next, and each week's puzzle comes from the issue date.

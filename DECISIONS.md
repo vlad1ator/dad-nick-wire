@@ -56,6 +56,7 @@ A fresh reviewer read all the code and ran the Sunday flow in a copy.
 - **Story pictures can't run code.** A hostile picture address could have ended up inside a script. It's now plain data, and non-web links are dropped.
 - **The backup issue** skips old stories and link boilerplate. After it publishes, the workflow run is marked failed on purpose: that's how the owner hears about it.
 - **Removed:** the robot's guest tracks (filler), and the "nobody's reacted yet" nag. The tapes are hidden while they're empty and there's no way to add to them.
+- **The tapes are real players now (Dec 28).** They looked like a player but only linked out. Tapping one opens Spotify's or YouTube's own player inside the cassette. Nothing loads from either before that tap, and the reels turn only while the player reports sound.
 - Nick's pick shows an empty slot at the top once posting is switched on.
 - **Not taken:** removing reaction steering altogether. It costs nothing while it's quiet, and it was asked for.
 
