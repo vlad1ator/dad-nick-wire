@@ -19,7 +19,7 @@ def make(date: str, editor_json: str | None = None, sample: bool = False) -> dic
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default="2026-12-27")
+    ap.add_argument("--date", default="2026-12-29")
     ap.add_argument("--editor-json")
     ap.add_argument("--sample", action="store_true", help="add invented picks, tracks and reactions")
     a = ap.parse_args(argv)

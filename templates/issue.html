@@ -120,6 +120,7 @@
   <nav class="pager wrap">
     {% if nav.older %}<a href="{{ root }}issues/{{ nav.older.date }}/">← #{{ nav.older.issue_no }} {{ nav.older.headline }}</a>{% endif %}
     {% if nav.newer %}<a href="{{ root }}issues/{{ nav.newer.date }}/">#{{ nav.newer.issue_no }} {{ nav.newer.headline }} →</a>{% endif %}
+    <a href="{{ root }}archive/">All {{ issues | length }} issues</a>
   </nav>
   <details class="colophon wrap">
     <summary>How this issue was made</summary>

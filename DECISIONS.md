@@ -22,8 +22,11 @@ Where this section disagrees with the 2026-12-20 notes below, this one wins.
 - **Meta-talk** ("the summary doesn't say") is removed in code as well as banned in the prompt.
 - **Model calls.** Sonnet and Opus from 5.5 on reject a forced tool call, so the old advice to set Sonnet would have fallen back to the no-AI curator every week. They now get an unforced call, then Haiku, then no AI.
 
-## Dec 27 is pinned
-- `data/pinned/2026-12-27.json` is a finished issue written in chat from live feeds on Dec 22. Sunday's run publishes it without an API call, so what was previewed is what ships. Picks, tracks and reactions still get merged in. Delete the file to let the model write that issue instead.
+## The Dec 29 special
+- The Dec 27 issue was written ahead, but this branch wasn't merged in time, so Sunday's run published its own issue #2. The hand-written one became issue #3, dated Dec 29: stories that ran in #1 or #2 were replaced from the feeds on Dec 28, except the lead.
+- It sits in `data/issues/`, so merging publishes it straight away. The source is `data/pinned/2026-12-29.json`.
+- Sunday's run on Jan 3 is unaffected. It makes #4 and moves on to the other challenge.
+- The archive lists every issue with its picture and stories, and each issue links to it.
 
 ## B. Toys
 - `wobble` is a cycloidal drive with the real curve geometry. `chaos` (double pendulum) is ready for a future lead; it hasn't been used in an issue yet.

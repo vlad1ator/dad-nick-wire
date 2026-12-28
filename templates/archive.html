@@ -4,12 +4,15 @@
 {% block body %}
 {{ mast(root, who=False, small=True) }}
 <main class="wrap">
+  <h2 class="play-title">All issues</h2>
   {% if not issues %}<p class="intro">No issues yet. The first one drops on Sunday morning.</p>{% endif %}
   <ol class="archive">
     {% for i in issues %}
     <li><a href="{{ root }}issues/{{ i.date }}/">
       <span class="px">#{{ '%02d' % i.issue_no }}</span>
-      <span><b>{{ i.headline }}</b><span class="muted">{{ i.date | nicedate }}{% if i.challenge.title %} · 2P: {{ i.challenge.title }}{% endif %}</span></span>
+      {% if i['items'][0].image %}<img src="{{ i['items'][0].image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+      <span><b>{{ i.headline }}</b><span class="muted">{{ i.date | nicedate }}{% if i.challenge.title %} · 2P: {{ i.challenge.title }}{% endif %}</span>
+        <span class="also">{% for x in (i['items'][1:6] if i['items'][0].short else i['items'][1:3]) %}{{ x.short or x.title }}{% if not loop.last %} / {% endif %}{% endfor %}</span></span>
     </a></li>
     {% endfor %}
   </ol>

@@ -190,3 +190,5 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; }
 .tape-play { position: absolute; inset: auto 0 5px; margin: auto; width: 74px; height: 44px; background: #f3f1ea; color: #0b0b10; border: 0; border-radius: 6px; font: 20px/44px var(--mono); padding: 0; cursor: pointer; } .tape-play[hidden] { display: none; }
 .deck { padding: 10px 0 4px; } .deck iframe { display: block; width: 100%; border: 0; border-radius: 12px; height: 152px; background: #101018; } .deck iframe.youtube { height: auto; aspect-ratio: 16/9; } .deck a { display: inline-block; font-weight: 400; font-size: 14px; padding: 8px 0 2px; color: var(--soft); }
 .tracks a[aria-current] { color: var(--w); }
+.archive a { align-items: flex-start; } .archive img { width: 92px; aspect-ratio: 1; object-fit: cover; flex: none; } .archive .also { display: block; color: var(--soft); font-size: 15px; line-height: 1.35; padding-top: 6px; }
+@media (max-width: 600px) { .archive a { flex-wrap: wrap; gap: 12px; } .archive .px { flex-basis: 100%; } .archive a > span:last-child { flex: 1; min-width: 0; } }

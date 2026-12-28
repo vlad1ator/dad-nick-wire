@@ -59,8 +59,8 @@ Pushing a change to `music.yml`, `site.yml`, `templates/`, `static/` or `data/is
 **Locally:**
 ```bash
 pip install -r requirements.txt
-python -m wire.fetch --date 2026-12-27            # live feeds → data/raw/
-WIRE_MOCK_CLAUDE=1 python -m wire.curate --date 2026-12-27   # fake Claude, costs nothing
+python -m wire.fetch --date 2027-01-03            # live feeds → data/raw/
+WIRE_MOCK_CLAUDE=1 python -m wire.curate --date 2027-01-03   # fake Claude, costs nothing
 python -m wire.build && open _site/index.html
 python -m pytest -q                                # offline tests, Claude is mocked
 ```

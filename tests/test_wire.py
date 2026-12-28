@@ -172,11 +172,11 @@ def test_pinned_issue_ships_without_an_api_call(sandbox, monkeypatch):
 
 
 def test_the_real_pinned_issue_is_complete():
-    path = curate.PINNED_DIR / "2026-12-27.json"
+    path = curate.PINNED_DIR / "2026-12-29.json"
     if not path.exists():
         pytest.skip("no pinned issue")
     ed = json.loads(path.read_text())
-    issue = curate.assemble({"date": "2026-12-27", "items": ed["raw_items"]}, {"week": "2026-12-27", "dad": [], "nick": []}, ed, "t")
+    issue = curate.assemble({"date": "2026-12-29", "items": ed["raw_items"]}, {"week": "2026-12-29", "dad": [], "nick": []}, ed, "t")
     assert len(issue["items"]) == 8 and all(i["image"] and i["short"] for i in issue["items"])
     assert issue["items"][0]["toy"]["id"] == "wobble"
     assert not any(curate._META_TALK.search(i["blurb"]) for i in issue["items"])
@@ -230,11 +230,11 @@ def test_past_stories_are_not_run_again(sandbox, monkeypatch):
 
 
 def test_the_pinned_issue_only_repeats_its_lead():
-    path = curate.PINNED_DIR / "2026-12-27.json"
+    path = curate.PINNED_DIR / "2026-12-29.json"
     if not path.exists():
         pytest.skip("no pinned issue")
     ed = json.loads(path.read_text())
-    ran = {i["id"] for i in json.loads((curate.ROOT / "data/issues/2026-12-20.json").read_text())["items"]}
+    ran = {i["id"] for d in ("2026-12-20", "2026-12-27") for i in json.loads((curate.ROOT / f"data/issues/{d}.json").read_text())["items"]}
     assert not ran & {i["id"] for i in ed["items"]}
 
 
