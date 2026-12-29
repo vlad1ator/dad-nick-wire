@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_mast.html" import mast %}
+{% block title %}Blindprint · {{ site.title }}{% endblock %}
+{% block body_class %}playing{% endblock %}
+{% block body %}
+{{ mast(root, who=False, small=True) }}
+<main class="wrap" id="play" data-date="{{ date }}">
+  <h2 class="play-title">Blindprint</h2>
+  <p class="play-tag">Get on a call. One of you sees a drawing. The other one draws it from the description alone.</p>
+  <div class="players" role="group" aria-label="Who are you?">
+    <button class="who" data-who="dad"><i>P1</i> I'm Dad</button><button class="who" data-who="nick"><i>P2</i> I'm Nick</button>
+  </div>
+  <div id="game" hidden>
+    <h3 id="crate"></h3><p id="job"></p>
+    <div class="paperwrap"><canvas id="paper" aria-label="Drawing paper"></canvas><span id="clock" class="px"></span></div>
+    <div id="out" class="out" aria-live="polite"></div>
+    <div id="stage" class="row"></div>
+    <p id="total" class="win"></p>
+  </div>
+  <details class="rules"><summary>Rules</summary>
+    <ul>
+      <li>Three drawings each, 90 seconds a drawing, starting at the first line.</li>
+      <li>The describer uses words only and can't say what the thing is.</li>
+      <li>Size and position are forgiven. Extra scribbles aren't.</li>
+      <li>No Minecraft, no account, nothing to install.</li>
+    </ul>
+  </details>
+</main>
+{% endblock %}
+{% block scripts %}<script>(function () { var d = new URLSearchParams(location.search).get("d"); if (/^\d{4}-\d\d-\d\d$/.test(d || "")) document.getElementById("play").dataset.date = d; })();</script>
+<script src="{{ root }}static/play/blindprint.js?v={{ asset_v }}" defer></script>{% endblock %}

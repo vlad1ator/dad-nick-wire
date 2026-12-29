@@ -1,0 +1,10 @@
+# Interactive toys the lead story can use. The curator sees `fits` and picks one only if it truly explains the story.
+# No match = no toy, which is fine. To add one: static/toys/<id>.js (copy wobble.js), then list it here.
+wobble:
+  title: "Wind it yourself"
+  fits: "cycloidal drives, gear reduction, trading speed for force, robot joints and gearboxes"
+  params: {ratio: 10}
+chaos:
+  title: "Same start. Almost."
+  fits: "chaos, sensitivity to tiny differences, prediction limits, weather, orbits, simulation versus reality"
+  params: {gap: 0.1}

@@ -39,6 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.mode.outputs.deploy }}
+      curated_by: ${{ steps.curated.outputs.by }}
     steps:
       - uses: actions/checkout@v4
 
@@ -84,6 +85,11 @@ jobs:
           WIRE_ABOUT: ${{ secrets.WIRE_ABOUT }}
         run: python -m wire.curate --date "${{ steps.mode.outputs.date }}"
 
+      - name: Note who wrote it
+        id: curated
+        if: steps.mode.outputs.mode == 'full'
+        run: echo "by=$(python -c "import json; print(json.load(open('data/issues/${{ steps.mode.outputs.date }}.json'))['curated_by'])")" >> "$GITHUB_OUTPUT"
+
       - name: Save fetched and curated data to the repo
         if: steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'fetch-only'
         run: |
@@ -123,3 +129,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The issue is already live by now. Failing here is only how GitHub gets to email the owner.
+  tell-owner:
+    needs: [make, deploy]
+    if: needs.make.outputs.curated_by == 'fallback'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The AI editor failed, so the plain backup issue was published. See 'Curate with Claude' in the make job."
+          exit 1

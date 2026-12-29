@@ -1,0 +1,196 @@
+{
+  "issue_no": 3,
+  "date": "2026-12-29",
+  "headline": "It works by wobbling",
+  "intro": "",
+  "items": [
+    {
+      "id": "27a18b4eea",
+      "section": "first",
+      "title": "It works by wobbling",
+      "original_title": "SDS Product Release: Cyclone Cycloidal Drive",
+      "url": "https://www.chiefdelphi.com/t/sds-product-release-cyclone-cycloidal-drive/527194",
+      "source": "Chief Delphi",
+      "published": "2026-12-17T20:06:07+00:00",
+      "image": "https://cdn.shopify.com/s/files/1/0065/4308/1590/files/Cyclone32-staged-wallpaper.jpg?v=1797537730&width=1200",
+      "short": "Wobble gearbox",
+      "blurb": "You met this gearbox in issue #1, in one dull line about its specs. It's three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
+      "ask": "On your own robot: this, or plain gears you can fix with a hex key?",
+      "story": [
+        "You met this gearbox in issue #1, in one dull line about its specs. It's three inches across and an inch thick, the exact size of a hockey puck. Its makers loaded it to 250 foot-pounds, like hanging 250 pounds off a one-foot lever, and it didn't break.",
+        "Motors are fast but weak. An arm needs slow and strong, and this makes the swap inside something that fits in a robot's wrist.",
+        "The trick is a bumpy disc that wobbles around a ring of pins. Every wobble leaves it one bump behind. This one needs 32 wobbles for a single turn, so it pushes about 32 times harder.",
+        "It's called the Cyclone 32. It's meant for the arms on FRC robots, and it starts shipping this week."
+      ],
+      "toy": {
+        "id": "wobble",
+        "title": "Wind it yourself",
+        "params": {
+          "ratio": 10
+        }
+      }
+    },
+    {
+      "id": "90d7c4dc13",
+      "section": "builds",
+      "title": "A homemade rover drove into a collapsed tunnel",
+      "original_title": "Building a Rover to Explore a Collapsed Tunnel",
+      "url": "https://hackaday.com/2026/12/27/building-a-rover-to-explore-a-collapsed-tunnel/",
+      "source": "Hackaday",
+      "published": "2026-12-27T15:00:19+00:00",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/krakowtunnel.jpg?w=1200",
+      "short": "Tunnel rover",
+      "blurb": "The tunnel is probably over 100 years old, and too unsafe to walk into. So a dad and his son in Poland started from a 3D-printed tracked robot and sent that in instead. It was driven over an Ethernet cable, which also came in handy for getting it back.",
+      "ask": ""
+    },
+    {
+      "id": "568ae57c5f",
+      "section": "hardware",
+      "title": "macOS now runs on a Raspberry Pi. Badly.",
+      "original_title": "macOS 27 runs on Raspberry Pi 5 (bare metal XNU)",
+      "url": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/",
+      "source": "Jeff Geerling",
+      "published": "2026-12-16T03:50:00+00:00",
+      "image": "https://www.jeffgeerling.com/blog/2026/macos-27-on-raspberry-pi-5/pi-5-macos-malum.jpg",
+      "short": "Mac on a Pi",
+      "blurb": "This isn't emulation. It boots straight on the Pi. The desktop crawled along at one or two frames a second, and one version of the graphics code drew random objects on the screen. Before the write-up was even finished, somebody had it up to 10.",
+      "ask": ""
+    },
+    {
+      "id": "df33c45a3f",
+      "section": "science",
+      "title": "66 asteroids that should be in pieces",
+      "original_title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+      "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+      "source": "Quanta Magazine",
+      "published": "2026-12-16T14:55:43+00:00",
+      "image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Social.jpg",
+      "short": "Impossible asteroids",
+      "blurb": "Most big asteroids are loose rubble. Spin one faster than once every 2.2 hours and it ought to fly apart. A new telescope found 66 that ignore the rule. Two are over a mile wide and do a full spin about every five minutes.",
+      "ask": ""
+    },
+    {
+      "id": "aadca6e907",
+      "section": "first",
+      "title": "A student's code counts every ball from the match video",
+      "original_title": "Auto scouting: tracking FUEL in 3D from the regular match broadcast",
+      "url": "https://www.chiefdelphi.com/t/auto-scouting-tracking-fuel-in-3d-from-the-regular-match-broadcast/527468",
+      "source": "Chief Delphi",
+      "published": "2026-12-26T08:29:55+00:00",
+      "image": "https://www.chiefdelphi.com/uploads/default/optimized/4X/4/4/6/4465dbb1bc3b95f106bca4a5ad3a306f1e349f34_2_690x388.jpeg",
+      "short": "Ball tracker",
+      "blurb": "It works out which FRC robot scored what, in 3D, from the normal broadcast. No extra cameras, nobody typing. In one busy match, both alliance totals came within 3% of the official count.",
+      "ask": ""
+    },
+    {
+      "id": "b02d337b8b",
+      "section": "vibecode",
+      "title": "Walk the Berlin Wall in a browser tab",
+      "original_title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "source": "Show HN (100+ points)",
+      "published": "2026-12-24T11:07:04+00:00",
+      "image": "https://mackgrenfell.com/berlin-wall/viewer/share.jpg",
+      "short": "Berlin in 3D",
+      "blurb": "Somebody rebuilt 5.3 km of it as it stood in June 1984, graffiti included. The words are real and in the right places. The drawings are made up, because the photos they came from are still in copyright.",
+      "ask": "Made-up drawings, or a blank wall?"
+    },
+    {
+      "id": "0423955134",
+      "section": "builds",
+      "title": "The NES almost sold lottery tickets",
+      "original_title": "The NES Was Almost A Home Gambling System",
+      "url": "https://hackaday.com/2026/12/22/the-nes-was-almost-a-home-gambling-system/",
+      "source": "Hackaday",
+      "published": "2026-12-22T15:00:08+00:00",
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/NES-Console-Set_BG_white.jpg?w=1200",
+      "short": "NES lottery",
+      "blurb": "In 1991 Minnesota nearly let people play the state lottery from the couch, with a special cartridge and a modem that sat under the console. The idea of children gambling on a Nintendo killed it. A demo cartridge turned up this year.",
+      "ask": ""
+    },
+    {
+      "id": "46b9328901",
+      "section": "satisfactory",
+      "title": "Skipped December? FICSMAS kept your presents",
+      "original_title": "FICS*MAS 2026 available now!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004625",
+      "source": "Satisfactory on Steam",
+      "published": "2026-12-01T18:21:38+00:00",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/library_hero.jpg",
+      "image_style": "object-position:8% 50%",
+      "short": "FICSMAS",
+      "blurb": "The Satisfactory calendar can be opened after the fact, so every reward is still there until January 18.",
+      "ask": ""
+    }
+  ],
+  "picks": {},
+  "feedback": "",
+  "challenge": {
+    "id": "brownout",
+    "title": "Brownout",
+    "play": "brownout",
+    "kind": "co-op, then duel",
+    "minutes": 25,
+    "quick": 8,
+    "tagline": "One robot arm between you. Set your motor, swap codes, and see if the piano makes it to the shelf. Then race.",
+    "dad": "Runs the shoulder first. Only he knows when the battery trips.",
+    "nick": "Runs the wrist first. Only he knows how fragile it is.",
+    "setup": "Any two browsers, phones are fine. No Minecraft, no accounts.",
+    "by_text": "Not on a call? Duel by text",
+    "win": "Four crates as a team, then the same mystery crate alone. Fastest clean lift takes it."
+  },
+  "music": {
+    "week": "2026-12-27",
+    "dad": [],
+    "nick": [],
+    "notes_for_nick": "",
+    "notes_for_dad": ""
+  },
+  "sections": {
+    "minecraft": {
+      "label": "Minecraft",
+      "emoji": "⛏️",
+      "color": "#5BC236"
+    },
+    "satisfactory": {
+      "label": "Satisfactory",
+      "emoji": "🏭",
+      "color": "#F9A23B"
+    },
+    "first": {
+      "label": "FIRST Robotics",
+      "emoji": "🤖",
+      "color": "#3D8BFF"
+    },
+    "lerobot": {
+      "label": "Robot Arms",
+      "emoji": "🦾",
+      "color": "#FF4FA3"
+    },
+    "science": {
+      "label": "Science",
+      "emoji": "🔬",
+      "color": "#FFD23F"
+    },
+    "hardware": {
+      "label": "PCs & Servers",
+      "emoji": "🖥️",
+      "color": "#5CC8FF"
+    },
+    "builds": {
+      "label": "Builds & Hacks",
+      "emoji": "🔧",
+      "color": "#FF7A45"
+    },
+    "vibecode": {
+      "label": "Vibecode / AI",
+      "emoji": "⚡",
+      "color": "#A57BFF"
+    }
+  },
+  "curated_by": "Claude, in chat",
+  "model": null,
+  "usage": null,
+  "sources_status": {},
+  "generated_at": "2026-12-28T08:30:48+00:00"
+}

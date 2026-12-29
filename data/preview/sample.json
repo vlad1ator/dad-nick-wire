@@ -1,0 +1,54 @@
+{
+  "_": "SAMPLE DATA for `python -m wire.preview`. Invented, never published. The real thing comes from Supabase.",
+  "drops": [
+    {
+      "who": "nick",
+      "kind": "pick",
+      "title": "Mechanical Watch, by Bartosz Ciechanowski",
+      "url": "https://ciechanow.ski/mechanical-watch/",
+      "note": "SAMPLE: drag it. The whole watch comes apart."
+    },
+    {
+      "who": "dad",
+      "kind": "pick",
+      "title": "The Knudsen pump: air moves, nothing else does",
+      "url": "https://www.youtube.com/watch?v=Qltb4iDnizw",
+      "note": "SAMPLE: I still don't believe it."
+    },
+    {
+      "who": "nick",
+      "kind": "track",
+      "title": "Resonance, HOME",
+      "url": "https://www.youtube.com/watch?v=8GW6sLrK40k",
+      "note": "SAMPLE"
+    },
+    {
+      "who": "nick",
+      "kind": "track",
+      "title": "Sweden, C418",
+      "url": "https://open.spotify.com/track/4NsPgRYUdHu2Q5JRNgXYU5",
+      "note": ""
+    },
+    {
+      "who": "dad",
+      "kind": "track",
+      "title": "So What, Miles Davis",
+      "url": "https://open.spotify.com/track/4vLYewWIvqHfKtJDk8c8tq",
+      "note": "SAMPLE: wait for the bass to stop asking questions."
+    }
+  ],
+  "reactions": [
+    {
+      "issue": "2026-12-20",
+      "item_id": "e1ed1a90e3",
+      "emoji": "🔥",
+      "who": "nick"
+    },
+    {
+      "issue": "2026-12-20",
+      "item_id": "e1ed1a90e3",
+      "emoji": "🤯",
+      "who": "dad"
+    }
+  ]
+}

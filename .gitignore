@@ -6,3 +6,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+
+# other people's article text, only used while curating
+data/fulltext/
+# local previews
+_preview/
+_preview_phone/

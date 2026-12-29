@@ -43,7 +43,7 @@ def main(argv=None):
         json={
             "from": os.environ.get("WIRE_EMAIL_FROM") or "The Wire <onboarding@resend.dev>",
             "to": [x.strip() for x in to.split(",") if x.strip()],
-            "subject": f"📡 Wire #{issue['issue_no']}: {issue['headline']}",
+            "subject": f"{'[backup issue] ' if issue['curated_by'] == 'fallback' else ''}📡 Wire #{issue['issue_no']}: {issue['headline']}",
             "html": html,
         },
         timeout=20,

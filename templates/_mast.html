@@ -1,0 +1,11 @@
+{% macro mast(root, no=None, date=None, who=True, small=False) %}
+<header class="mast{{ ' mast-small' if small }}"{% if date %} data-issue="{{ date }}"{% endif %}>
+  <div class="wrap mast-in">
+    <h1 class="logo"><a href="{{ root }}" aria-label="The Dad & Nick Wire"><span class="the">THE</span><span class="names"><span class="d">DAD</span><span class="amp">&amp;</span><span class="n">NICK</span></span><span class="wire">WIRE</span></a></h1>
+    {% if no %}<div class="issue-tag"><b>#{{ '%02d' % no }}</b><span>{{ date | nicedate }}</span></div>{% endif %}
+  </div>
+  {% if who %}<div class="players wrap" role="group" aria-label="Who's reading?">
+    <button class="who" data-who="dad"><i>P1</i> Dad</button><button class="who" data-who="nick"><i>P2</i> Nick</button>
+  </div>{% endif %}
+</header>
+{% endmacro %}
